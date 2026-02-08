@@ -121,6 +121,17 @@ export async function registerRoutes(
     }
   });
 
+  app.get("/api/tools/personalized-featured", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const tools = await storage.getPersonalizedFeatured(userId);
+      res.json(tools);
+    } catch (error) {
+      console.error("Error fetching personalized featured:", error);
+      res.status(500).json({ message: "Failed to fetch featured tools" });
+    }
+  });
+
   app.get("/api/tools/:slug/similar", async (req, res) => {
     try {
       const tool = await storage.getToolBySlug(req.params.slug);

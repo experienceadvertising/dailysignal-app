@@ -5,7 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { Tool, UserProfile } from "@shared/schema";
-import { Bookmark, CalendarDays, Compass, Lightbulb, ArrowRight, Sparkles, ExternalLink, MessageSquare } from "lucide-react";
+import { Bookmark, CalendarDays, Compass, Lightbulb, ArrowRight, Sparkles, ExternalLink, MessageSquare, Target } from "lucide-react";
 import { Link } from "wouter";
 import { ToolCard } from "@/components/tool-card";
 
@@ -103,6 +103,33 @@ function getPersonalizedTip(profile: UserProfile | null): string {
 
   return pool[Math.floor(Math.random() * pool.length)];
 }
+
+const goalLabels: Record<string, string> = {
+  job_effectiveness: "Be more effective at work",
+  business_growth: "Grow your business",
+  learn_ai: "Learn about AI",
+  explore_career: "Explore AI careers",
+};
+
+const goalSubtitles: Record<string, string> = {
+  job_effectiveness: "Tools and tips selected to boost your productivity and streamline your workflow.",
+  business_growth: "AI tools handpicked to help you scale, automate, and grow your business.",
+  learn_ai: "Curated resources to help you understand and experiment with AI technology.",
+  explore_career: "Tools and insights to help you build skills for an AI-focused career.",
+};
+
+const interestLabels: Record<string, string> = {
+  writing: "Writing & Content",
+  coding: "Coding & Development",
+  design: "Design & Creative",
+  data: "Data & Analytics",
+  marketing: "Marketing & SEO",
+  productivity: "Productivity & Automation",
+  customer_support: "Customer Support",
+  research: "Research & Learning",
+  video_audio: "Video & Audio",
+  business_ops: "Business Operations",
+};
 
 interface HNItem {
   title: string;
@@ -222,15 +249,9 @@ export default function DashboardPage() {
     queryKey: ["/api/dashboard/stats"],
   });
 
-  const { data: featuredData, isLoading: featuredLoading } = useQuery<{ tools: Tool[]; total: number }>({
-    queryKey: ["/api/tools", "featured-dashboard"],
-    queryFn: async () => {
-      const res = await fetch("/api/tools?limit=8&featured=true");
-      if (!res.ok) throw new Error("Failed");
-      return res.json();
-    },
+  const { data: featuredTools, isLoading: featuredLoading } = useQuery<Tool[]>({
+    queryKey: ["/api/tools/personalized-featured"],
   });
-  const featuredTools = featuredData?.tools;
 
   const { data: recommendedTools, isLoading: recommendedLoading } = useQuery<Tool[]>({
     queryKey: ["/api/tools/recommended"],
@@ -248,13 +269,41 @@ export default function DashboardPage() {
 
   const displayName = user?.firstName || user?.email?.split("@")[0] || "there";
 
+  const subtitle = profile?.primaryGoal && goalSubtitles[profile.primaryGoal]
+    ? goalSubtitles[profile.primaryGoal]
+    : "Here's what's happening in the AI world today.";
+
+  const interestTags = profile?.interests
+    ?.map((i: string) => interestLabels[i])
+    .filter(Boolean)
+    .slice(0, 3) ?? [];
+
+  const featuredLabel = profile?.interests && profile.interests.length > 0
+    ? "Picked for You"
+    : "Featured Today";
+
   return (
     <div className="space-y-8">
       <div>
         <h1 className="text-3xl font-bold" data-testid="text-welcome">
           Welcome back, {displayName}!
         </h1>
-        <p className="text-muted-foreground mt-1">Here's what's happening in the AI world today.</p>
+        <p className="text-muted-foreground mt-1" data-testid="text-subtitle">{subtitle}</p>
+        {(profile?.primaryGoal || interestTags.length > 0) && (
+          <div className="flex items-center gap-2 mt-3 flex-wrap">
+            {profile?.primaryGoal && goalLabels[profile.primaryGoal] && (
+              <Badge variant="secondary" data-testid="badge-goal">
+                <Target className="w-3 h-3 mr-1" />
+                {goalLabels[profile.primaryGoal]}
+              </Badge>
+            )}
+            {interestTags.map((tag: string) => (
+              <Badge key={tag} variant="outline" data-testid={`badge-interest-${tag}`}>
+                {tag}
+              </Badge>
+            ))}
+          </div>
+        )}
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -281,7 +330,7 @@ export default function DashboardPage() {
             <div className="flex items-center justify-between mb-5 gap-4 flex-wrap">
               <div className="flex items-center gap-2">
                 <Sparkles className="w-5 h-5 text-primary" />
-                <h2 className="text-xl font-bold">Featured Today</h2>
+                <h2 className="text-xl font-bold" data-testid="text-featured-label">{featuredLabel}</h2>
               </div>
               <Link href="/tools">
                 <Button variant="ghost" size="sm" data-testid="link-view-all-tools">

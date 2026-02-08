@@ -26,6 +26,7 @@ export interface IStorage {
   getToolBySlug(slug: string): Promise<Tool | null>;
   getSimilarTools(tool: Tool, limit?: number): Promise<Tool[]>;
   getRecommendedTools(userId: string): Promise<Tool[]>;
+  getPersonalizedFeatured(userId: string): Promise<Tool[]>;
   createTool(tool: InsertTool): Promise<Tool>;
   getToolCount(): Promise<number>;
 
@@ -131,19 +132,104 @@ export class DatabaseStorage implements IStorage {
       return db.select().from(tools).limit(6);
     }
 
-    const conditions: any[] = [];
-    if (profile.industry) {
-      conditions.push(sql`${profile.industry} = ANY(${tools.industries})`);
+    const interestToCategory: Record<string, string[]> = {
+      writing: ["Content"],
+      coding: ["Development"],
+      design: ["Design"],
+      data: ["Analytics"],
+      marketing: ["Marketing"],
+      productivity: ["Productivity"],
+      customer_support: ["Content", "Productivity"],
+      research: ["Analytics", "Content"],
+      video_audio: ["Content", "Design"],
+      business_ops: ["Productivity", "Analytics"],
+    };
+
+    const goalToCategories: Record<string, string[]> = {
+      job_effectiveness: ["Productivity", "Content"],
+      business_growth: ["Marketing", "Analytics"],
+      learn_ai: ["Development", "Content", "Design"],
+      explore_career: ["Development", "Analytics", "Productivity"],
+    };
+
+    const targetCategories = new Set<string>();
+    if (profile.interests) {
+      for (const interest of profile.interests) {
+        const cats = interestToCategory[interest];
+        if (cats) cats.forEach((c) => targetCategories.add(c));
+      }
     }
-    if (profile.aiExperienceLevel) {
-      conditions.push(eq(tools.difficultyLevel, profile.aiExperienceLevel));
+    if (profile.primaryGoal) {
+      const cats = goalToCategories[profile.primaryGoal];
+      if (cats) cats.forEach((c) => targetCategories.add(c));
     }
 
-    const whereClause = conditions.length > 0 ? and(...conditions) : undefined;
-    const result = await db.select().from(tools).where(whereClause).limit(6);
+    const allTools = await db.select().from(tools);
 
-    if (result.length < 3) {
-      return db.select().from(tools).limit(6);
+    const scored = allTools.map((tool) => {
+      let score = 0;
+      if (targetCategories.size > 0 && targetCategories.has(tool.category)) {
+        score += 3;
+      }
+      if (profile.industry && tool.industries?.includes(profile.industry)) {
+        score += 2;
+      }
+      if (profile.aiExperienceLevel && tool.difficultyLevel === profile.aiExperienceLevel) {
+        score += 1;
+      }
+      return { tool, score };
+    });
+
+    scored.sort((a, b) => b.score - a.score);
+    const results = scored.filter((s) => s.score > 0).slice(0, 6).map((s) => s.tool);
+    if (results.length < 3) {
+      return allTools.slice(0, 6);
+    }
+    return results;
+  }
+
+  async getPersonalizedFeatured(userId: string): Promise<Tool[]> {
+    const profile = await this.getProfile(userId);
+    if (!profile) {
+      const featured = await db.select().from(tools).where(sql`${tools.featuredDate} IS NOT NULL`).limit(8);
+      return featured.length > 0 ? featured : db.select().from(tools).limit(8);
+    }
+
+    const interestToCategory: Record<string, string[]> = {
+      writing: ["Content"],
+      coding: ["Development"],
+      design: ["Design"],
+      data: ["Analytics"],
+      marketing: ["Marketing"],
+      productivity: ["Productivity"],
+      customer_support: ["Content", "Productivity"],
+      research: ["Analytics", "Content"],
+      video_audio: ["Content", "Design"],
+      business_ops: ["Productivity", "Analytics"],
+    };
+
+    const targetCategories = new Set<string>();
+    if (profile.interests) {
+      for (const interest of profile.interests) {
+        const cats = interestToCategory[interest];
+        if (cats) cats.forEach((c) => targetCategories.add(c));
+      }
+    }
+
+    if (targetCategories.size === 0) {
+      const featured = await db.select().from(tools).where(sql`${tools.featuredDate} IS NOT NULL`).limit(8);
+      return featured.length > 0 ? featured : db.select().from(tools).limit(8);
+    }
+
+    const catArray = Array.from(targetCategories);
+    const result = await db
+      .select()
+      .from(tools)
+      .where(inArray(tools.category, catArray))
+      .limit(8);
+
+    if (result.length < 4) {
+      return db.select().from(tools).limit(8);
     }
     return result;
   }
