@@ -39,6 +39,7 @@ export default function ProfilePage() {
     queryKey: ["/api/bookmarks"],
   });
 
+  const [contactEmail, setContactEmail] = useState("");
   const [industry, setIndustry] = useState("");
   const [jobTitle, setJobTitle] = useState("");
   const [aiExperience, setAiExperience] = useState("");
@@ -48,6 +49,7 @@ export default function ProfilePage() {
 
   useEffect(() => {
     if (profile) {
+      setContactEmail(profile.contactEmail || user?.email || "");
       setIndustry(profile.industry || "");
       setJobTitle(profile.jobTitle || "");
       setAiExperience(profile.aiExperienceLevel || "");
@@ -60,6 +62,7 @@ export default function ProfilePage() {
   const updateMutation = useMutation({
     mutationFn: async (overrides?: Partial<{ emailNotifications: string; pushNotifications: string }>) => {
       await apiRequest("PATCH", "/api/profile", {
+        contactEmail: contactEmail || null,
         industry: industry || null,
         jobTitle: jobTitle || null,
         aiExperienceLevel: aiExperience || null,
@@ -115,6 +118,18 @@ export default function ProfilePage() {
           </div>
         ) : (
           <div className="space-y-5">
+            <div className="space-y-2">
+              <Label>Email for updates</Label>
+              <Input
+                type="email"
+                value={contactEmail}
+                onChange={(e) => setContactEmail(e.target.value)}
+                placeholder="your@email.com"
+                data-testid="input-profile-email"
+              />
+              <p className="text-xs text-muted-foreground">We'll send your AI tips and recommendations to this address.</p>
+            </div>
+
             <div className="space-y-2">
               <Label>Industry</Label>
               <Select value={industry} onValueChange={setIndustry}>
@@ -175,7 +190,7 @@ export default function ProfilePage() {
               </RadioGroup>
             </div>
 
-            <Button onClick={() => updateMutation.mutate()} disabled={updateMutation.isPending} data-testid="button-save-profile">
+            <Button onClick={() => updateMutation.mutate({})} disabled={updateMutation.isPending} data-testid="button-save-profile">
               <Save className="w-4 h-4 mr-1.5" />
               {updateMutation.isPending ? "Saving..." : "Save Preferences"}
             </Button>

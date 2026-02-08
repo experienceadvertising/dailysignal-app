@@ -4,21 +4,105 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import type { Tool } from "@shared/schema";
+import type { Tool, UserProfile } from "@shared/schema";
 import { Bookmark, CalendarDays, Compass, Lightbulb, ArrowRight, Sparkles, ExternalLink, MessageSquare } from "lucide-react";
 import { Link } from "wouter";
 import { ToolCard } from "@/components/tool-card";
 
-const aiTips = [
-  "Try using AI writing assistants for first drafts, then edit for your voice and tone.",
+const tipsByGoal: Record<string, string[]> = {
+  job_effectiveness: [
+    "Use AI meeting assistants to auto-generate action items and follow-ups after every meeting.",
+    "Set up AI email drafting to respond 3x faster — then personalize before sending.",
+    "Try AI-powered project management tools to auto-prioritize your task list each morning.",
+    "Use AI presentation tools to create polished slide decks in minutes, not hours.",
+    "Automate your weekly reports with AI summarization tools that pull data from your apps.",
+    "Try an AI scheduling assistant to eliminate back-and-forth calendar coordination.",
+    "Use AI transcription to turn meetings into searchable, actionable notes instantly.",
+    "Set up AI-powered document review to catch errors and suggest improvements before sharing.",
+  ],
+  business_growth: [
+    "Use AI chatbots to handle customer inquiries 24/7 without hiring extra support staff.",
+    "Try AI-powered ad copy generators to A/B test messaging at scale.",
+    "Automate your social media scheduling with AI that picks the best posting times.",
+    "Use AI analytics to identify which customer segments are most profitable.",
+    "Try AI invoice and bookkeeping tools to save hours on financial admin every week.",
+    "Use AI competitive analysis tools to monitor what competitors are doing in real-time.",
+    "Set up AI lead scoring to focus your sales team on the highest-potential prospects.",
+    "Use AI for automated email sequences that nurture leads while you sleep.",
+  ],
+  learn_ai: [
+    "Start with ChatGPT or Claude to understand conversational AI — try asking it to explain concepts.",
+    "Explore AI image generators like Midjourney or DALL-E to see what creative AI can do.",
+    "Try an AI code assistant even if you're not a developer — it's a great way to learn programming basics.",
+    "Follow AI researchers on social media to stay ahead of the latest breakthroughs.",
+    "Experiment with AI voice cloning tools to understand the future of audio content.",
+    "Try building a simple AI workflow using no-code automation platforms.",
+    "Explore open-source AI models on Hugging Face to see what's possible beyond commercial tools.",
+    "Use AI summarization tools to quickly digest long research papers and articles.",
+  ],
+  explore_career: [
+    "Learn prompt engineering — it's one of the most in-demand AI skills right now.",
+    "Try building AI-powered prototypes to showcase in job applications and portfolios.",
+    "Explore AI certifications from Google, Microsoft, or AWS to boost your credentials.",
+    "Use AI resume builders to optimize your CV for applicant tracking systems.",
+    "Study how companies in your target industry are adopting AI — it'll give you interview talking points.",
+    "Practice using multiple AI tools daily to build genuine fluency employers are looking for.",
+    "Explore AI freelancing platforms where you can start earning while building experience.",
+    "Follow AI job boards to understand which roles are growing fastest.",
+  ],
+};
+
+const tipsByIndustry: Record<string, string[]> = {
+  Marketing: [
+    "Use AI to generate dozens of ad headline variations, then let performance data pick the winner.",
+    "Try AI SEO tools to find content gaps your competitors haven't covered yet.",
+  ],
+  Sales: [
+    "Use AI conversation intelligence tools to analyze your best sales calls and replicate what works.",
+    "Try AI-powered CRM enrichment to automatically fill in prospect details.",
+  ],
+  "Software Development": [
+    "Use AI pair programming tools — they can write boilerplate code while you focus on architecture.",
+    "Try AI code review tools to catch bugs and security issues before they reach production.",
+  ],
+  Design: [
+    "Use AI to generate mood boards and design variations in seconds, then refine your favorites.",
+    "Try AI background removal and image editing tools to speed up your design workflow.",
+  ],
+  Healthcare: [
+    "Explore AI documentation tools designed for medical professionals to save hours on paperwork.",
+    "Use AI scheduling tools built for healthcare to reduce patient no-shows.",
+  ],
+  Education: [
+    "Use AI to create personalized quiz questions and study materials for different learning levels.",
+    "Try AI grading assistants to provide faster, more detailed feedback to students.",
+  ],
+};
+
+const generalTips = [
   "Combine multiple AI tools for complex workflows — use one for research and another for content creation.",
   "Start with free AI tools to understand your needs before investing in premium options.",
-  "Use AI image generators to create unique visuals for presentations and social media.",
   "Set up AI-powered automations for repetitive tasks like email sorting and data entry.",
-  "Experiment with AI code assistants to speed up development, even if you're not a developer.",
-  "Use AI transcription tools to turn meetings into searchable, actionable notes.",
   "Leverage AI analytics tools to uncover patterns in your data you might miss manually.",
 ];
+
+function getPersonalizedTip(profile: UserProfile | null): string {
+  const pool: string[] = [];
+
+  if (profile?.primaryGoal && tipsByGoal[profile.primaryGoal]) {
+    pool.push(...tipsByGoal[profile.primaryGoal]);
+  }
+
+  if (profile?.industry && tipsByIndustry[profile.industry]) {
+    pool.push(...tipsByIndustry[profile.industry]);
+  }
+
+  if (pool.length === 0) {
+    pool.push(...generalTips);
+  }
+
+  return pool[Math.floor(Math.random() * pool.length)];
+}
 
 interface HNItem {
   title: string;
@@ -156,7 +240,11 @@ export default function DashboardPage() {
     queryKey: ["/api/bookmarks"],
   });
 
-  const tip = aiTips[Math.floor(Math.random() * aiTips.length)];
+  const { data: profile } = useQuery<UserProfile>({
+    queryKey: ["/api/profile"],
+  });
+
+  const tip = getPersonalizedTip(profile ?? null);
 
   const displayName = user?.firstName || user?.email?.split("@")[0] || "there";
 

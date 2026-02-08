@@ -1,6 +1,6 @@
 import { Switch, Route } from "wouter";
 import { queryClient } from "./lib/queryClient";
-import { QueryClientProvider } from "@tanstack/react-query";
+import { QueryClientProvider, useQuery } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { useAuth } from "@/hooks/use-auth";
@@ -20,6 +20,10 @@ import { useLocation } from "wouter";
 function ProtectedRoute({ component: Component }: { component: () => JSX.Element }) {
   const { user, isLoading } = useAuth();
   const [, navigate] = useLocation();
+  const { data: profile, isLoading: profileLoading } = useQuery<any>({
+    queryKey: ["/api/profile"],
+    enabled: !!user,
+  });
 
   useEffect(() => {
     if (!isLoading && !user) {
@@ -27,7 +31,13 @@ function ProtectedRoute({ component: Component }: { component: () => JSX.Element
     }
   }, [isLoading, user]);
 
-  if (isLoading) {
+  useEffect(() => {
+    if (user && !profileLoading && (!profile || profile.onboardingCompleted !== "true")) {
+      navigate("/onboarding");
+    }
+  }, [user, profile, profileLoading, navigate]);
+
+  if (isLoading || profileLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
         <Loader2 className="w-8 h-8 animate-spin text-primary" />
@@ -36,6 +46,7 @@ function ProtectedRoute({ component: Component }: { component: () => JSX.Element
   }
 
   if (!user) return null;
+  if (!profile || profile.onboardingCompleted !== "true") return null;
 
   return (
     <AppLayout>
@@ -79,8 +90,19 @@ function PublicToolsLayout({ children }: { children: React.ReactNode }) {
 
 function HomePage() {
   const { user, isLoading } = useAuth();
+  const [, navigate] = useLocation();
+  const { data: profile, isLoading: profileLoading } = useQuery<any>({
+    queryKey: ["/api/profile"],
+    enabled: !!user,
+  });
 
-  if (isLoading) {
+  useEffect(() => {
+    if (user && !profileLoading && (!profile || profile.onboardingCompleted !== "true")) {
+      navigate("/onboarding");
+    }
+  }, [user, profile, profileLoading, navigate]);
+
+  if (isLoading || (user && profileLoading)) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
         <Loader2 className="w-8 h-8 animate-spin text-primary" />
@@ -89,6 +111,7 @@ function HomePage() {
   }
 
   if (user) {
+    if (!profile || profile.onboardingCompleted !== "true") return null;
     return (
       <AppLayout>
         <DashboardPage />

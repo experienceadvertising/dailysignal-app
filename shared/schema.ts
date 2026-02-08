@@ -8,12 +8,17 @@ export * from "./models/auth";
 export const userProfiles = pgTable("user_profiles", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   userId: varchar("user_id").notNull(),
+  contactEmail: text("contact_email"),
+  primaryGoal: text("primary_goal"),
+  employmentStatus: text("employment_status"),
   industry: text("industry"),
   jobTitle: text("job_title"),
   aiExperienceLevel: text("ai_experience_level"),
+  interests: text("interests").array(),
   emailFrequency: text("email_frequency").default("daily"),
   emailNotifications: text("email_notifications").default("enabled"),
   pushNotifications: text("push_notifications").default("disabled"),
+  onboardingCompleted: text("onboarding_completed").default("false"),
   updatedAt: timestamp("updated_at").defaultNow(),
 });
 

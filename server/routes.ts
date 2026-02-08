@@ -6,11 +6,18 @@ import { z } from "zod";
 import { syncYCTools } from "./yc-sync";
 import { fetchHNFeed, getHNFeedItems } from "./hn-rss";
 
-const onboardingSchema = z.object({
+const profileSchema = z.object({
+  contactEmail: z.string().email().nullable().optional(),
+  primaryGoal: z.string().nullable().optional(),
+  employmentStatus: z.string().nullable().optional(),
   industry: z.string().nullable().optional(),
   jobTitle: z.string().nullable().optional(),
   aiExperienceLevel: z.enum(["beginner", "intermediate", "advanced"]).nullable().optional(),
+  interests: z.array(z.string()).nullable().optional(),
   emailFrequency: z.enum(["daily", "weekly", "important_only"]).optional().default("daily"),
+  emailNotifications: z.string().optional(),
+  pushNotifications: z.string().optional(),
+  onboardingCompleted: z.string().optional(),
 });
 
 const bookmarkSchema = z.object({
@@ -27,16 +34,13 @@ export async function registerRoutes(
   app.post("/api/onboarding", isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
-      const parsed = onboardingSchema.safeParse(req.body);
+      const parsed = profileSchema.safeParse(req.body);
       if (!parsed.success) {
         return res.status(400).json({ message: "Invalid data", errors: parsed.error.flatten() });
       }
-      const { industry, jobTitle, aiExperienceLevel, emailFrequency } = parsed.data;
       const profile = await storage.upsertProfile(userId, {
-        industry,
-        jobTitle,
-        aiExperienceLevel,
-        emailFrequency,
+        ...parsed.data,
+        onboardingCompleted: "true",
       });
       res.json(profile);
     } catch (error) {
@@ -59,17 +63,11 @@ export async function registerRoutes(
   app.patch("/api/profile", isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
-      const parsed = onboardingSchema.safeParse(req.body);
+      const parsed = profileSchema.safeParse(req.body);
       if (!parsed.success) {
         return res.status(400).json({ message: "Invalid data", errors: parsed.error.flatten() });
       }
-      const { industry, jobTitle, aiExperienceLevel, emailFrequency } = parsed.data;
-      const profile = await storage.upsertProfile(userId, {
-        industry,
-        jobTitle,
-        aiExperienceLevel,
-        emailFrequency,
-      });
+      const profile = await storage.upsertProfile(userId, parsed.data);
       res.json(profile);
     } catch (error) {
       console.error("Error updating profile:", error);
