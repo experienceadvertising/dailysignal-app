@@ -79,7 +79,7 @@ export default function OnboardingPage() {
 
   const saveMutation = useMutation({
     mutationFn: async () => {
-      await apiRequest("POST", "/api/onboarding", {
+      const res = await apiRequest("POST", "/api/onboarding", {
         contactEmail: contactEmail || null,
         primaryGoal: primaryGoal || null,
         employmentStatus: employmentStatus || null,
@@ -90,9 +90,10 @@ export default function OnboardingPage() {
         emailFrequency,
         onboardingCompleted: "true",
       });
+      return await res.json();
     },
-    onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: ["/api/profile"] });
+    onSuccess: (savedProfile) => {
+      queryClient.setQueryData(["/api/profile"], savedProfile);
       queryClient.invalidateQueries({ queryKey: ["/api/tools/recommended"] });
       toast({ title: "You're all set!", description: "Your personalized experience is ready." });
       navigate("/dashboard");
