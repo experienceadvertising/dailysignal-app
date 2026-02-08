@@ -3,6 +3,8 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { setupAuth, registerAuthRoutes, isAuthenticated } from "./replit_integrations/auth";
 import { z } from "zod";
+import { syncYCTools } from "./yc-sync";
+import { fetchHNFeed, getHNFeedItems } from "./hn-rss";
 
 const onboardingSchema = z.object({
   industry: z.string().nullable().optional(),
@@ -82,6 +84,7 @@ export async function registerRoutes(
         category,
         pricing,
         difficulty,
+        source,
         featured,
         limit,
         page,
@@ -96,6 +99,7 @@ export async function registerRoutes(
         category: category ? (category as string).split(",") : undefined,
         pricing: pricing ? (pricing as string).split(",") : undefined,
         difficulty: difficulty ? (difficulty as string).split(",") : undefined,
+        source: source as string,
         featured: featured === "true",
         limit: parsedLimit,
         offset,
@@ -197,6 +201,36 @@ export async function registerRoutes(
     } catch (error) {
       console.error("Error fetching newsletters:", error);
       res.status(500).json({ message: "Failed to fetch newsletters" });
+    }
+  });
+
+  app.post("/api/sync/yc", async (_req, res) => {
+    try {
+      const result = await syncYCTools();
+      res.json(result);
+    } catch (error) {
+      console.error("Error syncing YC tools:", error);
+      res.status(500).json({ message: "Failed to sync YC tools" });
+    }
+  });
+
+  app.get("/api/hn-feed", async (_req, res) => {
+    try {
+      const items = await getHNFeedItems();
+      res.json(items);
+    } catch (error) {
+      console.error("Error fetching HN feed:", error);
+      res.status(500).json({ message: "Failed to fetch HN feed" });
+    }
+  });
+
+  app.post("/api/sync/hn-newsletter", async (_req, res) => {
+    try {
+      const result = await fetchHNFeed();
+      res.json(result);
+    } catch (error) {
+      console.error("Error syncing HN newsletter:", error);
+      res.status(500).json({ message: "Failed to sync HN newsletter" });
     }
   });
 

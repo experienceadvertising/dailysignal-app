@@ -30,6 +30,11 @@ export const tools = pgTable("tools", {
   features: jsonb("features"),
   createdAt: timestamp("created_at").defaultNow(),
   featuredDate: date("featured_date"),
+  source: text("source").default("manual"),
+  ycBatch: text("yc_batch"),
+  ycUrl: text("yc_url"),
+  ycTeamSize: integer("yc_team_size"),
+  ycStatus: text("yc_status"),
 });
 
 export const userBookmarks = pgTable("user_bookmarks", {

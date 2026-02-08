@@ -24,6 +24,8 @@ function FilterPanel({
   setSelectedPricing,
   selectedDifficulty,
   setSelectedDifficulty,
+  selectedSource,
+  setSelectedSource,
 }: {
   selectedCategories: string[];
   setSelectedCategories: (v: string[]) => void;
@@ -31,14 +33,17 @@ function FilterPanel({
   setSelectedPricing: (v: string[]) => void;
   selectedDifficulty: string[];
   setSelectedDifficulty: (v: string[]) => void;
+  selectedSource: string;
+  setSelectedSource: (v: string) => void;
 }) {
   const clearAll = () => {
     setSelectedCategories([]);
     setSelectedPricing([]);
     setSelectedDifficulty([]);
+    setSelectedSource("");
   };
 
-  const hasFilters = selectedCategories.length > 0 || selectedPricing.length > 0 || selectedDifficulty.length > 0;
+  const hasFilters = selectedCategories.length > 0 || selectedPricing.length > 0 || selectedDifficulty.length > 0 || selectedSource !== "";
 
   const toggleItem = (arr: string[], item: string, setter: (v: string[]) => void) => {
     setter(arr.includes(item) ? arr.filter((a) => a !== item) : [...arr, item]);
@@ -96,6 +101,36 @@ function FilterPanel({
           ))}
         </div>
       </div>
+
+      <div>
+        <h3 className="font-semibold text-sm mb-3">Source</h3>
+        <div className="space-y-2.5">
+          <label className="flex items-center gap-2.5 cursor-pointer text-sm" data-testid="filter-source-all">
+            <Checkbox
+              checked={selectedSource === ""}
+              onCheckedChange={() => setSelectedSource("")}
+            />
+            All Sources
+          </label>
+          <label className="flex items-center gap-2.5 cursor-pointer text-sm" data-testid="filter-source-yc">
+            <Checkbox
+              checked={selectedSource === "yc"}
+              onCheckedChange={() => setSelectedSource(selectedSource === "yc" ? "" : "yc")}
+            />
+            <span className="flex items-center gap-1.5">
+              Y Combinator
+              <span className="text-xs px-1.5 py-0.5 rounded bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-400 font-medium">YC</span>
+            </span>
+          </label>
+          <label className="flex items-center gap-2.5 cursor-pointer text-sm" data-testid="filter-source-manual">
+            <Checkbox
+              checked={selectedSource === "manual"}
+              onCheckedChange={() => setSelectedSource(selectedSource === "manual" ? "" : "manual")}
+            />
+            Curated
+          </label>
+        </div>
+      </div>
     </div>
   );
 }
@@ -107,6 +142,7 @@ export default function ToolsDirectoryPage() {
   const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
   const [selectedPricing, setSelectedPricing] = useState<string[]>([]);
   const [selectedDifficulty, setSelectedDifficulty] = useState<string[]>([]);
+  const [selectedSource, setSelectedSource] = useState("");
   const [page, setPage] = useState(1);
 
   useEffect(() => {
@@ -114,7 +150,7 @@ export default function ToolsDirectoryPage() {
     return () => clearTimeout(timer);
   }, [search]);
 
-  useEffect(() => { setPage(1); }, [debouncedSearch, selectedCategories, selectedPricing, selectedDifficulty]);
+  useEffect(() => { setPage(1); }, [debouncedSearch, selectedCategories, selectedPricing, selectedDifficulty, selectedSource]);
 
   const buildQueryString = useCallback(() => {
     const params = new URLSearchParams();
@@ -122,10 +158,11 @@ export default function ToolsDirectoryPage() {
     if (selectedCategories.length) params.set("category", selectedCategories.join(","));
     if (selectedPricing.length) params.set("pricing", selectedPricing.join(","));
     if (selectedDifficulty.length) params.set("difficulty", selectedDifficulty.join(","));
+    if (selectedSource) params.set("source", selectedSource);
     params.set("page", String(page));
     params.set("limit", String(ITEMS_PER_PAGE));
     return params.toString();
-  }, [debouncedSearch, selectedCategories, selectedPricing, selectedDifficulty, page]);
+  }, [debouncedSearch, selectedCategories, selectedPricing, selectedDifficulty, selectedSource, page]);
 
   const { data, isLoading } = useQuery<{ tools: Tool[]; total: number }>({
     queryKey: ["/api/tools", buildQueryString()],
@@ -182,6 +219,8 @@ export default function ToolsDirectoryPage() {
                 setSelectedPricing={setSelectedPricing}
                 selectedDifficulty={selectedDifficulty}
                 setSelectedDifficulty={setSelectedDifficulty}
+                selectedSource={selectedSource}
+                setSelectedSource={setSelectedSource}
               />
             </div>
           </SheetContent>
@@ -199,6 +238,8 @@ export default function ToolsDirectoryPage() {
               setSelectedPricing={setSelectedPricing}
               selectedDifficulty={selectedDifficulty}
               setSelectedDifficulty={setSelectedDifficulty}
+              selectedSource={selectedSource}
+              setSelectedSource={setSelectedSource}
             />
           </Card>
         </div>
@@ -208,11 +249,14 @@ export default function ToolsDirectoryPage() {
             <p className="text-sm text-muted-foreground" data-testid="text-results-count">
               {total} tool{total !== 1 ? "s" : ""} found
             </p>
-            {(selectedCategories.length > 0 || selectedPricing.length > 0 || selectedDifficulty.length > 0) && (
+            {(selectedCategories.length > 0 || selectedPricing.length > 0 || selectedDifficulty.length > 0 || selectedSource) && (
               <div className="flex items-center gap-1.5 flex-wrap">
                 {[...selectedCategories, ...selectedPricing, ...selectedDifficulty].map((f) => (
                   <Badge key={f} variant="secondary" className="text-xs capitalize">{f}</Badge>
                 ))}
+                {selectedSource && (
+                  <Badge variant="secondary" className="text-xs">{selectedSource === "yc" ? "Y Combinator" : "Curated"}</Badge>
+                )}
               </div>
             )}
           </div>

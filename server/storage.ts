@@ -18,6 +18,7 @@ export interface IStorage {
     category?: string[];
     pricing?: string[];
     difficulty?: string[];
+    source?: string;
     featured?: boolean;
     limit?: number;
     offset?: number;
@@ -66,6 +67,7 @@ export class DatabaseStorage implements IStorage {
     category?: string[];
     pricing?: string[];
     difficulty?: string[];
+    source?: string;
     featured?: boolean;
     limit?: number;
     offset?: number;
@@ -85,6 +87,9 @@ export class DatabaseStorage implements IStorage {
     }
     if (params.difficulty?.length) {
       conditions.push(inArray(tools.difficultyLevel, params.difficulty));
+    }
+    if (params.source) {
+      conditions.push(eq(tools.source, params.source));
     }
 
     const whereClause = conditions.length > 0 ? and(...conditions) : undefined;

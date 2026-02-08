@@ -10,7 +10,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import type { Tool } from "@shared/schema";
-import { Bookmark, BookmarkCheck, ExternalLink, ArrowLeft, Star, Zap, Target } from "lucide-react";
+import { Bookmark, BookmarkCheck, ExternalLink, ArrowLeft, Star, Zap, Target, Users } from "lucide-react";
 
 const pricingColors: Record<string, string> = {
   free: "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400",
@@ -139,7 +139,26 @@ export default function ToolDetailPage() {
                 {tool.difficultyLevel}
               </span>
             )}
+            {tool.source === "yc" && (
+              <span className="text-xs px-2.5 py-1 rounded-md font-medium bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-400" data-testid="badge-yc-detail">
+                YC {tool.ycBatch}
+              </span>
+            )}
           </div>
+          {tool.source === "yc" && (tool.ycTeamSize || tool.ycUrl) && (
+            <div className="flex items-center gap-3 mt-2 text-sm text-muted-foreground flex-wrap">
+              {tool.ycTeamSize && (
+                <span className="flex items-center gap-1">
+                  <Users className="w-3.5 h-3.5" /> {tool.ycTeamSize} team members
+                </span>
+              )}
+              {tool.ycUrl && (
+                <a href={tool.ycUrl} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline" data-testid="link-yc-profile">
+                  View on Y Combinator
+                </a>
+              )}
+            </div>
+          )}
         </div>
         <div className="flex items-center gap-2 flex-shrink-0">
           {isAuthenticated && (

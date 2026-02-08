@@ -18,13 +18,13 @@ function HeroSection() {
             Discover 500+ AI tools curated for professionals
           </Badge>
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight tracking-tight">
-            Stay ahead with daily
+            Daily AI Tips
             <span className="block bg-gradient-to-r from-cyan-300 to-white bg-clip-text text-transparent">
-              AI tool discoveries
+              and Tools
             </span>
           </h1>
           <p className="text-lg md:text-xl text-indigo-100 max-w-2xl mx-auto leading-relaxed">
-            Your personalized AI education platform. Get curated tool recommendations, expert insights, and daily newsletters tailored to your industry.
+            Constantly giving you personalized tips and recommending the best AI tools for your workflow. Tailored to your industry, skill level, and goals.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
             <a href="/api/login">

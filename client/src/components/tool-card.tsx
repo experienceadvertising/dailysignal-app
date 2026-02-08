@@ -75,6 +75,11 @@ export function ToolCard({ tool, showBookmark = false, isBookmarked = false }: T
                 {tool.pricingType}
               </span>
             )}
+            {tool.source === "yc" && (
+              <span className="text-xs px-2 py-0.5 rounded-md font-medium bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-400" data-testid={`badge-yc-${tool.slug}`}>
+                YC {tool.ycBatch}
+              </span>
+            )}
           </div>
         </div>
         {showBookmark && (
