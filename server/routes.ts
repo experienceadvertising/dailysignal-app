@@ -1,16 +1,204 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
+import { setupAuth, registerAuthRoutes, isAuthenticated } from "./replit_integrations/auth";
+import { z } from "zod";
+
+const onboardingSchema = z.object({
+  industry: z.string().nullable().optional(),
+  jobTitle: z.string().nullable().optional(),
+  aiExperienceLevel: z.enum(["beginner", "intermediate", "advanced"]).nullable().optional(),
+  emailFrequency: z.enum(["daily", "weekly", "important_only"]).optional().default("daily"),
+});
+
+const bookmarkSchema = z.object({
+  toolId: z.string().min(1, "toolId is required"),
+});
 
 export async function registerRoutes(
   httpServer: Server,
   app: Express
 ): Promise<Server> {
-  // put application routes here
-  // prefix all routes with /api
+  await setupAuth(app);
+  registerAuthRoutes(app);
 
-  // use storage to perform CRUD operations on the storage interface
-  // e.g. storage.insertUser(user) or storage.getUserByUsername(username)
+  app.post("/api/onboarding", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const parsed = onboardingSchema.safeParse(req.body);
+      if (!parsed.success) {
+        return res.status(400).json({ message: "Invalid data", errors: parsed.error.flatten() });
+      }
+      const { industry, jobTitle, aiExperienceLevel, emailFrequency } = parsed.data;
+      const profile = await storage.upsertProfile(userId, {
+        industry,
+        jobTitle,
+        aiExperienceLevel,
+        emailFrequency,
+      });
+      res.json(profile);
+    } catch (error) {
+      console.error("Error saving onboarding:", error);
+      res.status(500).json({ message: "Failed to save profile" });
+    }
+  });
+
+  app.get("/api/profile", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const profile = await storage.getProfile(userId);
+      res.json(profile);
+    } catch (error) {
+      console.error("Error fetching profile:", error);
+      res.status(500).json({ message: "Failed to fetch profile" });
+    }
+  });
+
+  app.patch("/api/profile", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const parsed = onboardingSchema.safeParse(req.body);
+      if (!parsed.success) {
+        return res.status(400).json({ message: "Invalid data", errors: parsed.error.flatten() });
+      }
+      const { industry, jobTitle, aiExperienceLevel, emailFrequency } = parsed.data;
+      const profile = await storage.upsertProfile(userId, {
+        industry,
+        jobTitle,
+        aiExperienceLevel,
+        emailFrequency,
+      });
+      res.json(profile);
+    } catch (error) {
+      console.error("Error updating profile:", error);
+      res.status(500).json({ message: "Failed to update profile" });
+    }
+  });
+
+  app.get("/api/tools", async (req, res) => {
+    try {
+      const {
+        search,
+        category,
+        pricing,
+        difficulty,
+        featured,
+        limit,
+        page,
+      } = req.query;
+
+      const parsedLimit = limit ? parseInt(limit as string) : 12;
+      const parsedPage = page ? parseInt(page as string) : 1;
+      const offset = (parsedPage - 1) * parsedLimit;
+
+      const result = await storage.getTools({
+        search: search as string,
+        category: category ? (category as string).split(",") : undefined,
+        pricing: pricing ? (pricing as string).split(",") : undefined,
+        difficulty: difficulty ? (difficulty as string).split(",") : undefined,
+        featured: featured === "true",
+        limit: parsedLimit,
+        offset,
+      });
+
+      res.json(result);
+    } catch (error) {
+      console.error("Error fetching tools:", error);
+      res.status(500).json({ message: "Failed to fetch tools" });
+    }
+  });
+
+  app.get("/api/tools/recommended", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const tools = await storage.getRecommendedTools(userId);
+      res.json(tools);
+    } catch (error) {
+      console.error("Error fetching recommended tools:", error);
+      res.status(500).json({ message: "Failed to fetch recommended tools" });
+    }
+  });
+
+  app.get("/api/tools/:slug/similar", async (req, res) => {
+    try {
+      const tool = await storage.getToolBySlug(req.params.slug);
+      if (!tool) return res.status(404).json({ message: "Tool not found" });
+      const similar = await storage.getSimilarTools(tool);
+      res.json(similar);
+    } catch (error) {
+      console.error("Error fetching similar tools:", error);
+      res.status(500).json({ message: "Failed to fetch similar tools" });
+    }
+  });
+
+  app.get("/api/tools/:slug", async (req, res) => {
+    try {
+      const tool = await storage.getToolBySlug(req.params.slug);
+      if (!tool) return res.status(404).json({ message: "Tool not found" });
+      res.json(tool);
+    } catch (error) {
+      console.error("Error fetching tool:", error);
+      res.status(500).json({ message: "Failed to fetch tool" });
+    }
+  });
+
+  app.get("/api/bookmarks", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const ids = await storage.getBookmarkedToolIds(userId);
+      res.json(ids);
+    } catch (error) {
+      console.error("Error fetching bookmarks:", error);
+      res.status(500).json({ message: "Failed to fetch bookmarks" });
+    }
+  });
+
+  app.get("/api/bookmarks/tools", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const tools = await storage.getBookmarkedTools(userId);
+      res.json(tools);
+    } catch (error) {
+      console.error("Error fetching bookmarked tools:", error);
+      res.status(500).json({ message: "Failed to fetch bookmarked tools" });
+    }
+  });
+
+  app.post("/api/bookmarks", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const parsed = bookmarkSchema.safeParse(req.body);
+      if (!parsed.success) {
+        return res.status(400).json({ message: "toolId is required" });
+      }
+      const isNowBookmarked = await storage.toggleBookmark(userId, parsed.data.toolId);
+      res.json({ bookmarked: isNowBookmarked });
+    } catch (error) {
+      console.error("Error toggling bookmark:", error);
+      res.status(500).json({ message: "Failed to toggle bookmark" });
+    }
+  });
+
+  app.get("/api/dashboard/stats", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const stats = await storage.getDashboardStats(userId);
+      res.json(stats);
+    } catch (error) {
+      console.error("Error fetching dashboard stats:", error);
+      res.status(500).json({ message: "Failed to fetch stats" });
+    }
+  });
+
+  app.get("/api/newsletters", async (_req, res) => {
+    try {
+      const newsletters = await storage.getNewsletters();
+      res.json(newsletters);
+    } catch (error) {
+      console.error("Error fetching newsletters:", error);
+      res.status(500).json({ message: "Failed to fetch newsletters" });
+    }
+  });
 
   return httpServer;
 }

@@ -3,14 +3,122 @@ import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { useAuth } from "@/hooks/use-auth";
+import AppLayout from "@/components/app-layout";
+import LandingPage from "@/pages/landing";
+import DashboardPage from "@/pages/dashboard";
+import ToolsDirectoryPage from "@/pages/tools-directory";
+import ToolDetailPage from "@/pages/tool-detail";
+import OnboardingPage from "@/pages/onboarding";
+import ProfilePage from "@/pages/profile";
+import NewslettersPage from "@/pages/newsletters";
 import NotFound from "@/pages/not-found";
+import { Loader2 } from "lucide-react";
+import { useEffect } from "react";
+import { useLocation } from "wouter";
 
-function Router() {
+function ProtectedRoute({ component: Component }: { component: () => JSX.Element }) {
+  const { user, isLoading } = useAuth();
+  const [, navigate] = useLocation();
+
+  useEffect(() => {
+    if (!isLoading && !user) {
+      window.location.href = "/api/login";
+    }
+  }, [isLoading, user]);
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-background">
+        <Loader2 className="w-8 h-8 animate-spin text-primary" />
+      </div>
+    );
+  }
+
+  if (!user) return null;
+
+  return (
+    <AppLayout>
+      <Component />
+    </AppLayout>
+  );
+}
+
+function PublicToolsLayout({ children }: { children: React.ReactNode }) {
+  const { user } = useAuth();
+  if (user) {
+    return <AppLayout>{children}</AppLayout>;
+  }
+  return (
+    <div className="min-h-screen bg-background">
+      <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-lg border-b">
+        <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
+          <a href="/" className="flex items-center gap-2">
+            <div className="w-8 h-8 rounded-md bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>
+            </div>
+            <span className="font-bold text-lg hidden sm:block">AI Tools Academy</span>
+          </a>
+          <div className="flex items-center gap-3">
+            <a href="/api/login">
+              <button className="inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 bg-primary text-primary-foreground min-h-9 px-4 py-2" data-testid="button-login">
+                Log In
+              </button>
+            </a>
+          </div>
+        </div>
+      </nav>
+      <div className="pt-16">
+        <div className="max-w-6xl mx-auto px-4 py-6 md:py-8">
+          {children}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function HomePage() {
+  const { user, isLoading } = useAuth();
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-background">
+        <Loader2 className="w-8 h-8 animate-spin text-primary" />
+      </div>
+    );
+  }
+
+  if (user) {
+    return (
+      <AppLayout>
+        <DashboardPage />
+      </AppLayout>
+    );
+  }
+
+  return <LandingPage />;
+}
+
+function AppRouter() {
   return (
     <Switch>
-      {/* Add pages below */}
-      {/* <Route path="/" component={Home}/> */}
-      {/* Fallback to 404 */}
+      <Route path="/" component={HomePage} />
+      <Route path="/onboarding" component={OnboardingPage} />
+      <Route path="/tools/:slug">
+        <PublicToolsLayout><ToolDetailPage /></PublicToolsLayout>
+      </Route>
+      <Route path="/tools">
+        <PublicToolsLayout><ToolsDirectoryPage /></PublicToolsLayout>
+      </Route>
+      <Route path="/dashboard">
+        <ProtectedRoute component={DashboardPage} />
+      </Route>
+      <Route path="/profile">
+        <ProtectedRoute component={ProfilePage} />
+      </Route>
+      <Route path="/newsletters">
+        <ProtectedRoute component={NewslettersPage} />
+      </Route>
       <Route component={NotFound} />
     </Switch>
   );
@@ -21,7 +129,7 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <Toaster />
-        <Router />
+        <AppRouter />
       </TooltipProvider>
     </QueryClientProvider>
   );

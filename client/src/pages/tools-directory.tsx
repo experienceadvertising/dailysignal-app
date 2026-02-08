@@ -1,0 +1,284 @@
+import { useState, useEffect, useCallback } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Skeleton } from "@/components/ui/skeleton";
+import { ToolCard } from "@/components/tool-card";
+import { useAuth } from "@/hooks/use-auth";
+import type { Tool } from "@shared/schema";
+import { Search, X, SlidersHorizontal, ChevronLeft, ChevronRight } from "lucide-react";
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+
+const categories = ["Content", "Design", "Productivity", "Analytics", "Development", "Marketing"];
+const pricingOptions = ["free", "freemium", "paid"];
+const difficultyOptions = ["beginner", "intermediate", "advanced"];
+const ITEMS_PER_PAGE = 12;
+
+function FilterPanel({
+  selectedCategories,
+  setSelectedCategories,
+  selectedPricing,
+  setSelectedPricing,
+  selectedDifficulty,
+  setSelectedDifficulty,
+}: {
+  selectedCategories: string[];
+  setSelectedCategories: (v: string[]) => void;
+  selectedPricing: string[];
+  setSelectedPricing: (v: string[]) => void;
+  selectedDifficulty: string[];
+  setSelectedDifficulty: (v: string[]) => void;
+}) {
+  const clearAll = () => {
+    setSelectedCategories([]);
+    setSelectedPricing([]);
+    setSelectedDifficulty([]);
+  };
+
+  const hasFilters = selectedCategories.length > 0 || selectedPricing.length > 0 || selectedDifficulty.length > 0;
+
+  const toggleItem = (arr: string[], item: string, setter: (v: string[]) => void) => {
+    setter(arr.includes(item) ? arr.filter((a) => a !== item) : [...arr, item]);
+  };
+
+  return (
+    <div className="space-y-6">
+      {hasFilters && (
+        <Button variant="ghost" size="sm" onClick={clearAll} className="w-full justify-start" data-testid="button-clear-filters">
+          <X className="w-4 h-4 mr-1.5" /> Clear all filters
+        </Button>
+      )}
+
+      <div>
+        <h3 className="font-semibold text-sm mb-3">Category</h3>
+        <div className="space-y-2.5">
+          {categories.map((cat) => (
+            <label key={cat} className="flex items-center gap-2.5 cursor-pointer text-sm" data-testid={`filter-category-${cat.toLowerCase()}`}>
+              <Checkbox
+                checked={selectedCategories.includes(cat)}
+                onCheckedChange={() => toggleItem(selectedCategories, cat, setSelectedCategories)}
+              />
+              {cat}
+            </label>
+          ))}
+        </div>
+      </div>
+
+      <div>
+        <h3 className="font-semibold text-sm mb-3">Pricing</h3>
+        <div className="space-y-2.5">
+          {pricingOptions.map((p) => (
+            <label key={p} className="flex items-center gap-2.5 cursor-pointer text-sm capitalize" data-testid={`filter-pricing-${p}`}>
+              <Checkbox
+                checked={selectedPricing.includes(p)}
+                onCheckedChange={() => toggleItem(selectedPricing, p, setSelectedPricing)}
+              />
+              {p}
+            </label>
+          ))}
+        </div>
+      </div>
+
+      <div>
+        <h3 className="font-semibold text-sm mb-3">Difficulty</h3>
+        <div className="space-y-2.5">
+          {difficultyOptions.map((d) => (
+            <label key={d} className="flex items-center gap-2.5 cursor-pointer text-sm capitalize" data-testid={`filter-difficulty-${d}`}>
+              <Checkbox
+                checked={selectedDifficulty.includes(d)}
+                onCheckedChange={() => toggleItem(selectedDifficulty, d, setSelectedDifficulty)}
+              />
+              {d}
+            </label>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default function ToolsDirectoryPage() {
+  const { isAuthenticated } = useAuth();
+  const [search, setSearch] = useState("");
+  const [debouncedSearch, setDebouncedSearch] = useState("");
+  const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
+  const [selectedPricing, setSelectedPricing] = useState<string[]>([]);
+  const [selectedDifficulty, setSelectedDifficulty] = useState<string[]>([]);
+  const [page, setPage] = useState(1);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setDebouncedSearch(search), 300);
+    return () => clearTimeout(timer);
+  }, [search]);
+
+  useEffect(() => { setPage(1); }, [debouncedSearch, selectedCategories, selectedPricing, selectedDifficulty]);
+
+  const buildQueryString = useCallback(() => {
+    const params = new URLSearchParams();
+    if (debouncedSearch) params.set("search", debouncedSearch);
+    if (selectedCategories.length) params.set("category", selectedCategories.join(","));
+    if (selectedPricing.length) params.set("pricing", selectedPricing.join(","));
+    if (selectedDifficulty.length) params.set("difficulty", selectedDifficulty.join(","));
+    params.set("page", String(page));
+    params.set("limit", String(ITEMS_PER_PAGE));
+    return params.toString();
+  }, [debouncedSearch, selectedCategories, selectedPricing, selectedDifficulty, page]);
+
+  const { data, isLoading } = useQuery<{ tools: Tool[]; total: number }>({
+    queryKey: ["/api/tools", buildQueryString()],
+    queryFn: async () => {
+      const res = await fetch(`/api/tools?${buildQueryString()}`);
+      if (!res.ok) throw new Error("Failed to fetch tools");
+      return res.json();
+    },
+  });
+
+  const { data: bookmarkedIds } = useQuery<string[]>({
+    queryKey: ["/api/bookmarks"],
+    enabled: isAuthenticated,
+  });
+
+  const tools = data?.tools ?? [];
+  const total = data?.total ?? 0;
+  const totalPages = Math.ceil(total / ITEMS_PER_PAGE);
+
+  return (
+    <div className="space-y-6">
+      <div>
+        <h1 className="text-3xl font-bold">AI Tool Directory</h1>
+        <p className="text-muted-foreground mt-1">Discover and compare the best AI tools for your workflow.</p>
+      </div>
+
+      <div className="flex items-center gap-3">
+        <div className="relative flex-1">
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+          <Input
+            type="search"
+            placeholder="Search tools..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            className="pl-10"
+            data-testid="input-search-tools"
+          />
+        </div>
+        <Sheet>
+          <SheetTrigger asChild>
+            <Button variant="outline" size="icon" className="lg:hidden" data-testid="button-mobile-filters">
+              <SlidersHorizontal className="w-4 h-4" />
+            </Button>
+          </SheetTrigger>
+          <SheetContent side="left" className="w-72">
+            <SheetHeader>
+              <SheetTitle>Filters</SheetTitle>
+            </SheetHeader>
+            <div className="mt-6">
+              <FilterPanel
+                selectedCategories={selectedCategories}
+                setSelectedCategories={setSelectedCategories}
+                selectedPricing={selectedPricing}
+                setSelectedPricing={setSelectedPricing}
+                selectedDifficulty={selectedDifficulty}
+                setSelectedDifficulty={setSelectedDifficulty}
+              />
+            </div>
+          </SheetContent>
+        </Sheet>
+      </div>
+
+      <div className="flex gap-6">
+        <div className="hidden lg:block w-56 flex-shrink-0">
+          <Card className="p-5 sticky top-24">
+            <h2 className="font-semibold mb-4">Filters</h2>
+            <FilterPanel
+              selectedCategories={selectedCategories}
+              setSelectedCategories={setSelectedCategories}
+              selectedPricing={selectedPricing}
+              setSelectedPricing={setSelectedPricing}
+              selectedDifficulty={selectedDifficulty}
+              setSelectedDifficulty={setSelectedDifficulty}
+            />
+          </Card>
+        </div>
+
+        <div className="flex-1 min-w-0">
+          <div className="flex items-center justify-between mb-4 gap-2 flex-wrap">
+            <p className="text-sm text-muted-foreground" data-testid="text-results-count">
+              {total} tool{total !== 1 ? "s" : ""} found
+            </p>
+            {(selectedCategories.length > 0 || selectedPricing.length > 0 || selectedDifficulty.length > 0) && (
+              <div className="flex items-center gap-1.5 flex-wrap">
+                {[...selectedCategories, ...selectedPricing, ...selectedDifficulty].map((f) => (
+                  <Badge key={f} variant="secondary" className="text-xs capitalize">{f}</Badge>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {isLoading ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+              {[1, 2, 3, 4, 5, 6].map((i) => (
+                <Card key={i} className="p-5 animate-pulse">
+                  <div className="flex items-center gap-3 mb-3">
+                    <div className="w-10 h-10 rounded-md bg-muted" />
+                    <div className="space-y-2 flex-1">
+                      <div className="h-4 bg-muted rounded w-24" />
+                      <div className="h-3 bg-muted rounded w-16" />
+                    </div>
+                  </div>
+                  <div className="h-3 bg-muted rounded w-full mt-2" />
+                  <div className="h-3 bg-muted rounded w-3/4 mt-1.5" />
+                </Card>
+              ))}
+            </div>
+          ) : tools.length === 0 ? (
+            <Card className="p-12 text-center">
+              <Search className="w-10 h-10 text-muted-foreground mx-auto mb-4" />
+              <h3 className="font-semibold text-lg mb-1">No tools found</h3>
+              <p className="text-muted-foreground text-sm">Try adjusting your search or filters.</p>
+            </Card>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+              {tools.map((tool) => (
+                <ToolCard
+                  key={tool.id}
+                  tool={tool}
+                  showBookmark={isAuthenticated}
+                  isBookmarked={bookmarkedIds?.includes(tool.id) ?? false}
+                />
+              ))}
+            </div>
+          )}
+
+          {totalPages > 1 && (
+            <div className="flex items-center justify-center gap-2 mt-8">
+              <Button
+                variant="outline"
+                size="icon"
+                disabled={page <= 1}
+                onClick={() => setPage((p) => Math.max(1, p - 1))}
+                data-testid="button-prev-page"
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </Button>
+              <span className="text-sm text-muted-foreground px-3">
+                Page {page} of {totalPages}
+              </span>
+              <Button
+                variant="outline"
+                size="icon"
+                disabled={page >= totalPages}
+                onClick={() => setPage((p) => p + 1)}
+                data-testid="button-next-page"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </Button>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
