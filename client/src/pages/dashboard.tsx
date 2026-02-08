@@ -1,107 +1,42 @@
+import { useState, useCallback } from "react";
 import { useAuth } from "@/hooks/use-auth";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useMutation, useQueryClient, useInfiniteQuery } from "@tanstack/react-query";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { Tool, UserProfile } from "@shared/schema";
-import { Bookmark, CalendarDays, Compass, Lightbulb, ArrowRight, Sparkles, ExternalLink, MessageSquare, Target } from "lucide-react";
+import {
+  Bookmark, CalendarDays, Compass, Lightbulb, ArrowRight,
+  Sparkles, ExternalLink, MessageSquare, Target, X,
+  Zap, BookOpen, Workflow, Trophy, Eye, Wrench,
+  ChevronDown, ArrowUpRight,
+} from "lucide-react";
 import { Link } from "wouter";
 import { ToolCard } from "@/components/tool-card";
+import { apiRequest } from "@/lib/queryClient";
 
-const tipsByGoal: Record<string, string[]> = {
-  job_effectiveness: [
-    "Use AI meeting assistants to auto-generate action items and follow-ups after every meeting.",
-    "Set up AI email drafting to respond 3x faster — then personalize before sending.",
-    "Try AI-powered project management tools to auto-prioritize your task list each morning.",
-    "Use AI presentation tools to create polished slide decks in minutes, not hours.",
-    "Automate your weekly reports with AI summarization tools that pull data from your apps.",
-    "Try an AI scheduling assistant to eliminate back-and-forth calendar coordination.",
-    "Use AI transcription to turn meetings into searchable, actionable notes instantly.",
-    "Set up AI-powered document review to catch errors and suggest improvements before sharing.",
-  ],
-  business_growth: [
-    "Use AI chatbots to handle customer inquiries 24/7 without hiring extra support staff.",
-    "Try AI-powered ad copy generators to A/B test messaging at scale.",
-    "Automate your social media scheduling with AI that picks the best posting times.",
-    "Use AI analytics to identify which customer segments are most profitable.",
-    "Try AI invoice and bookkeeping tools to save hours on financial admin every week.",
-    "Use AI competitive analysis tools to monitor what competitors are doing in real-time.",
-    "Set up AI lead scoring to focus your sales team on the highest-potential prospects.",
-    "Use AI for automated email sequences that nurture leads while you sleep.",
-  ],
-  learn_ai: [
-    "Start with ChatGPT or Claude to understand conversational AI — try asking it to explain concepts.",
-    "Explore AI image generators like Midjourney or DALL-E to see what creative AI can do.",
-    "Try an AI code assistant even if you're not a developer — it's a great way to learn programming basics.",
-    "Follow AI researchers on social media to stay ahead of the latest breakthroughs.",
-    "Experiment with AI voice cloning tools to understand the future of audio content.",
-    "Try building a simple AI workflow using no-code automation platforms.",
-    "Explore open-source AI models on Hugging Face to see what's possible beyond commercial tools.",
-    "Use AI summarization tools to quickly digest long research papers and articles.",
-  ],
-  explore_career: [
-    "Learn prompt engineering — it's one of the most in-demand AI skills right now.",
-    "Try building AI-powered prototypes to showcase in job applications and portfolios.",
-    "Explore AI certifications from Google, Microsoft, or AWS to boost your credentials.",
-    "Use AI resume builders to optimize your CV for applicant tracking systems.",
-    "Study how companies in your target industry are adopting AI — it'll give you interview talking points.",
-    "Practice using multiple AI tools daily to build genuine fluency employers are looking for.",
-    "Explore AI freelancing platforms where you can start earning while building experience.",
-    "Follow AI job boards to understand which roles are growing fastest.",
-  ],
-};
+interface FeedItemData {
+  id: string;
+  type: "tip" | "strategy" | "workflow" | "challenge" | "insight" | "tool_spotlight";
+  title: string;
+  body: string;
+  category: string;
+  goals: string[];
+  interests: string[];
+  industries: string[];
+  difficulty: "beginner" | "intermediate" | "advanced" | "all";
+  actionLabel?: string;
+  actionUrl?: string;
+  toolSlug?: string;
+  score: number;
+}
 
-const tipsByIndustry: Record<string, string[]> = {
-  Marketing: [
-    "Use AI to generate dozens of ad headline variations, then let performance data pick the winner.",
-    "Try AI SEO tools to find content gaps your competitors haven't covered yet.",
-  ],
-  Sales: [
-    "Use AI conversation intelligence tools to analyze your best sales calls and replicate what works.",
-    "Try AI-powered CRM enrichment to automatically fill in prospect details.",
-  ],
-  "Software Development": [
-    "Use AI pair programming tools — they can write boilerplate code while you focus on architecture.",
-    "Try AI code review tools to catch bugs and security issues before they reach production.",
-  ],
-  Design: [
-    "Use AI to generate mood boards and design variations in seconds, then refine your favorites.",
-    "Try AI background removal and image editing tools to speed up your design workflow.",
-  ],
-  Healthcare: [
-    "Explore AI documentation tools designed for medical professionals to save hours on paperwork.",
-    "Use AI scheduling tools built for healthcare to reduce patient no-shows.",
-  ],
-  Education: [
-    "Use AI to create personalized quiz questions and study materials for different learning levels.",
-    "Try AI grading assistants to provide faster, more detailed feedback to students.",
-  ],
-};
-
-const generalTips = [
-  "Combine multiple AI tools for complex workflows — use one for research and another for content creation.",
-  "Start with free AI tools to understand your needs before investing in premium options.",
-  "Set up AI-powered automations for repetitive tasks like email sorting and data entry.",
-  "Leverage AI analytics tools to uncover patterns in your data you might miss manually.",
-];
-
-function getPersonalizedTip(profile: UserProfile | null): string {
-  const pool: string[] = [];
-
-  if (profile?.primaryGoal && tipsByGoal[profile.primaryGoal]) {
-    pool.push(...tipsByGoal[profile.primaryGoal]);
-  }
-
-  if (profile?.industry && tipsByIndustry[profile.industry]) {
-    pool.push(...tipsByIndustry[profile.industry]);
-  }
-
-  if (pool.length === 0) {
-    pool.push(...generalTips);
-  }
-
-  return pool[Math.floor(Math.random() * pool.length)];
+interface FeedResponse {
+  items: FeedItemData[];
+  total: number;
+  page: number;
+  hasMore: boolean;
 }
 
 const goalLabels: Record<string, string> = {
@@ -112,10 +47,10 @@ const goalLabels: Record<string, string> = {
 };
 
 const goalSubtitles: Record<string, string> = {
-  job_effectiveness: "Tools and tips selected to boost your productivity and streamline your workflow.",
-  business_growth: "AI tools handpicked to help you scale, automate, and grow your business.",
-  learn_ai: "Curated resources to help you understand and experiment with AI technology.",
-  explore_career: "Tools and insights to help you build skills for an AI-focused career.",
+  job_effectiveness: "Tips and strategies selected to boost your productivity and streamline your workflow.",
+  business_growth: "AI strategies handpicked to help you scale, automate, and grow your business.",
+  learn_ai: "Curated tips and resources to help you understand and experiment with AI.",
+  explore_career: "Strategies and insights to help you build skills for an AI-focused career.",
 };
 
 const interestLabels: Record<string, string> = {
@@ -131,6 +66,52 @@ const interestLabels: Record<string, string> = {
   business_ops: "Business Operations",
 };
 
+const feedTypeConfig: Record<string, { icon: any; label: string; color: string; bgColor: string }> = {
+  tip: {
+    icon: Lightbulb,
+    label: "Quick Tip",
+    color: "text-amber-600 dark:text-amber-400",
+    bgColor: "bg-amber-100 dark:bg-amber-900/30",
+  },
+  strategy: {
+    icon: Target,
+    label: "Strategy",
+    color: "text-indigo-600 dark:text-indigo-400",
+    bgColor: "bg-indigo-100 dark:bg-indigo-900/30",
+  },
+  workflow: {
+    icon: Workflow,
+    label: "Workflow",
+    color: "text-emerald-600 dark:text-emerald-400",
+    bgColor: "bg-emerald-100 dark:bg-emerald-900/30",
+  },
+  challenge: {
+    icon: Trophy,
+    label: "Challenge",
+    color: "text-purple-600 dark:text-purple-400",
+    bgColor: "bg-purple-100 dark:bg-purple-900/30",
+  },
+  insight: {
+    icon: Eye,
+    label: "Insight",
+    color: "text-sky-600 dark:text-sky-400",
+    bgColor: "bg-sky-100 dark:bg-sky-900/30",
+  },
+  tool_spotlight: {
+    icon: Wrench,
+    label: "Tool Spotlight",
+    color: "text-rose-600 dark:text-rose-400",
+    bgColor: "bg-rose-100 dark:bg-rose-900/30",
+  },
+};
+
+const difficultyLabels: Record<string, string> = {
+  beginner: "Beginner-Friendly",
+  intermediate: "Intermediate",
+  advanced: "Advanced",
+  all: "All Levels",
+};
+
 interface HNItem {
   title: string;
   link: string;
@@ -140,17 +121,70 @@ interface HNItem {
 
 function StatCard({ icon: Icon, label, value, loading }: { icon: any; label: string; value: number | string; loading: boolean }) {
   return (
-    <Card className="p-5">
-      <div className="flex items-center gap-4">
-        <div className="w-10 h-10 rounded-md bg-primary/10 flex items-center justify-center flex-shrink-0">
-          <Icon className="w-5 h-5 text-primary" />
+    <Card className="p-4">
+      <div className="flex items-center gap-3">
+        <div className="w-9 h-9 rounded-md bg-primary/10 flex items-center justify-center flex-shrink-0">
+          <Icon className="w-4 h-4 text-primary" />
         </div>
         <div>
-          <p className="text-sm text-muted-foreground">{label}</p>
+          <p className="text-xs text-muted-foreground">{label}</p>
           {loading ? (
-            <Skeleton className="h-7 w-12 mt-1" />
+            <Skeleton className="h-6 w-10 mt-0.5" />
           ) : (
-            <p className="text-2xl font-bold" data-testid={`stat-${label.toLowerCase().replace(/\s+/g, '-')}`}>{value}</p>
+            <p className="text-xl font-bold" data-testid={`stat-${label.toLowerCase().replace(/\s+/g, '-')}`}>{value}</p>
+          )}
+        </div>
+      </div>
+    </Card>
+  );
+}
+
+function FeedCard({ item, onDismiss }: { item: FeedItemData; onDismiss: (id: string) => void }) {
+  const config = feedTypeConfig[item.type] || feedTypeConfig.tip;
+  const Icon = config.icon;
+
+  return (
+    <Card className="p-5 relative group" data-testid={`feed-item-${item.id}`}>
+      <div className="absolute top-3 right-3 invisible group-hover:visible">
+        <Button
+          size="icon"
+          variant="ghost"
+          onClick={() => onDismiss(item.id)}
+          data-testid={`button-dismiss-${item.id}`}
+        >
+          <X className="w-4 h-4" />
+        </Button>
+      </div>
+
+      <div className="flex items-start gap-4">
+        <div className={`w-10 h-10 rounded-md ${config.bgColor} flex items-center justify-center flex-shrink-0`}>
+          <Icon className={`w-5 h-5 ${config.color}`} />
+        </div>
+        <div className="min-w-0 flex-1 pr-8">
+          <div className="flex items-center gap-2 mb-1.5 flex-wrap">
+            <Badge variant="secondary" className="text-xs">
+              {config.label}
+            </Badge>
+            <Badge variant="outline" className="text-xs">
+              {item.category}
+            </Badge>
+            {item.difficulty !== "all" && (
+              <span className="text-xs text-muted-foreground">
+                {difficultyLabels[item.difficulty]}
+              </span>
+            )}
+          </div>
+          <h3 className="font-semibold text-base mb-2" data-testid={`text-feed-title-${item.id}`}>{item.title}</h3>
+          <p className="text-sm text-muted-foreground leading-relaxed" data-testid={`text-feed-body-${item.id}`}>{item.body}</p>
+
+          {item.toolSlug && (
+            <div className="mt-3">
+              <Link href={`/tools/${item.toolSlug}`}>
+                <Button variant="outline" size="sm" data-testid={`link-tool-${item.toolSlug}`}>
+                  View Tool <ArrowUpRight className="w-3.5 h-3.5 ml-1" />
+                </Button>
+              </Link>
+            </div>
           )}
         </div>
       </div>
@@ -195,12 +229,12 @@ function HNFeedSection() {
       <div className="flex items-center justify-between mb-4 gap-4 flex-wrap">
         <div className="flex items-center gap-2">
           <MessageSquare className="w-5 h-5 text-orange-500" />
-          <h2 className="text-lg font-bold">Trending AI News</h2>
-          <Badge variant="secondary" className="text-xs">Live from HN</Badge>
+          <h2 className="text-base font-bold">Trending AI News</h2>
+          <Badge variant="secondary" className="text-xs">Live</Badge>
         </div>
         <a href="https://news.ycombinator.com" target="_blank" rel="noopener noreferrer">
           <Button variant="ghost" size="sm" data-testid="link-hn-source">
-            Source <ExternalLink className="w-3.5 h-3.5 ml-1" />
+            <ExternalLink className="w-3.5 h-3.5" />
           </Button>
         </a>
       </div>
@@ -242,18 +276,8 @@ function HNFeedSection() {
   );
 }
 
-export default function DashboardPage() {
-  const { user } = useAuth();
-
-  const { data: stats, isLoading: statsLoading } = useQuery<{ bookmarked: number; daysActive: number; toolsExplored: number }>({
-    queryKey: ["/api/dashboard/stats"],
-  });
-
-  const { data: featuredTools, isLoading: featuredLoading } = useQuery<Tool[]>({
-    queryKey: ["/api/tools/personalized-featured"],
-  });
-
-  const { data: recommendedTools, isLoading: recommendedLoading } = useQuery<Tool[]>({
+function RecommendedToolsSection() {
+  const { data: recommendedTools, isLoading } = useQuery<Tool[]>({
     queryKey: ["/api/tools/recommended"],
   });
 
@@ -261,29 +285,134 @@ export default function DashboardPage() {
     queryKey: ["/api/bookmarks"],
   });
 
+  if (isLoading) {
+    return (
+      <Card className="p-5">
+        <div className="flex items-center gap-2 mb-4">
+          <Skeleton className="w-5 h-5" />
+          <Skeleton className="h-6 w-40" />
+        </div>
+        <div className="space-y-3">
+          {[1, 2, 3].map((i) => (
+            <Skeleton key={i} className="h-16 w-full rounded-md" />
+          ))}
+        </div>
+      </Card>
+    );
+  }
+
+  if (!recommendedTools || recommendedTools.length === 0) return null;
+
+  return (
+    <Card className="p-5">
+      <div className="flex items-center justify-between mb-4 gap-4 flex-wrap">
+        <div className="flex items-center gap-2">
+          <Compass className="w-5 h-5 text-primary" />
+          <h2 className="text-base font-bold">Top Tools for You</h2>
+        </div>
+        <Link href="/tools">
+          <Button variant="ghost" size="sm" data-testid="link-browse-tools">
+            Browse All <ArrowRight className="w-3.5 h-3.5 ml-1" />
+          </Button>
+        </Link>
+      </div>
+      <div className="space-y-2">
+        {recommendedTools.slice(0, 5).map((tool) => (
+          <Link key={tool.id} href={`/tools/${tool.slug}`}>
+            <div className="flex items-center gap-3 p-2.5 rounded-md hover-elevate cursor-pointer" data-testid={`link-recommended-${tool.slug}`}>
+              <img
+                src={tool.logoUrl || `https://ui-avatars.com/api/?name=${encodeURIComponent(tool.name)}&size=64&background=6366f1&color=fff&bold=true`}
+                alt={tool.name}
+                className="w-8 h-8 rounded-md object-cover flex-shrink-0"
+              />
+              <div className="min-w-0 flex-1">
+                <p className="text-sm font-medium truncate">{tool.name}</p>
+                <p className="text-xs text-muted-foreground truncate">{tool.category}</p>
+              </div>
+              {tool.pricingType === "free" && (
+                <Badge variant="secondary" className="text-xs flex-shrink-0">Free</Badge>
+              )}
+            </div>
+          </Link>
+        ))}
+      </div>
+    </Card>
+  );
+}
+
+export default function DashboardPage() {
+  const { user } = useAuth();
+  const queryClient = useQueryClient();
+  const [activeFilter, setActiveFilter] = useState<string>("all");
+
+  const { data: stats, isLoading: statsLoading } = useQuery<{ bookmarked: number; daysActive: number; toolsExplored: number }>({
+    queryKey: ["/api/dashboard/stats"],
+  });
+
   const { data: profile } = useQuery<UserProfile>({
     queryKey: ["/api/profile"],
   });
 
-  const tip = getPersonalizedTip(profile ?? null);
+  const {
+    data: feedData,
+    isLoading: feedLoading,
+    fetchNextPage,
+    hasNextPage,
+    isFetchingNextPage,
+  } = useInfiniteQuery<FeedResponse>({
+    queryKey: ["/api/feed"],
+    queryFn: async ({ pageParam }) => {
+      const res = await fetch(`/api/feed?page=${pageParam}&limit=10`);
+      if (!res.ok) throw new Error("Failed to fetch feed");
+      return res.json();
+    },
+    initialPageParam: 1,
+    getNextPageParam: (lastPage) => lastPage.hasMore ? lastPage.page + 1 : undefined,
+  });
+
+  const dismissMutation = useMutation({
+    mutationFn: async (feedItemId: string) => {
+      await apiRequest("POST", "/api/feed/dismiss", { feedItemId });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/feed"] });
+    },
+  });
+
+  const handleDismiss = useCallback((id: string) => {
+    dismissMutation.mutate(id);
+  }, [dismissMutation]);
 
   const displayName = user?.firstName || user?.email?.split("@")[0] || "there";
 
   const subtitle = profile?.primaryGoal && goalSubtitles[profile.primaryGoal]
     ? goalSubtitles[profile.primaryGoal]
-    : "Here's what's happening in the AI world today.";
+    : "Your personalized AI tips, strategies, and tool recommendations.";
 
   const interestTags = profile?.interests
     ?.map((i: string) => interestLabels[i])
     .filter(Boolean)
     .slice(0, 3) ?? [];
 
-  const featuredLabel = profile?.interests && profile.interests.length > 0
-    ? "Picked for You"
-    : "Featured Today";
+  const allFeedItems = feedData?.pages.flatMap((p) => p.items) ?? [];
+  const totalItems = feedData?.pages[0]?.total ?? 0;
+
+  const filteredItems = activeFilter === "all"
+    ? allFeedItems
+    : allFeedItems.filter((item) => item.type === activeFilter);
+
+  const filterOptions = [
+    { value: "all", label: "All", icon: Sparkles },
+    { value: "tip", label: "Tips", icon: Lightbulb },
+    { value: "strategy", label: "Strategies", icon: Target },
+    { value: "workflow", label: "Workflows", icon: Workflow },
+    { value: "challenge", label: "Challenges", icon: Trophy },
+    { value: "insight", label: "Insights", icon: Eye },
+    { value: "tool_spotlight", label: "Spotlights", icon: Wrench },
+  ];
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-6">
       <div>
         <h1 className="text-3xl font-bold" data-testid="text-welcome">
           Welcome back, {displayName}!
@@ -306,98 +435,100 @@ export default function DashboardPage() {
         )}
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <StatCard icon={Bookmark} label="Bookmarked Tools" value={stats?.bookmarked ?? 0} loading={statsLoading} />
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <StatCard icon={Bookmark} label="Bookmarked" value={stats?.bookmarked ?? 0} loading={statsLoading} />
         <StatCard icon={CalendarDays} label="Days Active" value={stats?.daysActive ?? 1} loading={statsLoading} />
-        <StatCard icon={Compass} label="Tools Explored" value={stats?.toolsExplored ?? 0} loading={statsLoading} />
+        <StatCard icon={Compass} label="Tools Available" value={stats?.toolsExplored ?? 0} loading={statsLoading} />
       </div>
 
-      <Card className="p-5 bg-gradient-to-r from-indigo-50 to-purple-50 dark:from-indigo-950/30 dark:to-purple-950/30 border-indigo-100 dark:border-indigo-900/30">
-        <div className="flex items-start gap-4">
-          <div className="w-10 h-10 rounded-md bg-indigo-100 dark:bg-indigo-900/50 flex items-center justify-center flex-shrink-0">
-            <Lightbulb className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
-          </div>
-          <div>
-            <h3 className="font-semibold text-indigo-900 dark:text-indigo-200">AI Tip of the Day</h3>
-            <p className="text-sm text-indigo-700 dark:text-indigo-300 mt-1 leading-relaxed" data-testid="text-ai-tip">{tip}</p>
-          </div>
-        </div>
-      </Card>
-
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="lg:col-span-2 space-y-8">
-          <div>
-            <div className="flex items-center justify-between mb-5 gap-4 flex-wrap">
-              <div className="flex items-center gap-2">
-                <Sparkles className="w-5 h-5 text-primary" />
-                <h2 className="text-xl font-bold" data-testid="text-featured-label">{featuredLabel}</h2>
-              </div>
-              <Link href="/tools">
-                <Button variant="ghost" size="sm" data-testid="link-view-all-tools">
-                  View All <ArrowRight className="w-4 h-4 ml-1" />
-                </Button>
-              </Link>
+        <div className="lg:col-span-2 space-y-4">
+          <div className="flex items-center justify-between gap-4 flex-wrap">
+            <div className="flex items-center gap-2">
+              <Zap className="w-5 h-5 text-primary" />
+              <h2 className="text-xl font-bold" data-testid="text-feed-header">Your AI Feed</h2>
+              {totalItems > 0 && (
+                <span className="text-sm text-muted-foreground">
+                  {totalItems} items
+                </span>
+              )}
             </div>
-            {featuredLoading ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {[1, 2, 3, 4].map((i) => (
-                  <Card key={i} className="p-5 animate-pulse">
-                    <div className="flex items-center gap-3 mb-3">
-                      <div className="w-10 h-10 rounded-md bg-muted" />
-                      <div className="space-y-2 flex-1"><div className="h-4 bg-muted rounded w-24" /><div className="h-3 bg-muted rounded w-16" /></div>
-                    </div>
-                    <div className="h-3 bg-muted rounded w-full mt-2" />
-                  </Card>
-                ))}
-              </div>
-            ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {featuredTools?.slice(0, 4).map((tool) => (
-                  <ToolCard
-                    key={tool.id}
-                    tool={tool}
-                    showBookmark
-                    isBookmarked={bookmarkedIds?.includes(tool.id) ?? false}
-                  />
-                ))}
-              </div>
-            )}
           </div>
 
-          {recommendedTools && recommendedTools.length > 0 && (
-            <div>
-              <div className="flex items-center gap-2 mb-5">
-                <Compass className="w-5 h-5 text-primary" />
-                <h2 className="text-xl font-bold">Recommended for You</h2>
-              </div>
-              {recommendedLoading ? (
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {[1, 2, 3].map((i) => (
-                    <Card key={i} className="p-5 animate-pulse">
-                      <div className="flex items-center gap-3 mb-3">
-                        <div className="w-10 h-10 rounded-md bg-muted" />
-                        <div className="space-y-2 flex-1"><div className="h-4 bg-muted rounded w-24" /></div>
+          <div className="flex items-center gap-1.5 flex-wrap">
+            {filterOptions.map((opt) => (
+              <Button
+                key={opt.value}
+                variant={activeFilter === opt.value ? "default" : "outline"}
+                size="sm"
+                onClick={() => setActiveFilter(opt.value)}
+                className="flex-shrink-0"
+                data-testid={`button-filter-${opt.value}`}
+              >
+                <opt.icon className="w-3.5 h-3.5 mr-1" />
+                {opt.label}
+              </Button>
+            ))}
+          </div>
+
+          {feedLoading ? (
+            <div className="space-y-4">
+              {[1, 2, 3, 4, 5].map((i) => (
+                <Card key={i} className="p-5">
+                  <div className="flex items-start gap-4">
+                    <Skeleton className="w-10 h-10 rounded-md flex-shrink-0" />
+                    <div className="flex-1 space-y-2">
+                      <div className="flex gap-2">
+                        <Skeleton className="h-5 w-20" />
+                        <Skeleton className="h-5 w-16" />
                       </div>
-                    </Card>
-                  ))}
-                </div>
-              ) : (
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {recommendedTools?.slice(0, 4).map((tool) => (
-                    <ToolCard
-                      key={tool.id}
-                      tool={tool}
-                      showBookmark
-                      isBookmarked={bookmarkedIds?.includes(tool.id) ?? false}
-                    />
-                  ))}
-                </div>
-              )}
+                      <Skeleton className="h-5 w-3/4" />
+                      <Skeleton className="h-4 w-full" />
+                      <Skeleton className="h-4 w-5/6" />
+                    </div>
+                  </div>
+                </Card>
+              ))}
+            </div>
+          ) : filteredItems.length === 0 ? (
+            <Card className="p-8 text-center">
+              <Sparkles className="w-10 h-10 text-muted-foreground mx-auto mb-3" />
+              <p className="text-muted-foreground">
+                {activeFilter !== "all"
+                  ? `No ${activeFilter.replace("_", " ")} items available. Try a different filter.`
+                  : "You've seen all the tips! Check back later for new content."}
+              </p>
+            </Card>
+          ) : (
+            <div className="space-y-3">
+              {filteredItems.map((item) => (
+                <FeedCard key={item.id} item={item} onDismiss={handleDismiss} />
+              ))}
+            </div>
+          )}
+
+          {hasNextPage && activeFilter === "all" && (
+            <div className="flex justify-center pt-2">
+              <Button
+                variant="outline"
+                onClick={() => fetchNextPage()}
+                disabled={isFetchingNextPage}
+                data-testid="button-load-more"
+              >
+                {isFetchingNextPage ? (
+                  "Loading..."
+                ) : (
+                  <>
+                    Load More <ChevronDown className="w-4 h-4 ml-1" />
+                  </>
+                )}
+              </Button>
             </div>
           )}
         </div>
 
         <div className="space-y-6">
+          <RecommendedToolsSection />
           <HNFeedSection />
         </div>
       </div>

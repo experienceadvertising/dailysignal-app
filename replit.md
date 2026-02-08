@@ -14,7 +14,7 @@ A premium AI tools education platform that constantly gives users personalized t
 
 ### Frontend Pages
 - `/` - Landing page (unauthenticated) or Dashboard (authenticated)
-- `/dashboard` - Personalized dashboard with stats, featured tools, recommendations, HN feed sidebar (auth required)
+- `/dashboard` - Personalized scrollable feed with tips, strategies, workflows, challenges, insights, tool spotlights + recommended tools sidebar + HN feed (auth required)
 - `/tools` - Public tool directory with search, filters (category, pricing, difficulty, source), pagination
 - `/tools/:slug` - Public tool detail page with tabs (Overview, Features, Use Cases), YC badges
 - `/profile` - User profile, preferences, notification settings, bookmarked tools (auth required)
@@ -40,6 +40,8 @@ A premium AI tools education platform that constantly gives users personalized t
 - `POST /api/sync/yc` - Sync Y Combinator AI tools
 - `POST /api/sync/hn-newsletter` - Generate newsletter from HN
 - `GET /api/tools/personalized-featured` - Get featured tools filtered by user interests (auth required)
+- `GET /api/feed` - Personalized scrollable feed with scoring, pagination, dismiss filtering (auth required)
+- `POST /api/feed/dismiss` - Dismiss a feed item so it no longer appears (auth required)
 
 ### Database Tables
 - `users` - Replit Auth users (managed by auth integration)
@@ -47,6 +49,7 @@ A premium AI tools education platform that constantly gives users personalized t
 - `user_profiles` - User preferences (industry, job title, AI level, email frequency, emailNotifications, pushNotifications, lastEmailSentAt)
 - `tools` - AI tool directory (70 tools: 20 manual + 50 YC-synced with ycBatch, ycUrl, ycTeamSize)
 - `user_bookmarks` - User bookmark associations
+- `feed_dismissals` - Tracks dismissed feed items per user (userId, feedItemId)
 - `newsletters` - Newsletter archive
 
 ### Public vs Protected Access
@@ -72,10 +75,19 @@ A premium AI tools education platform that constantly gives users personalized t
 - Featured tools: Filtered by interest-mapped categories via `/api/tools/personalized-featured`
 - Dashboard shows goal badge, interest badges, personalized subtitle
 
+### Personalized Feed System
+- `server/feed-content.ts` - 50+ feed items: tips, strategies, workflows, challenges, insights, tool spotlights
+- Feed scored by: goal match (+5), interest match (+3 per), industry match (+4), category match (+2), difficulty match (+2)
+- Paginated with infinite scroll, filterable by type
+- Dismissed items tracked in `feed_dismissals` table and excluded from future feeds
+- Dashboard redesigned around scrollable feed as primary content
+
 ## Recent Changes
+- Personalized scrollable feed with 50+ tips, strategies, workflows, challenges, and insights
+- Feed scoring engine that personalizes content order based on user profile
+- Dismiss-to-evolve: users can dismiss items they've seen, feed evolves over time
 - Postmark email integration for daily/weekly personalized emails
 - Scoring-based recommendation engine using interests, goal, industry, and AI experience level
-- Personalized dashboard: goal-aware subtitle, interest badges, "Picked for You" featured tools
 - 5-step onboarding survey with auto-redirect for new users
 - Added HN feed sidebar to dashboard with live trending AI news
 - Added notification preferences (email + push) with toggle switches on profile page

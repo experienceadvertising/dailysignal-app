@@ -63,6 +63,23 @@ export const newsletters = pgTable("newsletters", {
   createdAt: timestamp("created_at").defaultNow(),
 });
 
+export const feedDismissals = pgTable("feed_dismissals", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").notNull(),
+  feedItemId: varchar("feed_item_id").notNull(),
+  createdAt: timestamp("created_at").defaultNow(),
+}, (table) => [
+  uniqueIndex("user_feed_item_unique").on(table.userId, table.feedItemId),
+]);
+
+export const insertFeedDismissalSchema = createInsertSchema(feedDismissals).omit({
+  id: true,
+  createdAt: true,
+});
+
+export type FeedDismissal = typeof feedDismissals.$inferSelect;
+export type InsertFeedDismissal = z.infer<typeof insertFeedDismissalSchema>;
+
 export const insertUserProfileSchema = createInsertSchema(userProfiles).omit({
   id: true,
   updatedAt: true,

@@ -6,6 +6,7 @@ import { z } from "zod";
 import { syncYCTools } from "./yc-sync";
 import { fetchHNFeed, getHNFeedItems } from "./hn-rss";
 import { sendPersonalizedEmails, sendTestEmail } from "./email-service";
+import { feedItems, type FeedItem } from "./feed-content";
 
 const profileSchema = z.object({
   contactEmail: z.string().email().nullable().optional(),
@@ -241,6 +242,120 @@ export async function registerRoutes(
     } catch (error) {
       console.error("Error syncing HN newsletter:", error);
       res.status(500).json({ message: "Failed to sync HN newsletter" });
+    }
+  });
+
+  app.get("/api/feed", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const profile = await storage.getProfile(userId);
+      const dismissed = await storage.getDismissedFeedItemIds(userId);
+
+      const interestToCategory: Record<string, string[]> = {
+        writing: ["Content", "Prompting"],
+        coding: ["Development"],
+        design: ["Design"],
+        data: ["Analytics", "Finance"],
+        marketing: ["Marketing", "Sales"],
+        productivity: ["Productivity", "Strategy"],
+        customer_support: ["Business", "Sales"],
+        research: ["Learning", "Strategy"],
+        video_audio: ["Content", "Design"],
+        business_ops: ["Business", "HR", "Finance"],
+      };
+
+      const goalToCategories: Record<string, string[]> = {
+        job_effectiveness: ["Productivity", "Prompting", "Strategy"],
+        business_growth: ["Business", "Marketing", "Sales"],
+        learn_ai: ["Learning", "Prompting", "Strategy"],
+        explore_career: ["Career", "Development", "Learning"],
+      };
+
+      const targetCategories = new Set<string>();
+      if (profile?.interests) {
+        for (const interest of profile.interests) {
+          const cats = interestToCategory[interest];
+          if (cats) cats.forEach((c) => targetCategories.add(c));
+        }
+      }
+      if (profile?.primaryGoal) {
+        const cats = goalToCategories[profile.primaryGoal];
+        if (cats) cats.forEach((c) => targetCategories.add(c));
+      }
+
+      const scored = feedItems
+        .filter((item) => !dismissed.includes(item.id))
+        .map((item) => {
+          let score = 0;
+
+          if (profile?.primaryGoal && item.goals.includes(profile.primaryGoal)) {
+            score += 5;
+          }
+
+          if (profile?.interests) {
+            for (const interest of profile.interests) {
+              if (item.interests.includes(interest)) {
+                score += 3;
+              }
+            }
+          }
+
+          if (profile?.industry && item.industries.includes(profile.industry)) {
+            score += 4;
+          }
+
+          if (targetCategories.size > 0 && targetCategories.has(item.category)) {
+            score += 2;
+          }
+
+          if (item.difficulty === "all") {
+            score += 1;
+          } else if (profile?.aiExperienceLevel && item.difficulty === profile.aiExperienceLevel) {
+            score += 2;
+          }
+
+          if (item.industries.length === 0 && item.interests.length === 0) {
+            score += 1;
+          }
+
+          return { ...item, score };
+        });
+
+      scored.sort((a, b) => b.score - a.score);
+
+      const page = parseInt(req.query.page as string) || 1;
+      const limit = parseInt(req.query.limit as string) || 10;
+      const offset = (page - 1) * limit;
+      const paginated = scored.slice(offset, offset + limit);
+
+      res.json({
+        items: paginated,
+        total: scored.length,
+        page,
+        hasMore: offset + limit < scored.length,
+      });
+    } catch (error) {
+      console.error("Error fetching feed:", error);
+      res.status(500).json({ message: "Failed to fetch feed" });
+    }
+  });
+
+  const dismissSchema = z.object({
+    feedItemId: z.string().min(1, "feedItemId is required"),
+  });
+
+  app.post("/api/feed/dismiss", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const parsed = dismissSchema.safeParse(req.body);
+      if (!parsed.success) {
+        return res.status(400).json({ message: "feedItemId is required", errors: parsed.error.flatten() });
+      }
+      await storage.dismissFeedItem(userId, parsed.data.feedItemId);
+      res.json({ dismissed: true });
+    } catch (error) {
+      console.error("Error dismissing feed item:", error);
+      res.status(500).json({ message: "Failed to dismiss feed item" });
     }
   });
 

@@ -1,5 +1,5 @@
 import {
-  userProfiles, tools, userBookmarks, newsletters,
+  userProfiles, tools, userBookmarks, newsletters, feedDismissals,
   type UserProfile, type InsertUserProfile,
   type Tool, type InsertTool,
   type Bookmark, type InsertBookmark,
@@ -38,6 +38,9 @@ export interface IStorage {
 
   getEmailableProfiles(frequency: "daily" | "weekly" | "all"): Promise<UserProfile[]>;
   markEmailSent(userId: string): Promise<void>;
+
+  getDismissedFeedItemIds(userId: string): Promise<string[]>;
+  dismissFeedItem(userId: string, feedItemId: string): Promise<void>;
 
   getNewsletters(): Promise<Newsletter[]>;
   createNewsletter(newsletter: InsertNewsletter): Promise<Newsletter>;
@@ -332,6 +335,21 @@ export class DatabaseStorage implements IStorage {
       .update(userProfiles)
       .set({ lastEmailSentAt: new Date() })
       .where(eq(userProfiles.userId, userId));
+  }
+
+  async getDismissedFeedItemIds(userId: string): Promise<string[]> {
+    const dismissed = await db
+      .select({ feedItemId: feedDismissals.feedItemId })
+      .from(feedDismissals)
+      .where(eq(feedDismissals.userId, userId));
+    return dismissed.map((d) => d.feedItemId);
+  }
+
+  async dismissFeedItem(userId: string, feedItemId: string): Promise<void> {
+    await db
+      .insert(feedDismissals)
+      .values({ userId, feedItemId })
+      .onConflictDoNothing();
   }
 }
 
