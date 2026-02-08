@@ -1,31 +1,31 @@
 # AI Tools Academy
 
 ## Overview
-A premium AI tools education platform with authentication, personalized onboarding, daily newsletters, and a curated tool directory of 20 AI tools.
+A premium AI tools education platform that constantly gives users personalized tips and recommends the best AI tools tailored to their industry, skill level, and goals. Features Y Combinator company data, Hacker News RSS feeds, authentication, curated tool directory, and newsletter archive.
 
 ## Tech Stack
 - **Frontend**: React + Vite + TypeScript, Tailwind CSS, shadcn/ui components, wouter routing
 - **Backend**: Express.js, Drizzle ORM, PostgreSQL
 - **Auth**: Replit Auth (OpenID Connect)
 - **State Management**: TanStack React Query
+- **External Data**: Y Combinator API (yc-oss), Hacker News RSS feed
 
 ## Project Architecture
 
 ### Frontend Pages
 - `/` - Landing page (unauthenticated) or Dashboard (authenticated)
-- `/dashboard` - Personalized dashboard with stats, featured tools, recommendations (auth required)
-- `/tools` - Public tool directory with search, filters (category, pricing, difficulty), pagination
-- `/tools/:slug` - Public tool detail page with tabs (Overview, Features, Use Cases)
-- `/onboarding` - 4-step onboarding flow (industry, job title, AI level, email preference)
-- `/profile` - User profile, preferences editing, bookmarked tools (auth required)
-- `/newsletters` - Newsletter archive with dialog previews (auth required)
+- `/dashboard` - Personalized dashboard with stats, featured tools, recommendations, HN feed sidebar (auth required)
+- `/tools` - Public tool directory with search, filters (category, pricing, difficulty, source), pagination
+- `/tools/:slug` - Public tool detail page with tabs (Overview, Features, Use Cases), YC badges
+- `/profile` - User profile, preferences, notification settings, bookmarked tools (auth required)
+- `/newsletters` - Newsletter archive + live AI news from HN (auth required)
 
 ### Key Components
-- `client/src/components/tool-card.tsx` - Reusable tool card with bookmark support
+- `client/src/components/tool-card.tsx` - Reusable tool card with bookmark support and YC badges
 - `client/src/components/app-layout.tsx` - Authenticated layout with shadcn sidebar
 
 ### Backend API Routes
-- `GET /api/tools` - List tools with search, filters, pagination (returns `{tools, total}`)
+- `GET /api/tools` - List tools with search, filters, pagination, source filter (returns `{tools, total}`)
 - `GET /api/tools/:slug` - Get tool detail
 - `GET /api/tools/:slug/similar` - Get similar tools
 - `GET /api/tools/recommended` - Get personalized recommendations
@@ -33,32 +33,37 @@ A premium AI tools education platform with authentication, personalized onboardi
 - `GET /api/bookmarks` - Get bookmarked tool IDs
 - `GET /api/bookmarks/tools` - Get bookmarked tool objects
 - `GET /api/dashboard/stats` - Dashboard statistics
-- `POST /api/onboarding` - Save onboarding profile (validated with Zod)
 - `GET /api/profile` - Get user profile
 - `PATCH /api/profile` - Update user profile (validated with Zod)
 - `GET /api/newsletters` - List newsletters
+- `GET /api/hn-feed` - Live Hacker News AI feed
+- `POST /api/sync/yc` - Sync Y Combinator AI tools
+- `POST /api/sync/hn-newsletter` - Generate newsletter from HN
 
 ### Database Tables
 - `users` - Replit Auth users (managed by auth integration)
 - `sessions` - Session storage (managed by auth integration)
-- `user_profiles` - User preferences (industry, job title, AI level, email frequency)
-- `tools` - AI tool directory (20 seeded tools)
+- `user_profiles` - User preferences (industry, job title, AI level, email frequency, emailNotifications, pushNotifications)
+- `tools` - AI tool directory (70 tools: 20 manual + 50 YC-synced with ycBatch, ycUrl, ycTeamSize)
 - `user_bookmarks` - User bookmark associations
-- `newsletters` - Newsletter archive (4 seeded entries)
+- `newsletters` - Newsletter archive
 
 ### Public vs Protected Access
 - **Public**: Landing page (`/`), Tools directory (`/tools`), Tool detail (`/tools/:slug`)
 - **Protected (auth required)**: Dashboard, Profile, Newsletters, Bookmarking actions
 
 ## Recent Changes
-- Initial build: Full-stack AI Tools Academy with all pages, components, and 20 seeded AI tools
-- Authentication via Replit Auth
-- Seed data: 20 AI tools across 6 categories and 4 newsletters (idempotent seeding)
-- Added Zod validation on POST/PATCH endpoints (onboarding, profile, bookmarks)
-- SEO meta tags in index.html (title, description, Open Graph)
-- Fixed routing: /tools and /tools/:slug are publicly accessible without login
+- Added HN feed sidebar to dashboard with live trending AI news
+- Added notification preferences (email + push) with toggle switches on profile page
+- Push notifications use browser Notification API with permission request
+- Enhanced newsletters page with live HN AI news feed section
+- Updated landing page badge to show accurate tool count (70+)
+- YC integration: 50 YC-backed AI tools synced with batch badges (orange), team size, profile links
+- HN RSS integration showing live trending AI news
+- Source filter on tools directory (All / Y Combinator / Curated)
 
 ## User Preferences
 - Font: Inter
 - Design: Indigo/purple gradient theme for brand identity
 - Clean, modern aesthetic inspired by Linear/Notion
+- Platform will use email and push notifications

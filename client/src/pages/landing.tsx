@@ -15,7 +15,7 @@ function HeroSection() {
         <div className="text-center space-y-8 max-w-3xl mx-auto">
           <Badge variant="secondary" className="bg-white/15 text-white border-white/20 backdrop-blur-sm px-4 py-1.5 text-sm">
             <Sparkles className="w-3.5 h-3.5 mr-1.5" />
-            Discover 500+ AI tools curated for professionals
+            70+ AI tools curated for professionals
           </Badge>
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight tracking-tight">
             Daily AI Tips

@@ -12,6 +12,8 @@ export const userProfiles = pgTable("user_profiles", {
   jobTitle: text("job_title"),
   aiExperienceLevel: text("ai_experience_level"),
   emailFrequency: text("email_frequency").default("daily"),
+  emailNotifications: text("email_notifications").default("enabled"),
+  pushNotifications: text("push_notifications").default("disabled"),
   updatedAt: timestamp("updated_at").defaultNow(),
 });
 

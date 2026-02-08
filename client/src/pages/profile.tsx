@@ -13,7 +13,8 @@ import { ToolCard } from "@/components/tool-card";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import type { Tool, UserProfile } from "@shared/schema";
-import { Save, LogOut, Bookmark, Settings, User as UserIcon } from "lucide-react";
+import { Switch } from "@/components/ui/switch";
+import { Save, LogOut, Bookmark, Settings, User as UserIcon, Bell, Mail } from "lucide-react";
 import { useState, useEffect } from "react";
 
 const industries = [
@@ -42,6 +43,8 @@ export default function ProfilePage() {
   const [jobTitle, setJobTitle] = useState("");
   const [aiExperience, setAiExperience] = useState("");
   const [emailFrequency, setEmailFrequency] = useState("daily");
+  const [emailNotifications, setEmailNotifications] = useState(true);
+  const [pushNotifications, setPushNotifications] = useState(false);
 
   useEffect(() => {
     if (profile) {
@@ -49,16 +52,20 @@ export default function ProfilePage() {
       setJobTitle(profile.jobTitle || "");
       setAiExperience(profile.aiExperienceLevel || "");
       setEmailFrequency(profile.emailFrequency || "daily");
+      setEmailNotifications(profile.emailNotifications !== "disabled");
+      setPushNotifications(profile.pushNotifications === "enabled");
     }
   }, [profile]);
 
   const updateMutation = useMutation({
-    mutationFn: async () => {
+    mutationFn: async (overrides?: Partial<{ emailNotifications: string; pushNotifications: string }>) => {
       await apiRequest("PATCH", "/api/profile", {
         industry: industry || null,
         jobTitle: jobTitle || null,
         aiExperienceLevel: aiExperience || null,
         emailFrequency,
+        emailNotifications: overrides?.emailNotifications ?? (emailNotifications ? "enabled" : "disabled"),
+        pushNotifications: overrides?.pushNotifications ?? (pushNotifications ? "enabled" : "disabled"),
       });
     },
     onSuccess: () => {
@@ -174,6 +181,64 @@ export default function ProfilePage() {
             </Button>
           </div>
         )}
+      </Card>
+
+      <Card className="p-6 space-y-6">
+        <div className="flex items-center gap-2">
+          <Bell className="w-5 h-5 text-primary" />
+          <h2 className="text-lg font-semibold">Notifications</h2>
+        </div>
+        <div className="space-y-4">
+          <div className="flex items-center justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <div className="w-9 h-9 rounded-md bg-primary/10 flex items-center justify-center flex-shrink-0">
+                <Mail className="w-4 h-4 text-primary" />
+              </div>
+              <div>
+                <p className="text-sm font-medium">Email Notifications</p>
+                <p className="text-xs text-muted-foreground">Get AI tips, tool recommendations, and newsletters via email</p>
+              </div>
+            </div>
+            <Switch
+              checked={emailNotifications}
+              onCheckedChange={(checked) => {
+                setEmailNotifications(checked);
+                updateMutation.mutate({ emailNotifications: checked ? "enabled" : "disabled" });
+              }}
+              data-testid="switch-email-notifications"
+            />
+          </div>
+          <div className="flex items-center justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <div className="w-9 h-9 rounded-md bg-primary/10 flex items-center justify-center flex-shrink-0">
+                <Bell className="w-4 h-4 text-primary" />
+              </div>
+              <div>
+                <p className="text-sm font-medium">Push Notifications</p>
+                <p className="text-xs text-muted-foreground">Receive browser alerts for new tools and trending AI news</p>
+              </div>
+            </div>
+            <Switch
+              checked={pushNotifications}
+              onCheckedChange={async (checked) => {
+                if (checked && "Notification" in window) {
+                  const permission = await Notification.requestPermission();
+                  if (permission !== "granted") {
+                    toast({
+                      title: "Permission needed",
+                      description: "Please allow notifications in your browser settings.",
+                      variant: "destructive",
+                    });
+                    return;
+                  }
+                }
+                setPushNotifications(checked);
+                updateMutation.mutate({ pushNotifications: checked ? "enabled" : "disabled" });
+              }}
+              data-testid="switch-push-notifications"
+            />
+          </div>
+        </div>
       </Card>
 
       <Card className="p-6">
