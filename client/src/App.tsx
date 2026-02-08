@@ -12,6 +12,7 @@ import ToolDetailPage from "@/pages/tool-detail";
 import OnboardingPage from "@/pages/onboarding";
 import ProfilePage from "@/pages/profile";
 import NewslettersPage from "@/pages/newsletters";
+import CategoryPage from "@/pages/category";
 import NotFound from "@/pages/not-found";
 import { Loader2 } from "lucide-react";
 import { useEffect } from "react";
@@ -127,6 +128,9 @@ function AppRouter() {
     <Switch>
       <Route path="/" component={HomePage} />
       <Route path="/onboarding" component={OnboardingPage} />
+      <Route path="/tools/category/:category">
+        <PublicToolsLayout><CategoryPage /></PublicToolsLayout>
+      </Route>
       <Route path="/tools/:slug">
         <PublicToolsLayout><ToolDetailPage /></PublicToolsLayout>
       </Route>

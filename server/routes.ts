@@ -145,6 +145,33 @@ export async function registerRoutes(
     }
   });
 
+  app.get("/api/tools/categories", async (_req, res) => {
+    try {
+      const stats = await storage.getCategoryStats();
+      res.json(stats);
+    } catch (error) {
+      console.error("Error fetching category stats:", error);
+      res.status(500).json({ message: "Failed to fetch categories" });
+    }
+  });
+
+  app.get("/api/tools/category/:category", async (req, res) => {
+    try {
+      const category = req.params.category;
+      const limit = req.query.limit ? parseInt(req.query.limit as string) : 6;
+      const sampleTools = await storage.getToolsByCategory(category, limit);
+      const stats = await storage.getCategoryStats();
+      const categoryInfo = stats.find((s) => s.category.toLowerCase() === category.toLowerCase());
+      if (!categoryInfo) {
+        return res.status(404).json({ message: "Category not found" });
+      }
+      res.json({ category: categoryInfo.category, count: categoryInfo.count, tools: sampleTools });
+    } catch (error) {
+      console.error("Error fetching category:", error);
+      res.status(500).json({ message: "Failed to fetch category" });
+    }
+  });
+
   app.get("/api/tools/new-this-week", async (_req, res) => {
     try {
       const newTools = await storage.getNewToolsThisWeek();

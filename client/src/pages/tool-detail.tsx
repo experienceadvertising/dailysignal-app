@@ -12,8 +12,9 @@ import { useToast } from "@/hooks/use-toast";
 import type { Tool } from "@shared/schema";
 import {
   Bookmark, BookmarkCheck, ExternalLink, ArrowLeft, Star, Zap, Target, Users,
-  Layers, DollarSign, BarChart3, Package, Info, CheckCircle2, Building2
+  Layers, DollarSign, BarChart3, Package, Info, CheckCircle2, Building2, Lock, ArrowRight
 } from "lucide-react";
+import { SEOHead } from "@/components/seo-head";
 
 const pricingColors: Record<string, string> = {
   free: "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400",
@@ -142,8 +143,20 @@ export default function ToolDetailPage() {
     );
   }
 
+  const seoDescription = tool.descriptionShort
+    ? tool.descriptionShort.slice(0, 150)
+    : `Discover ${tool.name}, an AI-powered ${tool.category.toLowerCase()} tool.`;
+  const seoTitle = `${tool.name} - ${tool.category} AI Tool${isYc ? " (YC-Backed)" : ""}`;
+
   return (
     <div className="space-y-8 max-w-4xl mx-auto">
+      <SEOHead
+        title={seoTitle}
+        description={`${seoDescription} Compare features, pricing, and use cases. ${isYc ? "Backed by Y Combinator." : ""} Find the best AI tools at AI Tools Academy.`}
+        keywords={`${tool.name}, ${tool.category} AI tool, ${tool.name} review, ${tool.name} pricing, AI ${tool.category.toLowerCase()} software, best ${tool.category.toLowerCase()} AI tools`}
+        canonicalPath={`/tools/${tool.slug}`}
+      />
+
       {isYc && (
         <div
           className="rounded-md px-4 py-2.5 flex items-center gap-2 flex-wrap"
@@ -365,9 +378,31 @@ export default function ToolDetailPage() {
         </TabsContent>
       </Tabs>
 
+      {!isAuthenticated && (
+        <Card className="p-6 border-primary/20 bg-primary/5" data-testid="card-tool-cta">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 flex-wrap">
+            <Lock className="w-8 h-8 text-primary flex-shrink-0" />
+            <div className="flex-1 min-w-0">
+              <h3 className="font-bold text-lg">Unlock Full {tool.name} Insights</h3>
+              <p className="text-sm text-muted-foreground mt-1">
+                Sign up free to get personalized recommendations, save {tool.name} to your toolkit, compare it with similar {tool.category.toLowerCase()} tools, and receive weekly updates on new AI tools in your industry.
+              </p>
+            </div>
+            <a href="/api/login">
+              <Button data-testid="button-tool-cta-register">
+                Sign Up Free <ArrowRight className="w-4 h-4 ml-1.5" />
+              </Button>
+            </a>
+          </div>
+        </Card>
+      )}
+
       {similarTools && similarTools.length > 0 && (
         <div>
-          <h2 className="text-xl font-bold mb-4">Similar Tools</h2>
+          <h2 className="text-xl font-bold mb-4">Similar {tool.category} Tools</h2>
+          <p className="text-sm text-muted-foreground mb-4">
+            Explore more AI-powered {tool.category.toLowerCase()} tools similar to {tool.name}. Compare features and find the best fit for your workflow.
+          </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {similarTools.map((t) => (
               <ToolCard
@@ -377,6 +412,13 @@ export default function ToolDetailPage() {
                 isBookmarked={bookmarkedIds?.includes(t.id) ?? false}
               />
             ))}
+          </div>
+          <div className="mt-4 text-center">
+            <Link href={`/tools/category/${tool.category}`}>
+              <Button variant="outline" data-testid="button-view-category">
+                View all {tool.category} tools <ArrowRight className="w-4 h-4 ml-1.5" />
+              </Button>
+            </Link>
           </div>
         </div>
       )}

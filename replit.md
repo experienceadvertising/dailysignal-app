@@ -13,10 +13,11 @@ A premium AI tools education platform that constantly gives users personalized t
 ## Project Architecture
 
 ### Frontend Pages
-- `/` - Landing page (unauthenticated) with live stats, or Dashboard (authenticated)
+- `/` - Landing page (unauthenticated) with live stats, SEO meta tags, or Dashboard (authenticated)
 - `/dashboard` - Personalized scrollable feed + New This Week + recommended tools sidebar + HN feed (auth required)
-- `/tools` - Public tool directory with search, filters (category, pricing, difficulty, source, YC batch), sort (relevance, newest, name, team size), pagination, sync status
-- `/tools/:slug` - Public tool detail page with tabs (Overview, Features, Use Cases), YC gradient banner, Quick Facts, rich use case descriptions
+- `/tools` - Public tool directory with search, filters, sort, pagination, sync status, category browse section, SEO meta tags
+- `/tools/:slug` - Public tool detail page with tabs, YC banner, Quick Facts, SEO meta tags (title/desc/keywords per tool), CTA for non-auth users
+- `/tools/category/:category` - SEO-optimized category landing pages with keyword-rich content, benefits, featured tools, CTA, internal links
 - `/profile` - User profile, preferences, notification settings, bookmarked tools (auth required)
 - `/newsletters` - Newsletter archive + live AI news from HN (auth required)
 
@@ -39,6 +40,8 @@ A premium AI tools education platform that constantly gives users personalized t
 - `PATCH /api/profile` - Update user profile (validated with Zod)
 - `GET /api/newsletters` - List newsletters
 - `GET /api/hn-feed` - Live Hacker News AI feed
+- `GET /api/tools/categories` - Get all categories with tool counts
+- `GET /api/tools/category/:category` - Get category info with sample tools
 - `POST /api/sync/yc` - Manually trigger Y Combinator tools sync (with concurrency guard)
 - `GET /api/sync/status` - Get sync status (lastSyncAt, result, isSyncing, toolCount)
 - `POST /api/sync/hn-newsletter` - Generate newsletter from HN
@@ -92,7 +95,19 @@ A premium AI tools education platform that constantly gives users personalized t
 - Dismissed items tracked in `feed_dismissals` table and excluded from future feeds
 - Dashboard redesigned around scrollable feed as primary content
 
+### SEO System
+- `client/src/components/seo-head.tsx` - Reusable SEO component using react-helmet-async
+- Every public page has unique title, description, keywords, and Open Graph meta tags
+- Tool detail pages: dynamic title/description with tool name, category, YC backing
+- Category pages: keyword-rich content with benefits, audience, industry insights
+- Tools directory: category browse section with internal links to category pages
+- CTA sections on tool detail and category pages drive registration
+
 ## Recent Changes
+- SEO-optimized category landing pages at /tools/category/:category with rich content
+- SEO meta tags on all public pages (landing, tools directory, tool detail, category)
+- CTA registration prompts on tool detail and category pages for non-auth users
+- Internal linking between tools directory, category pages, and tool detail pages
 - Massively expanded YC sync: now pulls from 10 AI tag endpoints + full company scan (2000+ tools)
 - Automatic daily sync with concurrency guard and status tracking
 - Tools directory: sort by relevance/newest/name/team size, YC batch filter, live sync status

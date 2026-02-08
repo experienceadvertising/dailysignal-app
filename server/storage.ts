@@ -47,6 +47,9 @@ export interface IStorage {
 
   getNewsletters(): Promise<Newsletter[]>;
   createNewsletter(newsletter: InsertNewsletter): Promise<Newsletter>;
+
+  getCategoryStats(): Promise<{ category: string; count: number }[]>;
+  getToolsByCategory(category: string, limit?: number): Promise<Tool[]>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -382,6 +385,24 @@ export class DatabaseStorage implements IStorage {
       .insert(feedDismissals)
       .values({ userId, feedItemId })
       .onConflictDoNothing();
+  }
+
+  async getCategoryStats(): Promise<{ category: string; count: number }[]> {
+    const results = await db
+      .select({ category: tools.category, count: count() })
+      .from(tools)
+      .groupBy(tools.category)
+      .orderBy(desc(count()));
+    return results.map((r) => ({ category: r.category, count: r.count }));
+  }
+
+  async getToolsByCategory(category: string, limit = 6): Promise<Tool[]> {
+    return db
+      .select()
+      .from(tools)
+      .where(eq(tools.category, category))
+      .orderBy(desc(tools.featuredDate), asc(tools.name))
+      .limit(limit);
   }
 }
 

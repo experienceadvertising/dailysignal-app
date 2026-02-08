@@ -5,6 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 import type { Tool } from "@shared/schema";
 import { Zap, BookOpen, TrendingUp, ArrowRight, Sparkles, Star, Shield, CalendarDays, Users, Database, UserCheck, Lightbulb, Rocket } from "lucide-react";
 import { Link } from "wouter";
+import { SEOHead } from "@/components/seo-head";
 
 interface SyncStatus {
   toolCount: number;
@@ -363,6 +364,12 @@ export default function LandingPage() {
         </div>
       </nav>
       <div className="pt-16">
+        <SEOHead
+          title="Discover & Master AI Tools - Personalized Recommendations"
+          description="Your personalized AI education platform. Discover 2000+ curated AI tools backed by Y Combinator, get expert recommendations tailored to your industry, and stay ahead with personalized tips and weekly updates."
+          keywords="AI tools, best AI tools, AI tool directory, AI software, Y Combinator AI tools, AI recommendations, AI education platform"
+          canonicalPath="/"
+        />
         <HeroSection />
         <StatsBar />
         <FeaturesSection />

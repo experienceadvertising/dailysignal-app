@@ -9,9 +9,11 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { ToolCard } from "@/components/tool-card";
 import { useAuth } from "@/hooks/use-auth";
 import type { Tool } from "@shared/schema";
-import { Search, X, SlidersHorizontal, ChevronLeft, ChevronRight, RefreshCw } from "lucide-react";
+import { Search, X, SlidersHorizontal, ChevronLeft, ChevronRight, RefreshCw, Layers } from "lucide-react";
+import { Link } from "wouter";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { SEOHead } from "@/components/seo-head";
 
 const categories = ["Content", "Design", "Productivity", "Analytics", "Development", "Marketing"];
 const pricingOptions = ["free", "freemium", "paid"];
@@ -248,6 +250,12 @@ export default function ToolsDirectoryPage() {
 
   return (
     <div className="space-y-6">
+      <SEOHead
+        title="AI Tool Directory - Browse 2000+ AI Tools"
+        description="Explore our curated directory of 2000+ AI tools. Filter by category, pricing, difficulty, and Y Combinator batch. Compare AI productivity, analytics, development, content, design, and marketing tools."
+        keywords="AI tool directory, AI tools list, best AI tools, compare AI tools, AI software directory, Y Combinator AI startups"
+        canonicalPath="/tools"
+      />
       <div className="flex items-start justify-between gap-4 flex-wrap">
         <div>
           <h1 className="text-3xl font-bold" data-testid="text-page-title">AI Tool Directory</h1>
@@ -423,6 +431,26 @@ export default function ToolsDirectoryPage() {
               </Button>
             </div>
           )}
+        </div>
+      </div>
+
+      <div className="mt-8 pt-8 border-t">
+        <h2 className="text-lg font-bold mb-3 flex items-center gap-2 flex-wrap">
+          <Layers className="w-5 h-5 text-primary" />
+          Browse by Category
+        </h2>
+        <p className="text-sm text-muted-foreground mb-4">
+          Explore AI tools organized by category. Each page features detailed descriptions, curated picks, and insights on how these tools can transform your workflow.
+        </p>
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+          {categories.map((cat) => (
+            <Link key={cat} href={`/tools/category/${cat}`}>
+              <Card className="p-3 hover-elevate cursor-pointer text-center" data-testid={`link-browse-category-${cat.toLowerCase()}`}>
+                <p className="text-sm font-medium">{cat}</p>
+                <p className="text-xs text-muted-foreground">AI Tools</p>
+              </Card>
+            </Link>
+          ))}
         </div>
       </div>
     </div>

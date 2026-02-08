@@ -11,6 +11,8 @@ interface SEOHeadProps {
 export function SEOHead({ title, description, canonicalPath, ogType = "website", keywords }: SEOHeadProps) {
   const siteName = "AI Tools Academy";
   const fullTitle = `${title} | ${siteName}`;
+  const baseUrl = typeof window !== "undefined" ? window.location.origin : "";
+  const absoluteUrl = canonicalPath ? `${baseUrl}${canonicalPath}` : undefined;
 
   return (
     <Helmet>
@@ -20,8 +22,9 @@ export function SEOHead({ title, description, canonicalPath, ogType = "website",
       <meta property="og:description" content={description} />
       <meta property="og:type" content={ogType} />
       <meta property="og:site_name" content={siteName} />
+      {absoluteUrl && <meta property="og:url" content={absoluteUrl} />}
       {keywords && <meta name="keywords" content={keywords} />}
-      {canonicalPath && <link rel="canonical" href={canonicalPath} />}
+      {absoluteUrl && <link rel="canonical" href={absoluteUrl} />}
       <meta name="robots" content="index, follow" />
     </Helmet>
   );
