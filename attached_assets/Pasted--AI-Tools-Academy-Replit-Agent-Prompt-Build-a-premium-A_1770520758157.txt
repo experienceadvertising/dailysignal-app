@@ -1,0 +1,362 @@
+# AI Tools Academy - Replit Agent Prompt
+
+Build a premium AI tools education platform with authentication, personalized onboarding, daily newsletters, and a curated tool directory.
+
+-----
+
+## CORE PROMPT FOR REPLIT AGENT
+
+Create a production-ready AI Tools Academy web application using:
+
+- Next.js 14+ (App Router, TypeScript)
+- Tailwind CSS + shadcn/ui components
+- Clerk authentication (email, Google, LinkedIn OAuth)
+- Supabase (PostgreSQL database)
+- Postmark (email newsletters)
+- React Hook Form + Zod validation
+
+## DATABASE SCHEMA
+
+Create these Supabase tables:
+
+```sql
+CREATE TABLE users (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  email text UNIQUE NOT NULL,
+  full_name text,
+  created_at timestamptz DEFAULT now(),
+  subscription_status text DEFAULT 'active'
+);
+
+CREATE TABLE user_profiles (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id uuid REFERENCES users(id) ON DELETE CASCADE,
+  industry text,
+  job_title text,
+  ai_experience_level text, -- 'beginner', 'intermediate', 'advanced'
+  email_frequency text DEFAULT 'daily', -- 'daily', 'weekly', 'important_only'
+  updated_at timestamptz DEFAULT now()
+);
+
+CREATE TABLE tools (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  name text NOT NULL,
+  slug text UNIQUE NOT NULL,
+  category text NOT NULL,
+  description_short text,
+  description_long text,
+  logo_url text,
+  website_url text,
+  pricing_type text, -- 'free', 'freemium', 'paid'
+  difficulty_level text, -- 'beginner', 'intermediate', 'advanced'
+  industries text[],
+  features jsonb,
+  created_at timestamptz DEFAULT now(),
+  featured_date date
+);
+
+CREATE TABLE user_bookmarks (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id uuid REFERENCES users(id) ON DELETE CASCADE,
+  tool_id uuid REFERENCES tools(id) ON DELETE CASCADE,
+  created_at timestamptz DEFAULT now(),
+  UNIQUE(user_id, tool_id)
+);
+
+CREATE TABLE newsletters (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  sent_date date NOT NULL,
+  subject text NOT NULL,
+  content_html text,
+  featured_tools uuid[],
+  recipients_count int,
+  created_at timestamptz DEFAULT now()
+);
+```
+
+## PAGES TO BUILD
+
+### 1. Landing Page (/)
+
+- Hero with gradient background (indigo-500 to purple-600)
+- Value proposition: “Stay ahead with daily AI tool discoveries”
+- 3 feature highlights with icons
+- Preview of 6 popular tools in grid
+- CTA button: “Start Learning Free” → /sign-up
+- Modern footer
+
+### 2. Onboarding (/onboarding)
+
+4-step survey with progress indicator:
+
+- Step 1: Industry dropdown (Marketing, Sales, Development, Design, Product, HR, Finance, Healthcare, Education, Other)
+- Step 2: Job title text input
+- Step 3: AI experience (Beginner/Intermediate/Advanced - radio buttons)
+- Step 4: Email preference (Daily/Weekly/Important Only)
+- “Skip for now” button → saves nulls
+- Auto-redirect to /dashboard on completion
+
+### 3. Dashboard (/dashboard)
+
+- Welcome message: “Welcome back, [Name]!”
+- 3 stat cards: Bookmarked Tools, Days Active, Tools Explored
+- “AI Tip of the Day” card with random insight
+- “Featured Today” section: 8 tool cards in grid
+- “Recommended for You” section (filtered by industry)
+- Category quick links
+
+### 4. Tool Directory (/tools)
+
+- Search bar with debounce (300ms)
+- Sidebar filters:
+  - Category (Content, Design, Productivity, Analytics, Development, Marketing)
+  - Pricing (Free, Freemium, Paid)
+  - Difficulty (Beginner, Intermediate, Advanced)
+- Grid of tool cards (3-4 columns on desktop)
+- Each card: logo, name, category badge, short description, pricing tag, bookmark button
+- Pagination
+
+### 5. Tool Detail (/tools/[slug])
+
+- Tool header: large logo, name, website link, bookmark button
+- Tabs: Overview, Features, Use Cases
+- Overview: long description, key features list
+- Industry-specific use cases
+- “Try it now” CTA
+- “Similar Tools” carousel at bottom
+
+### 6. Profile (/profile)
+
+- Account info (from Clerk)
+- Edit preferences: industry, job title, AI level
+- Email settings toggle
+- Grid of bookmarked tools
+- Danger zone: delete account
+
+### 7. Newsletter Archive (/newsletters)
+
+- Grid of newsletter cards
+- Each card: date, subject, preview text
+- Click opens full newsletter
+- Filter by month dropdown
+
+## KEY COMPONENTS
+
+Create these in /components:
+
+**ToolCard.tsx**
+
+```typescript
+interface ToolCardProps {
+  tool: {
+    id: string;
+    name: string;
+    slug: string;
+    category: string;
+    description_short: string;
+    logo_url: string;
+    pricing_type: string;
+    difficulty_level: string;
+  };
+  showBookmark?: boolean;
+}
+```
+
+- Card with hover shadow effect
+- Bookmark button (optimistic update)
+- Click navigates to /tools/[slug]
+
+**DashboardStats.tsx**
+
+- 3 cards in grid
+- Animated number counters
+- Icons from lucide-react
+
+**CategoryFilter.tsx**
+
+- Checkbox group
+- “Clear all” button
+- Category badges
+
+**OnboardingStepper.tsx**
+
+- Progress bar (1/4, 2/4, etc.)
+- Previous/Next buttons
+- Form validation
+
+## AUTHENTICATION FLOW
+
+1. Configure Clerk with email + Google + LinkedIn
+1. Middleware: protect all routes except /, /sign-in, /sign-up
+1. After signup:
+- Create user in Supabase
+- Send welcome email via Postmark
+- Redirect to /onboarding
+1. After onboarding:
+- Save profile to user_profiles table
+- Redirect to /dashboard
+
+## POSTMARK EMAIL INTEGRATION
+
+Create /lib/postmark.ts:
+
+```typescript
+import postmark from 'postmark';
+
+const client = new postmark.ServerClient(process.env.POSTMARK_API_KEY!);
+
+export async function sendWelcomeEmail(email: string, name: string) {
+  return client.sendEmail({
+    From: 'hello@aitoolsacademy.com',
+    To: email,
+    Subject: 'Welcome to AI Tools Academy!',
+    HtmlBody: `<h1>Welcome ${name}!</h1><p>Start exploring AI tools...</p>`
+  });
+}
+
+export async function sendDailyNewsletter(recipients: any[]) {
+  // Get featured tools from database
+  // Format email with tool cards
+  // Send batch via Postmark
+}
+```
+
+Create /app/api/cron/daily-newsletter/route.ts:
+
+- Verify authorization with CRON_SECRET
+- Get users with daily preference
+- Get 5 featured tools
+- Send via Postmark batch
+- Log in newsletters table
+
+Add to vercel.json:
+
+```json
+{
+  "crons": [{
+    "path": "/api/cron/daily-newsletter",
+    "schedule": "0 9 * * *"
+  }]
+}
+```
+
+## API ROUTES
+
+**POST /api/onboarding** - Save user profile
+**GET /api/tools** - Get tools with filters (category, pricing, difficulty, search)
+**GET /api/tools/[id]** - Get single tool with similar tools
+**POST /api/bookmarks** - Toggle bookmark
+**GET /api/dashboard** - Get personalized dashboard data
+
+## SEED DATA
+
+Add 20 tools covering:
+
+- Content & Writing: ChatGPT, Jasper, Copy.ai, Grammarly, Writesonic
+- Design: Midjourney, DALL-E 3, Canva AI
+- Productivity: Notion AI, Otter.ai, Superhuman, Reclaim
+- Analytics: Julius AI, DataRobot
+- Development: GitHub Copilot, Cursor, Replit AI
+- Marketing: HubSpot AI, Jasper Marketing
+
+Each tool needs:
+
+- Realistic 100-word description
+- Logo URL (use placeholder: https://ui-avatars.com/api/?name=ToolName&size=200)
+- Website URL
+- Pricing type
+- Difficulty level
+- 2-3 relevant industries
+- 3-5 key features as JSON
+
+## DESIGN SYSTEM
+
+**Colors:**
+
+- Primary gradient: bg-gradient-to-r from-indigo-500 to-purple-600
+- Accent: cyan-400
+- Neutral: slate-50 to slate-900
+- Cards: bg-white shadow-sm hover:shadow-md
+
+**Typography:**
+
+- Font: Inter from Google Fonts
+- H1: text-4xl md:text-5xl font-bold
+- H2: text-3xl font-bold
+- Body: text-base text-slate-600
+
+**Components:**
+
+- Install shadcn/ui: button, card, input, select, checkbox, tabs, dialog
+- Use lucide-react for icons
+- Toast notifications with sonner
+
+**Responsive:**
+
+- Mobile: single column, hamburger menu
+- Tablet: 2 columns
+- Desktop: 3-4 columns, sidebar filters
+
+## PERSONALIZATION
+
+Simple recommendation algorithm:
+
+```typescript
+function getRecommendedTools(userProfile) {
+  return tools
+    .filter(t => t.industries?.includes(userProfile.industry))
+    .filter(t => t.difficulty_level === userProfile.ai_experience_level)
+    .slice(0, 6);
+}
+```
+
+## ENVIRONMENT VARIABLES
+
+```env
+# Clerk
+NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=
+CLERK_SECRET_KEY=
+NEXT_PUBLIC_CLERK_AFTER_SIGN_UP_URL=/onboarding
+
+# Supabase
+NEXT_PUBLIC_SUPABASE_URL=
+NEXT_PUBLIC_SUPABASE_ANON_KEY=
+SUPABASE_SERVICE_ROLE_KEY=
+
+# Postmark
+POSTMARK_API_KEY=
+
+# App
+NEXT_PUBLIC_APP_URL=http://localhost:3000
+CRON_SECRET=random_secret_123
+```
+
+## CRITICAL REQUIREMENTS
+
+✅ Fully responsive (mobile-first)
+✅ Loading states (skeleton loaders for cards)
+✅ Error handling (toast notifications)
+✅ Form validation (Zod schemas)
+✅ Optimistic UI updates (bookmarks)
+✅ SEO metadata on all pages
+✅ Empty states (“No bookmarks yet”)
+✅ Debounced search (300ms)
+✅ Accessibility (ARIA labels, keyboard nav)
+✅ Production-ready code (error boundaries, try-catch)
+
+## SUCCESS CRITERIA
+
+The app should:
+
+1. Let users sign up with email/Google/LinkedIn in <30 seconds
+1. Complete onboarding in <2 minutes
+1. Show personalized tool recommendations immediately
+1. Make bookmarking instant (optimistic UI)
+1. Load pages in <1 second
+1. Work perfectly on mobile
+1. Send welcome email on signup
+1. Send daily newsletter at 9am
+1. Look professional and modern (think Linear/Notion aesthetic)
+1. Handle errors gracefully with helpful messages
+
+Build this as a complete, production-ready application. Make it beautiful, fast, and delightful to use.
