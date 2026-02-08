@@ -36,6 +36,9 @@ export interface IStorage {
 
   getDashboardStats(userId: string): Promise<{ bookmarked: number; daysActive: number; toolsExplored: number }>;
 
+  getEmailableProfiles(frequency: "daily" | "weekly" | "all"): Promise<UserProfile[]>;
+  markEmailSent(userId: string): Promise<void>;
+
   getNewsletters(): Promise<Newsletter[]>;
   createNewsletter(newsletter: InsertNewsletter): Promise<Newsletter>;
 }
@@ -308,6 +311,27 @@ export class DatabaseStorage implements IStorage {
   async createNewsletter(newsletter: InsertNewsletter): Promise<Newsletter> {
     const [created] = await db.insert(newsletters).values(newsletter).returning();
     return created;
+  }
+
+  async getEmailableProfiles(frequency: "daily" | "weekly" | "all"): Promise<UserProfile[]> {
+    const conditions = [
+      eq(userProfiles.emailNotifications, "enabled"),
+      eq(userProfiles.onboardingCompleted, "true"),
+      sql`${userProfiles.contactEmail} IS NOT NULL`,
+    ];
+
+    if (frequency !== "all") {
+      conditions.push(eq(userProfiles.emailFrequency, frequency));
+    }
+
+    return db.select().from(userProfiles).where(and(...conditions));
+  }
+
+  async markEmailSent(userId: string): Promise<void> {
+    await db
+      .update(userProfiles)
+      .set({ lastEmailSentAt: new Date() })
+      .where(eq(userProfiles.userId, userId));
   }
 }
 

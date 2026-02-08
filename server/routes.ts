@@ -5,6 +5,7 @@ import { setupAuth, registerAuthRoutes, isAuthenticated } from "./replit_integra
 import { z } from "zod";
 import { syncYCTools } from "./yc-sync";
 import { fetchHNFeed, getHNFeedItems } from "./hn-rss";
+import { sendPersonalizedEmails, sendTestEmail } from "./email-service";
 
 const profileSchema = z.object({
   contactEmail: z.string().email().nullable().optional(),
@@ -240,6 +241,40 @@ export async function registerRoutes(
     } catch (error) {
       console.error("Error syncing HN newsletter:", error);
       res.status(500).json({ message: "Failed to sync HN newsletter" });
+    }
+  });
+
+  app.post("/api/emails/send-daily", isAuthenticated, async (_req: any, res) => {
+    try {
+      const result = await sendPersonalizedEmails("daily");
+      res.json(result);
+    } catch (error) {
+      console.error("Error sending daily emails:", error);
+      res.status(500).json({ message: "Failed to send daily emails" });
+    }
+  });
+
+  app.post("/api/emails/send-weekly", isAuthenticated, async (_req: any, res) => {
+    try {
+      const result = await sendPersonalizedEmails("weekly");
+      res.json(result);
+    } catch (error) {
+      console.error("Error sending weekly emails:", error);
+      res.status(500).json({ message: "Failed to send weekly emails" });
+    }
+  });
+
+  app.post("/api/emails/test", isAuthenticated, async (req: any, res) => {
+    try {
+      const { email } = req.body;
+      if (!email) {
+        return res.status(400).json({ message: "Email address required" });
+      }
+      const sent = await sendTestEmail(email);
+      res.json({ sent, message: sent ? "Test email sent" : "Postmark not configured — email logged to console" });
+    } catch (error) {
+      console.error("Error sending test email:", error);
+      res.status(500).json({ message: "Failed to send test email" });
     }
   });
 

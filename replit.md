@@ -39,11 +39,12 @@ A premium AI tools education platform that constantly gives users personalized t
 - `GET /api/hn-feed` - Live Hacker News AI feed
 - `POST /api/sync/yc` - Sync Y Combinator AI tools
 - `POST /api/sync/hn-newsletter` - Generate newsletter from HN
+- `GET /api/tools/personalized-featured` - Get featured tools filtered by user interests (auth required)
 
 ### Database Tables
 - `users` - Replit Auth users (managed by auth integration)
 - `sessions` - Session storage (managed by auth integration)
-- `user_profiles` - User preferences (industry, job title, AI level, email frequency, emailNotifications, pushNotifications)
+- `user_profiles` - User preferences (industry, job title, AI level, email frequency, emailNotifications, pushNotifications, lastEmailSentAt)
 - `tools` - AI tool directory (70 tools: 20 manual + 50 YC-synced with ycBatch, ycUrl, ycTeamSize)
 - `user_bookmarks` - User bookmark associations
 - `newsletters` - Newsletter archive
@@ -52,18 +53,37 @@ A premium AI tools education platform that constantly gives users personalized t
 - **Public**: Landing page (`/`), Tools directory (`/tools`), Tool detail (`/tools/:slug`)
 - **Protected (auth required)**: Dashboard, Profile, Newsletters, Bookmarking actions
 
+### Email System (Postmark)
+- `server/email-service.ts` - Postmark email service with personalized content generation
+- Sends personalized emails based on user profile (goal, interests, industry)
+- Respects emailFrequency preference (daily/weekly/important_only) and emailNotifications toggle
+- Tracks lastEmailSentAt to prevent duplicate sends
+- Falls back to console logging when POSTMARK_API_KEY is not set
+- Environment variables: `POSTMARK_API_KEY` (secret), `POSTMARK_SENDER_EMAIL` (env var)
+
+### Email API Routes
+- `POST /api/emails/send-daily` - Trigger daily personalized emails to all daily subscribers
+- `POST /api/emails/send-weekly` - Trigger weekly digest emails to weekly subscribers
+- `POST /api/emails/test` - Send a test email (auth required, body: `{email}`)
+
+### Personalization Engine
+- Dashboard tips: Personalized by primaryGoal + industry (40+ tips)
+- Recommended tools: Scored by interests (→ categories, +3), industry match (+2), difficulty match (+1), goal categories (+3)
+- Featured tools: Filtered by interest-mapped categories via `/api/tools/personalized-featured`
+- Dashboard shows goal badge, interest badges, personalized subtitle
+
 ## Recent Changes
+- Postmark email integration for daily/weekly personalized emails
+- Scoring-based recommendation engine using interests, goal, industry, and AI experience level
+- Personalized dashboard: goal-aware subtitle, interest badges, "Picked for You" featured tools
+- 5-step onboarding survey with auto-redirect for new users
 - Added HN feed sidebar to dashboard with live trending AI news
 - Added notification preferences (email + push) with toggle switches on profile page
-- Push notifications use browser Notification API with permission request
-- Enhanced newsletters page with live HN AI news feed section
-- Updated landing page badge to show accurate tool count (70+)
-- YC integration: 50 YC-backed AI tools synced with batch badges (orange), team size, profile links
+- YC integration: 50 YC-backed AI tools synced with batch badges
 - HN RSS integration showing live trending AI news
-- Source filter on tools directory (All / Y Combinator / Curated)
 
 ## User Preferences
 - Font: Inter
 - Design: Indigo/purple gradient theme for brand identity
 - Clean, modern aesthetic inspired by Linear/Notion
-- Platform will use email and push notifications
+- Platform uses Postmark for email and browser Notification API for push notifications

@@ -19,6 +19,7 @@ export const userProfiles = pgTable("user_profiles", {
   emailNotifications: text("email_notifications").default("enabled"),
   pushNotifications: text("push_notifications").default("disabled"),
   onboardingCompleted: text("onboarding_completed").default("false"),
+  lastEmailSentAt: timestamp("last_email_sent_at"),
   updatedAt: timestamp("updated_at").defaultNow(),
 });
 
