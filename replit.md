@@ -96,9 +96,9 @@ A premium AI tools education platform that constantly gives users personalized t
 - Dashboard redesigned around scrollable feed as primary content
 
 ### SEO System
-- `client/src/components/seo-head.tsx` - Reusable SEO component using react-helmet-async
-- Every public page has unique title, description, keywords, and Open Graph meta tags
-- Tool detail pages: dynamic title/description with tool name, category, YC backing
+- `client/src/components/seo-head.tsx` - Reusable SEO component using react-helmet-async with JSON-LD, og:image, Twitter cards
+- Every public page has unique title, description, keywords, Open Graph, and Twitter Card meta tags
+- Tool detail pages: heavily SEO-optimized with JSON-LD (SoftwareApplication, BreadcrumbList, FAQPage), dynamic title/description/keywords including review + pricing + alternatives keywords, breadcrumb navigation, "What is" section, "Who Uses" section, pricing section, FAQ section, gated content (features/use cases limited for non-auth), multiple CTA sign-up prompts, proper H1/H2/H3 hierarchy
 - Category pages: keyword-rich content with benefits, audience, industry insights
 - Tools directory: category browse section with internal links to category pages
 - CTA sections on tool detail and category pages drive registration

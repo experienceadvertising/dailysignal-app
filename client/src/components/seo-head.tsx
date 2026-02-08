@@ -6,9 +6,11 @@ interface SEOHeadProps {
   canonicalPath?: string;
   ogType?: string;
   keywords?: string;
+  ogImage?: string;
+  jsonLd?: Record<string, unknown>;
 }
 
-export function SEOHead({ title, description, canonicalPath, ogType = "website", keywords }: SEOHeadProps) {
+export function SEOHead({ title, description, canonicalPath, ogType = "website", keywords, ogImage, jsonLd }: SEOHeadProps) {
   const siteName = "AI Tools Academy";
   const fullTitle = `${title} | ${siteName}`;
   const baseUrl = typeof window !== "undefined" ? window.location.origin : "";
@@ -23,9 +25,15 @@ export function SEOHead({ title, description, canonicalPath, ogType = "website",
       <meta property="og:type" content={ogType} />
       <meta property="og:site_name" content={siteName} />
       {absoluteUrl && <meta property="og:url" content={absoluteUrl} />}
+      {ogImage && <meta property="og:image" content={ogImage} />}
       {keywords && <meta name="keywords" content={keywords} />}
       {absoluteUrl && <link rel="canonical" href={absoluteUrl} />}
       <meta name="robots" content="index, follow" />
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:title" content={fullTitle} />
+      <meta name="twitter:description" content={description} />
+      {ogImage && <meta name="twitter:image" content={ogImage} />}
+      {jsonLd && <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>}
     </Helmet>
   );
 }
