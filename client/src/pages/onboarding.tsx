@@ -91,8 +91,8 @@ export default function OnboardingPage() {
         onboardingCompleted: "true",
       });
     },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/profile"] });
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: ["/api/profile"] });
       queryClient.invalidateQueries({ queryKey: ["/api/tools/recommended"] });
       toast({ title: "You're all set!", description: "Your personalized experience is ready." });
       navigate("/dashboard");
