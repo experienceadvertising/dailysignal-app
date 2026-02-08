@@ -9,13 +9,26 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { ToolCard } from "@/components/tool-card";
 import { useAuth } from "@/hooks/use-auth";
 import type { Tool } from "@shared/schema";
-import { Search, X, SlidersHorizontal, ChevronLeft, ChevronRight } from "lucide-react";
+import { Search, X, SlidersHorizontal, ChevronLeft, ChevronRight, RefreshCw } from "lucide-react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 const categories = ["Content", "Design", "Productivity", "Analytics", "Development", "Marketing"];
 const pricingOptions = ["free", "freemium", "paid"];
 const difficultyOptions = ["beginner", "intermediate", "advanced"];
+const ycBatches = [
+  "Spring 2026", "Fall 2025", "Summer 2025", "Spring 2025", "Winter 2025",
+  "Fall 2024", "Summer 2024", "Spring 2024", "Winter 2024",
+  "Summer 2023", "Winter 2023",
+];
 const ITEMS_PER_PAGE = 12;
+
+const sortOptions = [
+  { value: "relevance", label: "Relevance" },
+  { value: "newest", label: "Newest First" },
+  { value: "name", label: "Name A-Z" },
+  { value: "team_size", label: "Team Size" },
+];
 
 function FilterPanel({
   selectedCategories,
@@ -26,6 +39,8 @@ function FilterPanel({
   setSelectedDifficulty,
   selectedSource,
   setSelectedSource,
+  selectedBatch,
+  setSelectedBatch,
 }: {
   selectedCategories: string[];
   setSelectedCategories: (v: string[]) => void;
@@ -35,15 +50,18 @@ function FilterPanel({
   setSelectedDifficulty: (v: string[]) => void;
   selectedSource: string;
   setSelectedSource: (v: string) => void;
+  selectedBatch: string;
+  setSelectedBatch: (v: string) => void;
 }) {
   const clearAll = () => {
     setSelectedCategories([]);
     setSelectedPricing([]);
     setSelectedDifficulty([]);
     setSelectedSource("");
+    setSelectedBatch("");
   };
 
-  const hasFilters = selectedCategories.length > 0 || selectedPricing.length > 0 || selectedDifficulty.length > 0 || selectedSource !== "";
+  const hasFilters = selectedCategories.length > 0 || selectedPricing.length > 0 || selectedDifficulty.length > 0 || selectedSource !== "" || selectedBatch !== "";
 
   const toggleItem = (arr: string[], item: string, setter: (v: string[]) => void) => {
     setter(arr.includes(item) ? arr.filter((a) => a !== item) : [...arr, item]);
@@ -131,8 +149,40 @@ function FilterPanel({
           </label>
         </div>
       </div>
+
+      <div>
+        <h3 className="font-semibold text-sm mb-3">YC Batch</h3>
+        <div className="space-y-2.5">
+          {ycBatches.map((batch) => (
+            <label key={batch} className="flex items-center gap-2.5 cursor-pointer text-sm" data-testid={`filter-batch-${batch.toLowerCase()}`}>
+              <Checkbox
+                checked={selectedBatch === batch}
+                onCheckedChange={() => setSelectedBatch(selectedBatch === batch ? "" : batch)}
+              />
+              <span className="flex items-center gap-1.5">
+                {batch}
+                <span className="text-xs px-1.5 py-0.5 rounded bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-400 font-medium">YC</span>
+              </span>
+            </label>
+          ))}
+        </div>
+      </div>
     </div>
   );
+}
+
+function formatSyncTime(dateStr: string | null): string {
+  if (!dateStr) return "Never";
+  const date = new Date(dateStr);
+  const now = new Date();
+  const diffMs = now.getTime() - date.getTime();
+  const diffMins = Math.floor(diffMs / 60000);
+  if (diffMins < 1) return "Just now";
+  if (diffMins < 60) return `${diffMins}m ago`;
+  const diffHours = Math.floor(diffMins / 60);
+  if (diffHours < 24) return `${diffHours}h ago`;
+  const diffDays = Math.floor(diffHours / 24);
+  return `${diffDays}d ago`;
 }
 
 export default function ToolsDirectoryPage() {
@@ -143,6 +193,8 @@ export default function ToolsDirectoryPage() {
   const [selectedPricing, setSelectedPricing] = useState<string[]>([]);
   const [selectedDifficulty, setSelectedDifficulty] = useState<string[]>([]);
   const [selectedSource, setSelectedSource] = useState("");
+  const [selectedBatch, setSelectedBatch] = useState("");
+  const [sortBy, setSortBy] = useState("relevance");
   const [page, setPage] = useState(1);
 
   useEffect(() => {
@@ -150,7 +202,7 @@ export default function ToolsDirectoryPage() {
     return () => clearTimeout(timer);
   }, [search]);
 
-  useEffect(() => { setPage(1); }, [debouncedSearch, selectedCategories, selectedPricing, selectedDifficulty, selectedSource]);
+  useEffect(() => { setPage(1); }, [debouncedSearch, selectedCategories, selectedPricing, selectedDifficulty, selectedSource, selectedBatch, sortBy]);
 
   const buildQueryString = useCallback(() => {
     const params = new URLSearchParams();
@@ -159,10 +211,12 @@ export default function ToolsDirectoryPage() {
     if (selectedPricing.length) params.set("pricing", selectedPricing.join(","));
     if (selectedDifficulty.length) params.set("difficulty", selectedDifficulty.join(","));
     if (selectedSource) params.set("source", selectedSource);
+    if (selectedBatch) params.set("batch", selectedBatch);
+    if (sortBy && sortBy !== "relevance") params.set("sort", sortBy);
     params.set("page", String(page));
     params.set("limit", String(ITEMS_PER_PAGE));
     return params.toString();
-  }, [debouncedSearch, selectedCategories, selectedPricing, selectedDifficulty, selectedSource, page]);
+  }, [debouncedSearch, selectedCategories, selectedPricing, selectedDifficulty, selectedSource, selectedBatch, sortBy, page]);
 
   const { data, isLoading } = useQuery<{ tools: Tool[]; total: number }>({
     queryKey: ["/api/tools", buildQueryString()],
@@ -171,6 +225,16 @@ export default function ToolsDirectoryPage() {
       if (!res.ok) throw new Error("Failed to fetch tools");
       return res.json();
     },
+  });
+
+  const { data: syncStatus } = useQuery<{
+    lastSyncAt: string | null;
+    lastSyncResult: string | null;
+    isSyncing: boolean;
+    toolCount: number;
+  }>({
+    queryKey: ["/api/sync/status"],
+    refetchInterval: 30000,
   });
 
   const { data: bookmarkedIds } = useQuery<string[]>({
@@ -184,13 +248,32 @@ export default function ToolsDirectoryPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-3xl font-bold">AI Tool Directory</h1>
-        <p className="text-muted-foreground mt-1">Discover and compare the best AI tools for your workflow.</p>
+      <div className="flex items-start justify-between gap-4 flex-wrap">
+        <div>
+          <h1 className="text-3xl font-bold" data-testid="text-page-title">AI Tool Directory</h1>
+          <p className="text-muted-foreground mt-1">Discover and compare the best AI tools for your workflow.</p>
+        </div>
+        <div className="flex items-center gap-3 flex-wrap">
+          {syncStatus && (
+            <div className="flex items-center gap-2" data-testid="status-sync">
+              <Badge variant="outline" className="text-xs gap-1.5" data-testid="badge-tool-count">
+                {syncStatus.toolCount} tools
+              </Badge>
+              <Badge variant="secondary" className="text-xs gap-1.5" data-testid="badge-yc-powered">
+                <span className="px-1 py-0.5 rounded bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-400 font-medium text-[10px]">YC</span>
+                Powered by Y Combinator data
+              </Badge>
+              <div className="flex items-center gap-1.5 text-xs text-muted-foreground" data-testid="text-sync-status">
+                <RefreshCw className={`w-3 h-3 ${syncStatus.isSyncing ? "animate-spin" : ""}`} />
+                <span>{syncStatus.isSyncing ? "Syncing..." : `Updated ${formatSyncTime(syncStatus.lastSyncAt)}`}</span>
+              </div>
+            </div>
+          )}
+        </div>
       </div>
 
-      <div className="flex items-center gap-3">
-        <div className="relative flex-1">
+      <div className="flex items-center gap-3 flex-wrap">
+        <div className="relative flex-1 min-w-[200px]">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
           <Input
             type="search"
@@ -201,6 +284,18 @@ export default function ToolsDirectoryPage() {
             data-testid="input-search-tools"
           />
         </div>
+        <Select value={sortBy} onValueChange={setSortBy} data-testid="select-sort">
+          <SelectTrigger className="w-[160px]" data-testid="select-sort-trigger">
+            <SelectValue placeholder="Sort by" />
+          </SelectTrigger>
+          <SelectContent>
+            {sortOptions.map((opt) => (
+              <SelectItem key={opt.value} value={opt.value} data-testid={`select-sort-${opt.value}`}>
+                {opt.label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
         <Sheet>
           <SheetTrigger asChild>
             <Button variant="outline" size="icon" className="lg:hidden" data-testid="button-mobile-filters">
@@ -221,6 +316,8 @@ export default function ToolsDirectoryPage() {
                 setSelectedDifficulty={setSelectedDifficulty}
                 selectedSource={selectedSource}
                 setSelectedSource={setSelectedSource}
+                selectedBatch={selectedBatch}
+                setSelectedBatch={setSelectedBatch}
               />
             </div>
           </SheetContent>
@@ -240,6 +337,8 @@ export default function ToolsDirectoryPage() {
               setSelectedDifficulty={setSelectedDifficulty}
               selectedSource={selectedSource}
               setSelectedSource={setSelectedSource}
+              selectedBatch={selectedBatch}
+              setSelectedBatch={setSelectedBatch}
             />
           </Card>
         </div>
@@ -249,13 +348,16 @@ export default function ToolsDirectoryPage() {
             <p className="text-sm text-muted-foreground" data-testid="text-results-count">
               {total} tool{total !== 1 ? "s" : ""} found
             </p>
-            {(selectedCategories.length > 0 || selectedPricing.length > 0 || selectedDifficulty.length > 0 || selectedSource) && (
+            {(selectedCategories.length > 0 || selectedPricing.length > 0 || selectedDifficulty.length > 0 || selectedSource || selectedBatch) && (
               <div className="flex items-center gap-1.5 flex-wrap">
                 {[...selectedCategories, ...selectedPricing, ...selectedDifficulty].map((f) => (
                   <Badge key={f} variant="secondary" className="text-xs capitalize">{f}</Badge>
                 ))}
                 {selectedSource && (
                   <Badge variant="secondary" className="text-xs">{selectedSource === "yc" ? "Y Combinator" : "Curated"}</Badge>
+                )}
+                {selectedBatch && (
+                  <Badge variant="secondary" className="text-xs" data-testid="badge-active-batch">Batch: {selectedBatch}</Badge>
                 )}
               </div>
             )}

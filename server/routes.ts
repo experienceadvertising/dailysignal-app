@@ -8,6 +8,13 @@ import { fetchHNFeed, getHNFeedItems } from "./hn-rss";
 import { sendPersonalizedEmails, sendTestEmail } from "./email-service";
 import { feedItems, type FeedItem } from "./feed-content";
 
+let syncStatus = {
+  lastSyncAt: null as Date | null,
+  lastSyncResult: null as { added: number; updated: number; total: number } | null,
+  isSyncing: false,
+  error: null as string | null,
+};
+
 const profileSchema = z.object({
   contactEmail: z.string().email().nullable().optional(),
   primaryGoal: z.string().nullable().optional(),
@@ -88,6 +95,8 @@ export async function registerRoutes(
         featured,
         limit,
         page,
+        sort,
+        batch,
       } = req.query;
 
       const parsedLimit = limit ? parseInt(limit as string) : 12;
@@ -103,6 +112,8 @@ export async function registerRoutes(
         featured: featured === "true",
         limit: parsedLimit,
         offset,
+        sort: sort as string,
+        batch: batch as string,
       });
 
       res.json(result);
@@ -131,6 +142,16 @@ export async function registerRoutes(
     } catch (error) {
       console.error("Error fetching personalized featured:", error);
       res.status(500).json({ message: "Failed to fetch featured tools" });
+    }
+  });
+
+  app.get("/api/tools/new-this-week", async (_req, res) => {
+    try {
+      const newTools = await storage.getNewToolsThisWeek();
+      res.json(newTools);
+    } catch (error) {
+      console.error("Error fetching new tools:", error);
+      res.status(500).json({ message: "Failed to fetch new tools" });
     }
   });
 
@@ -216,13 +237,31 @@ export async function registerRoutes(
   });
 
   app.post("/api/sync/yc", async (_req, res) => {
+    if (syncStatus.isSyncing) {
+      return res.status(409).json({ message: "Sync already in progress" });
+    }
     try {
+      syncStatus.isSyncing = true;
+      syncStatus.error = null;
       const result = await syncYCTools();
+      syncStatus.lastSyncAt = new Date();
+      syncStatus.lastSyncResult = result;
+      syncStatus.isSyncing = false;
       res.json(result);
     } catch (error) {
+      syncStatus.isSyncing = false;
+      syncStatus.error = (error as Error).message;
       console.error("Error syncing YC tools:", error);
       res.status(500).json({ message: "Failed to sync YC tools" });
     }
+  });
+
+  app.get("/api/sync/status", async (_req, res) => {
+    const toolCount = await storage.getToolCount();
+    res.json({
+      ...syncStatus,
+      toolCount,
+    });
   });
 
   app.get("/api/hn-feed", async (_req, res) => {
@@ -392,6 +431,27 @@ export async function registerRoutes(
       res.status(500).json({ message: "Failed to send test email" });
     }
   });
+
+  const runAutoSync = async () => {
+    if (syncStatus.isSyncing) return;
+    try {
+      console.log("Starting automatic YC tools sync...");
+      syncStatus.isSyncing = true;
+      syncStatus.error = null;
+      const result = await syncYCTools();
+      syncStatus.lastSyncAt = new Date();
+      syncStatus.lastSyncResult = result;
+      syncStatus.isSyncing = false;
+      console.log(`Auto-sync complete: ${result.added} added, ${result.updated} updated, ${result.total} total`);
+    } catch (error) {
+      syncStatus.isSyncing = false;
+      syncStatus.error = (error as Error).message;
+      console.error("Auto-sync failed:", error);
+    }
+  };
+
+  setTimeout(() => runAutoSync(), 5000);
+  setInterval(() => runAutoSync(), 24 * 60 * 60 * 1000);
 
   return httpServer;
 }

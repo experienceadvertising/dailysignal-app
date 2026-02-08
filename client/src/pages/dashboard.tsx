@@ -276,6 +276,60 @@ function HNFeedSection() {
   );
 }
 
+function NewThisWeekSection() {
+  const { data: newTools, isLoading } = useQuery<Tool[]>({
+    queryKey: ["/api/tools/new-this-week"],
+  });
+
+  if (isLoading) {
+    return (
+      <Card className="p-5">
+        <div className="flex items-center gap-2 mb-4">
+          <Skeleton className="w-5 h-5" />
+          <Skeleton className="h-6 w-40" />
+        </div>
+        <div className="space-y-3">
+          {[1, 2, 3].map((i) => (
+            <Skeleton key={i} className="h-12 w-full rounded-md" />
+          ))}
+        </div>
+      </Card>
+    );
+  }
+
+  if (!newTools || newTools.length === 0) return null;
+
+  return (
+    <Card className="p-5">
+      <div className="flex items-center justify-between mb-4 gap-4 flex-wrap">
+        <div className="flex items-center gap-2">
+          <Sparkles className="w-5 h-5 text-emerald-500" />
+          <h2 className="text-base font-bold">New This Week</h2>
+          <Badge variant="secondary" className="text-xs">{newTools.length}</Badge>
+        </div>
+      </div>
+      <div className="space-y-2">
+        {newTools.slice(0, 5).map((tool) => (
+          <Link key={tool.id} href={`/tools/${tool.slug}`}>
+            <div className="flex items-center gap-3 p-2.5 rounded-md hover-elevate cursor-pointer" data-testid={`link-new-tool-${tool.slug}`}>
+              <img
+                src={tool.logoUrl || `https://ui-avatars.com/api/?name=${encodeURIComponent(tool.name)}&size=64&background=6366f1&color=fff&bold=true`}
+                alt={tool.name}
+                className="w-8 h-8 rounded-md object-cover flex-shrink-0"
+              />
+              <div className="min-w-0 flex-1">
+                <p className="text-sm font-medium truncate">{tool.name}</p>
+                <p className="text-xs text-muted-foreground truncate">{tool.category}</p>
+              </div>
+              <Badge variant="outline" className="text-xs text-emerald-600 dark:text-emerald-400 flex-shrink-0">New</Badge>
+            </div>
+          </Link>
+        ))}
+      </div>
+    </Card>
+  );
+}
+
 function RecommendedToolsSection() {
   const { data: recommendedTools, isLoading } = useQuery<Tool[]>({
     queryKey: ["/api/tools/recommended"],
@@ -438,7 +492,7 @@ export default function DashboardPage() {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         <StatCard icon={Bookmark} label="Bookmarked" value={stats?.bookmarked ?? 0} loading={statsLoading} />
         <StatCard icon={CalendarDays} label="Days Active" value={stats?.daysActive ?? 1} loading={statsLoading} />
-        <StatCard icon={Compass} label="Tools Available" value={stats?.toolsExplored ?? 0} loading={statsLoading} />
+        <StatCard icon={Compass} label="Tools Explored" value={stats?.toolsExplored ?? 0} loading={statsLoading} />
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -528,6 +582,7 @@ export default function DashboardPage() {
         </div>
 
         <div className="space-y-6">
+          <NewThisWeekSection />
           <RecommendedToolsSection />
           <HNFeedSection />
         </div>

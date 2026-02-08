@@ -10,7 +10,10 @@ import { useAuth } from "@/hooks/use-auth";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import type { Tool } from "@shared/schema";
-import { Bookmark, BookmarkCheck, ExternalLink, ArrowLeft, Star, Zap, Target, Users } from "lucide-react";
+import {
+  Bookmark, BookmarkCheck, ExternalLink, ArrowLeft, Star, Zap, Target, Users,
+  Layers, DollarSign, BarChart3, Package, Info, CheckCircle2, Building2
+} from "lucide-react";
 
 const pricingColors: Record<string, string> = {
   free: "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400",
@@ -23,6 +26,33 @@ const difficultyColors: Record<string, string> = {
   intermediate: "bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-400",
   advanced: "bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400",
 };
+
+function getUseCaseDescription(toolName: string, industry: string): string {
+  const key = industry.toLowerCase();
+  const descriptions: Record<string, string> = {
+    development: `Integrate ${toolName} into your development pipeline to automate code reviews, streamline CI/CD processes, and accelerate shipping cycles.`,
+    marketing: `Leverage ${toolName} to create data-driven campaigns, automate content distribution, and measure ROI across channels.`,
+    healthcare: `Deploy ${toolName} in clinical workflows to improve patient outcomes, streamline documentation, and ensure compliance.`,
+    finance: `Use ${toolName} to automate financial analysis, detect anomalies, and generate real-time reporting dashboards.`,
+    design: `Incorporate ${toolName} into your design workflow to rapidly prototype, generate variations, and test visual concepts.`,
+    sales: `Empower your sales team with ${toolName} to identify prospects, personalize outreach, and close deals faster.`,
+    hr: `Streamline talent management with ${toolName} for smarter recruiting, onboarding automation, and employee engagement.`,
+    education: `Transform learning experiences with ${toolName} through personalized content, automated grading, and student analytics.`,
+    product: `Accelerate product development with ${toolName} for user research, feature prioritization, and rapid iteration.`,
+    security: `Strengthen your security posture with ${toolName} for threat detection, vulnerability scanning, and incident response.`,
+  };
+  return descriptions[key] || `Transform your ${industry.toLowerCase()} workflows with ${toolName}'s AI-powered capabilities for increased efficiency and better outcomes.`;
+}
+
+function formatYcBatch(batch: string | null | undefined): string {
+  if (!batch) return "";
+  const match = batch.match(/^([SWF])(\d{2,4})$/i);
+  if (!match) return batch;
+  const seasonMap: Record<string, string> = { S: "Summer", W: "Winter", F: "Fall" };
+  const season = seasonMap[match[1].toUpperCase()] || match[1];
+  const year = match[2].length === 2 ? `20${match[2]}` : match[2];
+  return `${season} ${year}`;
+}
 
 export default function ToolDetailPage() {
   const [, params] = useRoute("/tools/:slug");
@@ -82,6 +112,7 @@ export default function ToolDetailPage() {
   });
 
   const features = (tool?.features as string[] | null) ?? [];
+  const isYc = tool?.source === "yc";
 
   if (isLoading) {
     return (
@@ -105,7 +136,7 @@ export default function ToolDetailPage() {
         <h2 className="font-semibold text-xl mb-2">Tool not found</h2>
         <p className="text-muted-foreground mb-4">The tool you're looking for doesn't exist.</p>
         <Link href="/tools">
-          <Button>Back to Tools</Button>
+          <Button data-testid="button-back-not-found">Back to Tools</Button>
         </Link>
       </Card>
     );
@@ -113,13 +144,28 @@ export default function ToolDetailPage() {
 
   return (
     <div className="space-y-8 max-w-4xl mx-auto">
+      {isYc && (
+        <div
+          className="rounded-md px-4 py-2.5 flex items-center gap-2 flex-wrap"
+          style={{
+            background: "linear-gradient(135deg, rgba(251,146,60,0.15) 0%, rgba(249,115,22,0.08) 100%)",
+          }}
+          data-testid="banner-yc-gradient"
+        >
+          <Building2 className="w-4 h-4 text-orange-600 dark:text-orange-400" />
+          <span className="text-sm font-medium text-orange-700 dark:text-orange-400">
+            Y Combinator {formatYcBatch(tool.ycBatch)} Company
+          </span>
+        </div>
+      )}
+
       <Link href="/tools">
         <Button variant="ghost" size="sm" data-testid="button-back-to-tools">
           <ArrowLeft className="w-4 h-4 mr-1.5" /> Back to Tools
         </Button>
       </Link>
 
-      <div className="flex flex-col sm:flex-row items-start gap-5">
+      <div className="flex flex-col sm:flex-row items-start gap-5 flex-wrap">
         <img
           src={tool.logoUrl || `https://ui-avatars.com/api/?name=${encodeURIComponent(tool.name)}&size=128&background=6366f1&color=fff&bold=true`}
           alt={tool.name}
@@ -130,37 +176,23 @@ export default function ToolDetailPage() {
           <div className="flex items-center gap-2 mt-2 flex-wrap">
             <Badge variant="secondary">{tool.category}</Badge>
             {tool.pricingType && (
-              <span className={`text-xs px-2.5 py-1 rounded-md font-medium ${pricingColors[tool.pricingType] || ""}`}>
+              <Badge variant="outline" className={pricingColors[tool.pricingType] || ""} data-testid="badge-pricing">
                 {tool.pricingType}
-              </span>
+              </Badge>
             )}
             {tool.difficultyLevel && (
-              <span className={`text-xs px-2.5 py-1 rounded-md font-medium ${difficultyColors[tool.difficultyLevel] || ""}`}>
+              <Badge variant="outline" className={difficultyColors[tool.difficultyLevel] || ""} data-testid="badge-difficulty">
                 {tool.difficultyLevel}
-              </span>
+              </Badge>
             )}
-            {tool.source === "yc" && (
-              <span className="text-xs px-2.5 py-1 rounded-md font-medium bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-400" data-testid="badge-yc-detail">
+            {isYc && (
+              <Badge className="bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-400" data-testid="badge-yc-detail">
                 YC {tool.ycBatch}
-              </span>
+              </Badge>
             )}
           </div>
-          {tool.source === "yc" && (tool.ycTeamSize || tool.ycUrl) && (
-            <div className="flex items-center gap-3 mt-2 text-sm text-muted-foreground flex-wrap">
-              {tool.ycTeamSize && (
-                <span className="flex items-center gap-1">
-                  <Users className="w-3.5 h-3.5" /> {tool.ycTeamSize} team members
-                </span>
-              )}
-              {tool.ycUrl && (
-                <a href={tool.ycUrl} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline" data-testid="link-yc-profile">
-                  View on Y Combinator
-                </a>
-              )}
-            </div>
-          )}
         </div>
-        <div className="flex items-center gap-2 flex-shrink-0">
+        <div className="flex items-center gap-2 flex-shrink-0 flex-wrap">
           {isAuthenticated && (
             <Button
               variant="outline"
@@ -185,6 +217,45 @@ export default function ToolDetailPage() {
         </div>
       </div>
 
+      {isYc && (
+        <Card className="p-5" data-testid="card-yc-info">
+          <div className="flex items-start gap-3 mb-4 flex-wrap">
+            <Building2 className="w-5 h-5 text-orange-600 dark:text-orange-400 flex-shrink-0 mt-0.5" />
+            <h3 className="font-semibold text-lg">Y Combinator Company</h3>
+          </div>
+          <div className="flex items-center gap-3 flex-wrap">
+            {tool.ycBatch && (
+              <Badge className="bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-400" data-testid="badge-yc-batch">
+                {formatYcBatch(tool.ycBatch)}
+              </Badge>
+            )}
+            {tool.ycTeamSize && (
+              <div className="flex items-center gap-1.5 text-sm text-muted-foreground" data-testid="text-yc-team-size">
+                <Users className="w-4 h-4" />
+                <span>{tool.ycTeamSize} team members</span>
+              </div>
+            )}
+            {tool.ycStatus && (
+              <Badge variant="outline" className="bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400" data-testid="badge-yc-status">
+                <CheckCircle2 className="w-3 h-3 mr-1" />
+                {tool.ycStatus}
+              </Badge>
+            )}
+            {tool.ycUrl && (
+              <a href={tool.ycUrl} target="_blank" rel="noopener noreferrer" data-testid="link-yc-profile">
+                <Button variant="outline" size="sm">
+                  <ExternalLink className="w-3.5 h-3.5 mr-1.5" />
+                  YC Profile
+                </Button>
+              </a>
+            )}
+          </div>
+          <p className="text-sm text-muted-foreground mt-4" data-testid="text-yc-about">
+            {tool.name} is a Y Combinator-backed company{tool.ycBatch ? ` from the ${formatYcBatch(tool.ycBatch)} batch` : ""}. YC companies go through an intensive program and receive funding, mentorship, and access to a powerful alumni network.
+          </p>
+        </Card>
+      )}
+
       <Tabs defaultValue="overview">
         <TabsList>
           <TabsTrigger value="overview" data-testid="tab-overview">Overview</TabsTrigger>
@@ -192,14 +263,14 @@ export default function ToolDetailPage() {
           <TabsTrigger value="use-cases" data-testid="tab-use-cases">Use Cases</TabsTrigger>
         </TabsList>
 
-        <TabsContent value="overview" className="mt-6">
+        <TabsContent value="overview" className="mt-6 space-y-6">
           <Card className="p-6">
             <p className="leading-relaxed text-foreground whitespace-pre-line" data-testid="text-tool-description">
               {tool.descriptionLong || tool.descriptionShort || "No description available."}
             </p>
             {features.length > 0 && (
               <div className="mt-6 pt-6 border-t">
-                <h3 className="font-semibold mb-4 flex items-center gap-2">
+                <h3 className="font-semibold mb-4 flex items-center gap-2 flex-wrap">
                   <Star className="w-4 h-4 text-primary" /> Key Features
                 </h3>
                 <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -213,6 +284,39 @@ export default function ToolDetailPage() {
               </div>
             )}
           </Card>
+
+          <div data-testid="section-quick-facts">
+            <h3 className="font-semibold mb-3 flex items-center gap-2 flex-wrap">
+              <Info className="w-4 h-4 text-primary" /> Quick Facts
+            </h3>
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+              <Card className="p-4 text-center" data-testid="fact-category">
+                <Layers className="w-5 h-5 mx-auto mb-2 text-muted-foreground" />
+                <p className="text-xs text-muted-foreground mb-1">Category</p>
+                <p className="text-sm font-medium">{tool.category}</p>
+              </Card>
+              <Card className="p-4 text-center" data-testid="fact-pricing">
+                <DollarSign className="w-5 h-5 mx-auto mb-2 text-muted-foreground" />
+                <p className="text-xs text-muted-foreground mb-1">Pricing</p>
+                <p className="text-sm font-medium capitalize">{tool.pricingType || "N/A"}</p>
+              </Card>
+              <Card className="p-4 text-center" data-testid="fact-difficulty">
+                <BarChart3 className="w-5 h-5 mx-auto mb-2 text-muted-foreground" />
+                <p className="text-xs text-muted-foreground mb-1">Difficulty</p>
+                <p className="text-sm font-medium capitalize">{tool.difficultyLevel || "N/A"}</p>
+              </Card>
+              <Card className="p-4 text-center" data-testid="fact-features">
+                <Package className="w-5 h-5 mx-auto mb-2 text-muted-foreground" />
+                <p className="text-xs text-muted-foreground mb-1">Features</p>
+                <p className="text-sm font-medium">{features.length}</p>
+              </Card>
+              <Card className="p-4 text-center" data-testid="fact-source">
+                <Building2 className="w-5 h-5 mx-auto mb-2 text-muted-foreground" />
+                <p className="text-xs text-muted-foreground mb-1">Source</p>
+                <p className="text-sm font-medium">{isYc ? "Y Combinator" : "Curated"}</p>
+              </Card>
+            </div>
+          </div>
         </TabsContent>
 
         <TabsContent value="features" className="mt-6">
@@ -240,17 +344,17 @@ export default function ToolDetailPage() {
           <Card className="p-6">
             {tool.industries && tool.industries.length > 0 ? (
               <div className="space-y-4">
-                <h3 className="font-semibold flex items-center gap-2">
+                <h3 className="font-semibold flex items-center gap-2 flex-wrap">
                   <Target className="w-4 h-4 text-primary" /> Industry-Specific Use Cases
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {tool.industries.map((industry: string) => (
-                    <Card key={industry} className="p-4">
+                    <div key={industry} className="p-4 rounded-md border" data-testid={`use-case-${industry.toLowerCase()}`}>
                       <Badge variant="secondary" className="mb-2">{industry}</Badge>
                       <p className="text-sm text-muted-foreground">
-                        Use {tool.name} to enhance your {industry.toLowerCase()} workflows with AI-powered automation and insights.
+                        {getUseCaseDescription(tool.name, industry)}
                       </p>
-                    </Card>
+                    </div>
                   ))}
                 </div>
               </div>

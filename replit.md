@@ -1,22 +1,22 @@
 # AI Tools Academy
 
 ## Overview
-A premium AI tools education platform that constantly gives users personalized tips and recommends the best AI tools tailored to their industry, skill level, and goals. Features Y Combinator company data, Hacker News RSS feeds, authentication, curated tool directory, and newsletter archive.
+A premium AI tools education platform that constantly gives users personalized tips and recommends the best AI tools tailored to their industry, skill level, and goals. Features Y Combinator company data (2000+ tools auto-synced daily), Hacker News RSS feeds, authentication, curated tool directory, personalized scrollable feed, and automated email updates via Postmark.
 
 ## Tech Stack
 - **Frontend**: React + Vite + TypeScript, Tailwind CSS, shadcn/ui components, wouter routing
 - **Backend**: Express.js, Drizzle ORM, PostgreSQL
 - **Auth**: Replit Auth (OpenID Connect)
 - **State Management**: TanStack React Query
-- **External Data**: Y Combinator API (yc-oss), Hacker News RSS feed
+- **External Data**: Y Combinator API (yc-oss/api - all companies endpoint + 10 AI-related tag endpoints), Hacker News RSS feed
 
 ## Project Architecture
 
 ### Frontend Pages
-- `/` - Landing page (unauthenticated) or Dashboard (authenticated)
-- `/dashboard` - Personalized scrollable feed with tips, strategies, workflows, challenges, insights, tool spotlights + recommended tools sidebar + HN feed (auth required)
-- `/tools` - Public tool directory with search, filters (category, pricing, difficulty, source), pagination
-- `/tools/:slug` - Public tool detail page with tabs (Overview, Features, Use Cases), YC badges
+- `/` - Landing page (unauthenticated) with live stats, or Dashboard (authenticated)
+- `/dashboard` - Personalized scrollable feed + New This Week + recommended tools sidebar + HN feed (auth required)
+- `/tools` - Public tool directory with search, filters (category, pricing, difficulty, source, YC batch), sort (relevance, newest, name, team size), pagination, sync status
+- `/tools/:slug` - Public tool detail page with tabs (Overview, Features, Use Cases), YC gradient banner, Quick Facts, rich use case descriptions
 - `/profile` - User profile, preferences, notification settings, bookmarked tools (auth required)
 - `/newsletters` - Newsletter archive + live AI news from HN (auth required)
 
@@ -25,10 +25,12 @@ A premium AI tools education platform that constantly gives users personalized t
 - `client/src/components/app-layout.tsx` - Authenticated layout with shadcn sidebar
 
 ### Backend API Routes
-- `GET /api/tools` - List tools with search, filters, pagination, source filter (returns `{tools, total}`)
+- `GET /api/tools` - List tools with search, filters, pagination, source, sort, batch (returns `{tools, total}`)
+- `GET /api/tools/new-this-week` - Tools added in the last 7 days
 - `GET /api/tools/:slug` - Get tool detail
 - `GET /api/tools/:slug/similar` - Get similar tools
 - `GET /api/tools/recommended` - Get personalized recommendations
+- `GET /api/tools/personalized-featured` - Get featured tools filtered by user interests (auth required)
 - `POST /api/bookmarks` - Toggle bookmark (validates `{toolId}` with Zod)
 - `GET /api/bookmarks` - Get bookmarked tool IDs
 - `GET /api/bookmarks/tools` - Get bookmarked tool objects
@@ -37,17 +39,25 @@ A premium AI tools education platform that constantly gives users personalized t
 - `PATCH /api/profile` - Update user profile (validated with Zod)
 - `GET /api/newsletters` - List newsletters
 - `GET /api/hn-feed` - Live Hacker News AI feed
-- `POST /api/sync/yc` - Sync Y Combinator AI tools
+- `POST /api/sync/yc` - Manually trigger Y Combinator tools sync (with concurrency guard)
+- `GET /api/sync/status` - Get sync status (lastSyncAt, result, isSyncing, toolCount)
 - `POST /api/sync/hn-newsletter` - Generate newsletter from HN
-- `GET /api/tools/personalized-featured` - Get featured tools filtered by user interests (auth required)
 - `GET /api/feed` - Personalized scrollable feed with scoring, pagination, dismiss filtering (auth required)
 - `POST /api/feed/dismiss` - Dismiss a feed item so it no longer appears (auth required)
+
+### YC Sync System
+- `server/yc-sync.ts` - Comprehensive YC sync pulling from 10 AI-related tag endpoints + full companies list
+- Scans all ~5700 YC companies using keyword heuristics (AI, ML, LLM, generative, etc.)
+- Auto-syncs on server startup (5s delay) and every 24 hours
+- Sync status tracked in-memory with concurrency guard (prevents duplicate syncs)
+- Currently syncs 2000+ AI-related tools with batch, team size, status, YC URL
+- `GET /api/sync/status` exposes sync state to frontend
 
 ### Database Tables
 - `users` - Replit Auth users (managed by auth integration)
 - `sessions` - Session storage (managed by auth integration)
 - `user_profiles` - User preferences (industry, job title, AI level, email frequency, emailNotifications, pushNotifications, lastEmailSentAt)
-- `tools` - AI tool directory (70 tools: 20 manual + 50 YC-synced with ycBatch, ycUrl, ycTeamSize)
+- `tools` - AI tool directory (2000+ tools: 20 manual + 2000+ YC-synced with ycBatch, ycUrl, ycTeamSize)
 - `user_bookmarks` - User bookmark associations
 - `feed_dismissals` - Tracks dismissed feed items per user (userId, feedItemId)
 - `newsletters` - Newsletter archive
@@ -71,7 +81,7 @@ A premium AI tools education platform that constantly gives users personalized t
 
 ### Personalization Engine
 - Dashboard tips: Personalized by primaryGoal + industry (40+ tips)
-- Recommended tools: Scored by interests (→ categories, +3), industry match (+2), difficulty match (+1), goal categories (+3)
+- Recommended tools: Scored by interests (-> categories, +3), industry match (+2), difficulty match (+1), goal categories (+3)
 - Featured tools: Filtered by interest-mapped categories via `/api/tools/personalized-featured`
 - Dashboard shows goal badge, interest badges, personalized subtitle
 
@@ -83,6 +93,12 @@ A premium AI tools education platform that constantly gives users personalized t
 - Dashboard redesigned around scrollable feed as primary content
 
 ## Recent Changes
+- Massively expanded YC sync: now pulls from 10 AI tag endpoints + full company scan (2000+ tools)
+- Automatic daily sync with concurrency guard and status tracking
+- Tools directory: sort by relevance/newest/name/team size, YC batch filter, live sync status
+- Tool detail: YC gradient banner, Quick Facts grid, rich use case descriptions per industry
+- Landing page: live tool count stats, How It Works section, YC data source credibility section
+- Dashboard: New This Week widget showing recently added tools
 - Personalized scrollable feed with 50+ tips, strategies, workflows, challenges, and insights
 - Feed scoring engine that personalizes content order based on user profile
 - Dismiss-to-evolve: users can dismiss items they've seen, feed evolves over time
@@ -91,7 +107,7 @@ A premium AI tools education platform that constantly gives users personalized t
 - 5-step onboarding survey with auto-redirect for new users
 - Added HN feed sidebar to dashboard with live trending AI news
 - Added notification preferences (email + push) with toggle switches on profile page
-- YC integration: 50 YC-backed AI tools synced with batch badges
+- YC integration: 2000+ YC-backed AI tools synced with batch badges
 - HN RSS integration showing live trending AI news
 
 ## User Preferences

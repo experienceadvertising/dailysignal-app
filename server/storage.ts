@@ -22,6 +22,8 @@ export interface IStorage {
     featured?: boolean;
     limit?: number;
     offset?: number;
+    sort?: string;
+    batch?: string;
   }): Promise<{ tools: Tool[]; total: number }>;
   getToolBySlug(slug: string): Promise<Tool | null>;
   getSimilarTools(tool: Tool, limit?: number): Promise<Tool[]>;
@@ -29,6 +31,7 @@ export interface IStorage {
   getPersonalizedFeatured(userId: string): Promise<Tool[]>;
   createTool(tool: InsertTool): Promise<Tool>;
   getToolCount(): Promise<number>;
+  getNewToolsThisWeek(): Promise<Tool[]>;
 
   getBookmarkedToolIds(userId: string): Promise<string[]>;
   toggleBookmark(userId: string, toolId: string): Promise<boolean>;
@@ -78,6 +81,8 @@ export class DatabaseStorage implements IStorage {
     featured?: boolean;
     limit?: number;
     offset?: number;
+    sort?: string;
+    batch?: string;
   }): Promise<{ tools: Tool[]; total: number }> {
     const conditions: any[] = [];
 
@@ -98,10 +103,28 @@ export class DatabaseStorage implements IStorage {
     if (params.source) {
       conditions.push(eq(tools.source, params.source));
     }
+    if (params.batch) {
+      conditions.push(eq(tools.ycBatch, params.batch));
+    }
 
     const whereClause = conditions.length > 0 ? and(...conditions) : undefined;
     const limit = params.limit || 12;
     const offset = params.offset || 0;
+
+    let orderClause;
+    switch (params.sort) {
+      case "newest":
+        orderClause = [desc(tools.createdAt), asc(tools.name)];
+        break;
+      case "name":
+        orderClause = [asc(tools.name)];
+        break;
+      case "team_size":
+        orderClause = [sql`${tools.ycTeamSize} DESC NULLS LAST`, asc(tools.name)];
+        break;
+      default:
+        orderClause = [desc(tools.featuredDate), asc(tools.name)];
+    }
 
     const [totalResult] = await db
       .select({ count: count() })
@@ -112,7 +135,7 @@ export class DatabaseStorage implements IStorage {
       .select()
       .from(tools)
       .where(whereClause)
-      .orderBy(desc(tools.featuredDate), asc(tools.name))
+      .orderBy(...orderClause)
       .limit(limit)
       .offset(offset);
 
@@ -246,8 +269,17 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getToolCount(): Promise<number> {
-    const [result] = await db.select({ count: count() }).from(tools);
-    return result.count;
+    const result = await db.select({ count: sql<number>`count(*)` }).from(tools);
+    return Number(result[0].count);
+  }
+
+  async getNewToolsThisWeek(): Promise<Tool[]> {
+    const weekAgo = new Date();
+    weekAgo.setDate(weekAgo.getDate() - 7);
+    return db.select().from(tools)
+      .where(sql`${tools.createdAt} >= ${weekAgo}`)
+      .orderBy(sql`${tools.createdAt} DESC`)
+      .limit(20);
   }
 
   async getBookmarkedToolIds(userId: string): Promise<string[]> {
