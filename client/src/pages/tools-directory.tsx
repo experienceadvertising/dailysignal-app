@@ -19,8 +19,8 @@ const categories = ["Content", "Design", "Productivity", "Analytics", "Developme
 const pricingOptions = ["free", "freemium", "paid"];
 const difficultyOptions = ["beginner", "intermediate", "advanced"];
 const ycBatches = [
-  "Spring 2026", "Fall 2025", "Summer 2025", "Spring 2025", "Winter 2025",
-  "Fall 2024", "Summer 2024", "Spring 2024", "Winter 2024",
+  "Spring 2026", "Winter 2026", "Fall 2025", "Summer 2025", "Spring 2025", "Winter 2025",
+  "Fall 2024", "Summer 2024", "Winter 2024",
   "Summer 2023", "Winter 2023",
 ];
 const ITEMS_PER_PAGE = 12;
