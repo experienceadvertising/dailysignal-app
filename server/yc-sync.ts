@@ -22,6 +22,14 @@ interface YCCompany {
   url: string;
 }
 
+const MIN_BATCH_YEAR = 2023;
+
+function isRecentBatch(batch: string): boolean {
+  const match = batch?.match(/(\d{4})/);
+  if (!match) return false;
+  return parseInt(match[1], 10) >= MIN_BATCH_YEAR;
+}
+
 const TAG_TO_CATEGORY: Record<string, string> = {
   "developer-tools": "Development",
   "devops": "Development",
@@ -198,7 +206,7 @@ export async function syncYCTools(): Promise<{ added: number; updated: number; t
       if (!response.ok) continue;
       const companies: YCCompany[] = await response.json();
       for (const company of companies) {
-        if (!seenSlugs.has(company.slug) && company.status === "Active" && company.website) {
+        if (!seenSlugs.has(company.slug) && company.status === "Active" && company.website && isRecentBatch(company.batch)) {
           seenSlugs.add(company.slug);
           allCompanies.push(company);
         }
@@ -213,7 +221,7 @@ export async function syncYCTools(): Promise<{ added: number; updated: number; t
     if (response.ok) {
       const allYCCompanies: YCCompany[] = await response.json();
       for (const company of allYCCompanies) {
-        if (!seenSlugs.has(company.slug) && company.status === "Active" && company.website && isAIRelated(company)) {
+        if (!seenSlugs.has(company.slug) && company.status === "Active" && company.website && isAIRelated(company) && isRecentBatch(company.batch)) {
           seenSlugs.add(company.slug);
           allCompanies.push(company);
         }
