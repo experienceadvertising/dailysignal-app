@@ -246,6 +246,191 @@ export async function sendPersonalizedEmails(frequency: "daily" | "weekly" | "al
   return { sent, skipped, errors };
 }
 
+function getBaseUrl(): string {
+  if (process.env.REPLIT_DEV_DOMAIN) return "https://" + process.env.REPLIT_DEV_DOMAIN;
+  return "https://dailysignal.app";
+}
+
+function buildWelcomeEmailHtml(firstName: string): string {
+  const baseUrl = getBaseUrl();
+  const steps = [
+    {
+      num: "1",
+      title: "Complete Your Profile",
+      desc: "Tell us about your industry, goals, and interests so we can personalize your experience.",
+      cta: "Set Up Profile",
+      url: `${baseUrl}/profile`,
+    },
+    {
+      num: "2",
+      title: "Browse AI Tools",
+      desc: "Explore our directory of 1,400+ AI tools — filtered by category, pricing, and use case.",
+      cta: "Explore Tools",
+      url: `${baseUrl}/tools`,
+    },
+    {
+      num: "3",
+      title: "Get Your Daily Feed",
+      desc: "Your personalized feed of tips, strategies, and tool recommendations evolves as you use it.",
+      cta: "View Dashboard",
+      url: `${baseUrl}/`,
+    },
+  ];
+
+  const stepRows = steps
+    .map(
+      (s) => `
+      <tr>
+        <td style="padding: 20px 24px; border-bottom: 1px solid #f1f5f9;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+            <tr>
+              <td width="48" valign="top" style="padding-right: 16px;">
+                <div style="width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #4f46e5, #7c3aed); color: white; font-size: 18px; font-weight: 700; text-align: center; line-height: 40px;">${s.num}</div>
+              </td>
+              <td valign="top">
+                <p style="margin: 0 0 4px; font-size: 16px; font-weight: 600; color: #1e293b;">${s.title}</p>
+                <p style="margin: 0 0 12px; font-size: 14px; color: #64748b; line-height: 1.5;">${s.desc}</p>
+                <a href="${s.url}" style="display: inline-block; font-size: 13px; font-weight: 600; color: #4f46e5; text-decoration: none;">${s.cta} &rarr;</a>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>`
+    )
+    .join("");
+
+  const highlights = [
+    { icon: "&#9889;", label: "1,400+ AI Tools", sub: "Curated & YC-backed" },
+    { icon: "&#127919;", label: "Personalized Feed", sub: "Tips tailored to you" },
+    { icon: "&#128231;", label: "Email Updates", sub: "Daily or weekly digest" },
+  ];
+
+  const highlightCells = highlights
+    .map(
+      (h) => `
+      <td width="33%" align="center" style="padding: 16px 8px;">
+        <p style="margin: 0 0 4px; font-size: 24px; line-height: 1;">${h.icon}</p>
+        <p style="margin: 0 0 2px; font-size: 14px; font-weight: 600; color: #1e293b;">${h.label}</p>
+        <p style="margin: 0; font-size: 12px; color: #94a3b8;">${h.sub}</p>
+      </td>`
+    )
+    .join("");
+
+  return `<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body style="margin: 0; padding: 0; background-color: #f1f5f9; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color: #f1f5f9;">
+    <tr>
+      <td align="center" style="padding: 48px 16px;">
+        <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width: 600px; width: 100%; background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 24px rgba(0,0,0,0.08);">
+
+          <!-- Header with gradient -->
+          <tr>
+            <td style="background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #6d28d9 100%); padding: 48px 40px 40px; text-align: center;">
+              <div style="width: 56px; height: 56px; margin: 0 auto 20px; background: rgba(255,255,255,0.2); border-radius: 14px; line-height: 56px; font-size: 28px;">&#10024;</div>
+              <h1 style="margin: 0 0 8px; color: white; font-size: 28px; font-weight: 800; letter-spacing: -0.5px;">Welcome to DailySignal</h1>
+              <p style="margin: 0; color: rgba(255,255,255,0.85); font-size: 16px; line-height: 1.5;">Your AI productivity journey starts now</p>
+            </td>
+          </tr>
+
+          <!-- Personal greeting -->
+          <tr>
+            <td style="padding: 36px 40px 8px;">
+              <p style="margin: 0 0 16px; font-size: 17px; color: #1e293b; line-height: 1.7;">
+                Hi ${firstName},
+              </p>
+              <p style="margin: 0; font-size: 15px; color: #475569; line-height: 1.7;">
+                Thanks for joining DailySignal! We're here to help you discover the best AI tools, learn smarter strategies, and become more productive every single day.
+              </p>
+            </td>
+          </tr>
+
+          <!-- Highlights bar -->
+          <tr>
+            <td style="padding: 24px 32px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background: #f8fafc; border-radius: 12px; border: 1px solid #e2e8f0;">
+                <tr>
+                  ${highlightCells}
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Getting started steps -->
+          <tr>
+            <td style="padding: 8px 40px 4px;">
+              <h2 style="margin: 0 0 4px; font-size: 18px; font-weight: 700; color: #1e293b;">Get started in 3 steps</h2>
+              <p style="margin: 0; font-size: 14px; color: #94a3b8;">Set up your profile to unlock the full experience</p>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding: 16px 16px 8px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                ${stepRows}
+              </table>
+            </td>
+          </tr>
+
+          <!-- Primary CTA -->
+          <tr>
+            <td align="center" style="padding: 24px 40px 36px;">
+              <a href="${baseUrl}/" style="display: inline-block; background: linear-gradient(135deg, #4f46e5, #7c3aed); color: white; padding: 14px 40px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 15px; letter-spacing: 0.2px; box-shadow: 0 4px 14px rgba(79,70,229,0.4);">
+                Go to My Dashboard
+              </a>
+            </td>
+          </tr>
+
+          <!-- Footer -->
+          <tr>
+            <td style="padding: 28px 40px; background: #f8fafc; border-top: 1px solid #e2e8f0; text-align: center;">
+              <p style="margin: 0 0 8px; font-size: 13px; color: #64748b; line-height: 1.6;">
+                <strong style="color: #475569;">DailySignal.app</strong> &mdash; AI tips, strategies and tools to make you more productive
+              </p>
+              <p style="margin: 0; font-size: 12px; color: #94a3b8; line-height: 1.6;">
+                <a href="${baseUrl}/profile" style="color: #4f46e5; text-decoration: none;">Manage preferences</a>
+                &nbsp;&middot;&nbsp;
+                <a href="${baseUrl}/tools" style="color: #4f46e5; text-decoration: none;">Browse tools</a>
+              </p>
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>`;
+}
+
+export async function sendWelcomeEmail(email: string, firstName: string): Promise<boolean> {
+  const client = getPostmarkClient();
+  const senderEmail = process.env.POSTMARK_SENDER_EMAIL || "info@dailysignal.app";
+  const html = buildWelcomeEmailHtml(firstName || "there");
+
+  if (client) {
+    try {
+      await client.sendEmail({
+        From: senderEmail,
+        To: email,
+        Subject: `Welcome to DailySignal, ${firstName || "there"}! Your AI journey starts now`,
+        HtmlBody: html,
+        MessageStream: "outbound",
+      });
+      return true;
+    } catch (error) {
+      console.error(`Failed to send welcome email to ${email}:`, error);
+      return false;
+    }
+  }
+
+  console.log(`[Email Preview] Welcome email would be sent to ${email}`);
+  return false;
+}
+
 export async function sendTestEmail(email: string): Promise<boolean> {
   const client = getPostmarkClient();
   const senderEmail = process.env.POSTMARK_SENDER_EMAIL || "hello@dailysignal.app";
