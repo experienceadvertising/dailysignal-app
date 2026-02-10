@@ -16,10 +16,11 @@ import {
   SidebarHeader,
   SidebarFooter,
 } from "@/components/ui/sidebar";
-import { LayoutDashboard, Search, User, Mail, Sparkles, LogOut } from "lucide-react";
+import { LayoutDashboard, Search, User, Mail, Sparkles, LogOut, Zap } from "lucide-react";
 
 const navItems = [
   { title: "Dashboard", url: "/dashboard", icon: LayoutDashboard },
+  { title: "Breaking AI News", url: "/news", icon: Zap },
   { title: "Tools", url: "/tools", icon: Search },
   { title: "Newsletters", url: "/newsletters", icon: Mail },
   { title: "Profile", url: "/profile", icon: User },

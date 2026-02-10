@@ -19,8 +19,9 @@ A premium AI tools education platform (DailySignal.app) that constantly gives us
 - `/tools` - Public tool directory with search, filters, sort, pagination, sync status, category browse section, SEO meta tags
 - `/tools/:slug` - Public tool detail page with tabs, YC banner, Quick Facts, SEO meta tags (title/desc/keywords per tool), CTA for non-auth users
 - `/tools/category/:category` - SEO-optimized category landing pages with keyword-rich content, benefits, featured tools, CTA, internal links
+- `/news` - Breaking AI News page with live multi-source feed (HN, TechCrunch, The Verge, WIRED, Ars Technica), color-coded source badges, time-ago timestamps (auth required)
 - `/profile` - User profile, preferences, notification settings, bookmarked tools (auth required)
-- `/newsletters` - Newsletter archive + live AI news from HN (auth required)
+- `/newsletters` - Newsletter archive (auth required)
 
 ### Key Components
 - `client/src/components/tool-card.tsx` - Reusable tool card with bookmark support and YC badges

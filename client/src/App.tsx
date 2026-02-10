@@ -12,6 +12,7 @@ import ToolDetailPage from "@/pages/tool-detail";
 import OnboardingPage from "@/pages/onboarding";
 import ProfilePage from "@/pages/profile";
 import NewslettersPage from "@/pages/newsletters";
+import AINewsPage from "@/pages/ai-news";
 import CategoryPage from "@/pages/category";
 import AuthPage from "@/pages/auth";
 import NotFound from "@/pages/not-found";
@@ -152,6 +153,9 @@ function AppRouter() {
       </Route>
       <Route path="/profile">
         <ProtectedRoute component={ProfilePage} />
+      </Route>
+      <Route path="/news">
+        <ProtectedRoute component={AINewsPage} />
       </Route>
       <Route path="/newsletters">
         <ProtectedRoute component={NewslettersPage} />
