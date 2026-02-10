@@ -37,13 +37,13 @@ function HeroSection() {
             {displayCount}+ AI tools updated daily
           </Badge>
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight tracking-tight">
-            Daily AI Tips
+            AI Tips, Strategies & Tools
             <span className="block bg-gradient-to-r from-cyan-300 to-white bg-clip-text text-transparent">
-              and Tools
+              to Make You More Productive
             </span>
           </h1>
           <p className="text-lg md:text-xl text-indigo-100 max-w-2xl mx-auto leading-relaxed">
-            Constantly giving you personalized tips and recommending the best AI tools for your workflow. Tailored to your industry, skill level, and goals.
+            Daily AI tips, strategies, and the best tools to make you more productive and efficient. Personalized to your industry, skill level, and goals.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
             <a href="/api/login">
@@ -129,9 +129,9 @@ function FeaturesSection() {
   return (
     <section className="max-w-6xl mx-auto px-4 py-20">
       <div className="text-center space-y-4 mb-14">
-        <h2 className="text-3xl font-bold">Everything you need to master AI</h2>
+        <h2 className="text-3xl font-bold">AI tips, strategies, and tools for peak productivity</h2>
         <p className="text-muted-foreground text-lg max-w-xl mx-auto">
-          Curated tools, personalized insights, and expert guidance to supercharge your workflow.
+          Everything you need to work smarter with AI — curated tools, actionable strategies, and personalized guidance to boost your efficiency.
         </p>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -484,7 +484,7 @@ function Footer() {
               <span className="font-bold text-lg">DailySignal.app</span>
             </div>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              Your daily source for AI tips, strategies, and personalized tool recommendations. Helping professionals discover and master the best AI tools for their workflow.
+              AI tips, strategies, and tools to make you more productive and efficient. Helping professionals discover and master the best AI tools for their workflow.
             </p>
           </div>
           <div>
@@ -532,7 +532,7 @@ export default function LandingPage() {
     "@type": "Organization",
     name: "DailySignal.app",
     url: typeof window !== "undefined" ? window.location.origin : "https://dailysignal.app",
-    description: "AI tools education platform delivering daily tips, strategies, and personalized tool recommendations",
+    description: "AI tips, strategies, and tools to make you more productive and efficient. Personalized recommendations for every industry and skill level.",
     sameAs: [],
   };
   const websiteJsonLd = {
@@ -540,7 +540,7 @@ export default function LandingPage() {
     "@type": "WebSite",
     name: "DailySignal.app",
     url: typeof window !== "undefined" ? window.location.origin : "https://dailysignal.app",
-    description: "Discover and master the best AI tools with personalized daily recommendations",
+    description: "AI tips, strategies, and tools to make you more productive and efficient. Updated daily.",
     potentialAction: {
       "@type": "SearchAction",
       target: {
@@ -575,9 +575,9 @@ export default function LandingPage() {
       </nav>
       <div className="pt-16">
         <SEOHead
-          title="Best AI Tools Directory 2025 - Daily Tips, Strategies & Personalized Recommendations"
-          description="DailySignal.app delivers daily AI tips, strategies, and personalized tool recommendations. Browse 1,400+ curated AI tools from Y Combinator and top companies. Get matched to the best AI productivity, design, development, marketing, analytics, and content tools for your industry and skill level."
-          keywords="AI tools, best AI tools 2025, AI tool directory, AI tips, AI strategies, AI recommendations, AI productivity tools, AI design tools, AI development tools, AI marketing tools, Y Combinator AI startups, ChatGPT alternatives, AI for business, AI workflow automation, daily AI tips, personalized AI tools"
+          title="AI Tips, Strategies & Tools to Make You More Productive"
+          description="DailySignal.app delivers daily AI tips, strategies, and the best tools to make you more productive and efficient. Browse 1,400+ curated AI tools, get personalized recommendations matched to your industry and skill level, and master AI-powered workflows."
+          keywords="AI tips, AI strategies, AI tools, AI productivity, AI efficiency, best AI tools 2025, AI tool directory, AI recommendations, AI productivity tools, AI workflow automation, daily AI tips, personalized AI tools, AI for business, Y Combinator AI startups, ChatGPT alternatives"
           canonicalPath="/"
         />
         <Helmet>
