@@ -251,7 +251,12 @@ function getBaseUrl(): string {
   return "https://dailysignal.app";
 }
 
+function escapeHtml(str: string): string {
+  return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+
 function buildWelcomeEmailHtml(firstName: string): string {
+  const safeFirstName = escapeHtml(firstName);
   const baseUrl = getBaseUrl();
   const steps = [
     {
@@ -300,16 +305,15 @@ function buildWelcomeEmailHtml(firstName: string): string {
     .join("");
 
   const highlights = [
-    { icon: "&#9889;", label: "1,400+ AI Tools", sub: "Curated & YC-backed" },
-    { icon: "&#127919;", label: "Personalized Feed", sub: "Tips tailored to you" },
-    { icon: "&#128231;", label: "Email Updates", sub: "Daily or weekly digest" },
+    { label: "1,400+ AI Tools", sub: "Curated & YC-backed" },
+    { label: "Personalized Feed", sub: "Tips tailored to you" },
+    { label: "Email Updates", sub: "Daily or weekly digest" },
   ];
 
   const highlightCells = highlights
     .map(
       (h) => `
       <td width="33%" align="center" style="padding: 16px 8px;">
-        <p style="margin: 0 0 4px; font-size: 24px; line-height: 1;">${h.icon}</p>
         <p style="margin: 0 0 2px; font-size: 14px; font-weight: 600; color: #1e293b;">${h.label}</p>
         <p style="margin: 0; font-size: 12px; color: #94a3b8;">${h.sub}</p>
       </td>`
@@ -331,7 +335,7 @@ function buildWelcomeEmailHtml(firstName: string): string {
           <!-- Header with gradient -->
           <tr>
             <td style="background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #6d28d9 100%); padding: 48px 40px 40px; text-align: center;">
-              <div style="width: 56px; height: 56px; margin: 0 auto 20px; background: rgba(255,255,255,0.2); border-radius: 14px; line-height: 56px; font-size: 28px;">&#10024;</div>
+              <div style="width: 56px; height: 56px; margin: 0 auto 20px; background: rgba(255,255,255,0.2); border-radius: 14px; line-height: 56px; font-size: 24px; font-weight: 800; color: white;">DS</div>
               <h1 style="margin: 0 0 8px; color: white; font-size: 28px; font-weight: 800; letter-spacing: -0.5px;">Welcome to DailySignal</h1>
               <p style="margin: 0; color: rgba(255,255,255,0.85); font-size: 16px; line-height: 1.5;">Your AI productivity journey starts now</p>
             </td>
@@ -341,7 +345,7 @@ function buildWelcomeEmailHtml(firstName: string): string {
           <tr>
             <td style="padding: 36px 40px 8px;">
               <p style="margin: 0 0 16px; font-size: 17px; color: #1e293b; line-height: 1.7;">
-                Hi ${firstName},
+                Hi ${safeFirstName},
               </p>
               <p style="margin: 0; font-size: 15px; color: #475569; line-height: 1.7;">
                 Thanks for joining DailySignal! We're here to help you discover the best AI tools, learn smarter strategies, and become more productive every single day.
