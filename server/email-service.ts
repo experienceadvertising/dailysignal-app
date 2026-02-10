@@ -1,6 +1,7 @@
 import { ServerClient } from "postmark";
 import { storage } from "./storage";
 import type { UserProfile, Tool } from "@shared/schema";
+import { getAINewsFeed, type NewsItem } from "./hn-rss";
 
 const tipsByGoal: Record<string, string[]> = {
   job_effectiveness: [
@@ -63,7 +64,58 @@ const goalLabels: Record<string, string> = {
   explore_career: "AI Career Path",
 };
 
-function buildEmailHtml(profile: UserProfile, tools: Tool[], tips: string[]): string {
+function buildNewsHeadlinesHtml(headlines: NewsItem[]): string {
+  if (headlines.length === 0) return "";
+
+  const SOURCE_COLORS: Record<string, { bg: string; text: string }> = {
+    "Hacker News": { bg: "#fff7ed", text: "#c2410c" },
+    "TechCrunch": { bg: "#f0fdf4", text: "#15803d" },
+    "The Verge": { bg: "#faf5ff", text: "#7e22ce" },
+    "WIRED": { bg: "#fef2f2", text: "#dc2626" },
+    "Ars Technica": { bg: "#eff6ff", text: "#2563eb" },
+  };
+
+  const headlineRows = headlines
+    .map((item, i) => {
+      const colors = SOURCE_COLORS[item.source] || { bg: "#f1f5f9", text: "#475569" };
+      return `
+      <tr>
+        <td style="padding: 14px 20px; ${i < headlines.length - 1 ? "border-bottom: 1px solid #f1f5f9;" : ""}">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+            <tr>
+              <td width="28" valign="top" style="padding-right: 10px;">
+                <span style="font-size: 13px; font-weight: 700; color: #94a3b8;">${i + 1}.</span>
+              </td>
+              <td valign="top">
+                <a href="${item.link}" style="color: #1e293b; text-decoration: none; font-size: 14px; font-weight: 500; line-height: 1.5;">${escapeHtml(item.title)}</a>
+                <div style="margin-top: 4px;">
+                  <span style="display: inline-block; background: ${colors.bg}; color: ${colors.text}; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 10px;">${item.source}</span>
+                </div>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>`;
+    })
+    .join("");
+
+  return `
+          <tr>
+            <td style="padding: 24px 40px 4px;">
+              <h2 style="margin: 0; font-size: 16px; font-weight: 700; color: #1e293b; text-transform: uppercase; letter-spacing: 0.5px;">Breaking AI News</h2>
+              <p style="margin: 4px 0 0; font-size: 12px; color: #94a3b8;">Trending headlines from top tech sources</p>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding: 12px 20px 8px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background: #fafbfc; border-radius: 12px; border: 1px solid #e2e8f0;">
+                ${headlineRows}
+              </table>
+            </td>
+          </tr>`;
+}
+
+function buildEmailHtml(profile: UserProfile, tools: Tool[], tips: string[], newsHeadlines: NewsItem[] = []): string {
   const goalLabel = profile.primaryGoal ? goalLabels[profile.primaryGoal] || "AI" : "AI";
   const baseUrl = getBaseUrl();
   const today = new Date();
@@ -120,6 +172,8 @@ function buildEmailHtml(profile: UserProfile, tools: Tool[], tips: string[]): st
   const noToolsMessage = tools.length === 0
     ? `<tr><td style="padding: 20px; text-align: center; color: #94a3b8; font-size: 14px;">Complete your profile to get personalized tool recommendations.</td></tr>`
     : "";
+
+  const newsSection = buildNewsHeadlinesHtml(newsHeadlines);
 
   const frequencyLabel = profile.emailFrequency === "daily" ? "daily" : profile.emailFrequency === "weekly" ? "weekly" : "important";
 
@@ -192,6 +246,9 @@ function buildEmailHtml(profile: UserProfile, tools: Tool[], tips: string[]): st
               </table>
             </td>
           </tr>
+
+          <!-- News Headlines -->
+          ${newsSection}
 
           <!-- CTA -->
           <tr>
@@ -311,6 +368,14 @@ export async function sendPersonalizedEmails(frequency: "daily" | "weekly" | "al
   let skipped = 0;
   let errors = 0;
 
+  let newsHeadlines: NewsItem[] = [];
+  try {
+    const allNews = await getAINewsFeed();
+    newsHeadlines = allNews.slice(0, 5);
+  } catch (err) {
+    console.warn("Failed to fetch news for newsletter:", err);
+  }
+
   for (const profile of profiles) {
     if (!shouldSendEmail(profile)) {
       skipped++;
@@ -320,7 +385,7 @@ export async function sendPersonalizedEmails(frequency: "daily" | "weekly" | "al
     try {
       const tips = getPersonalizedTips(profile, 3);
       const tools = await storage.getRecommendedTools(profile.userId);
-      const html = buildEmailHtml(profile, tools, tips);
+      const html = buildEmailHtml(profile, tools, tips, newsHeadlines);
 
       const goalLabel = profile.primaryGoal ? goalLabels[profile.primaryGoal] || "AI" : "AI";
       const subject =
@@ -543,6 +608,14 @@ export async function sendTestEmail(email: string): Promise<boolean> {
   const client = getPostmarkClient();
   const senderEmail = process.env.POSTMARK_SENDER_EMAIL || "info@dailysignal.app";
 
+  let newsHeadlines: NewsItem[] = [];
+  try {
+    const allNews = await getAINewsFeed();
+    newsHeadlines = allNews.slice(0, 5);
+  } catch (err) {
+    console.warn("Failed to fetch news for test email:", err);
+  }
+
   const testHtml = buildEmailHtml(
     {
       id: "test",
@@ -565,7 +638,8 @@ export async function sendTestEmail(email: string): Promise<boolean> {
     getPersonalizedTips(
       { primaryGoal: "job_effectiveness" } as UserProfile,
       3
-    )
+    ),
+    newsHeadlines
   );
 
   if (client) {
