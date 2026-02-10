@@ -123,6 +123,14 @@ function HomePage() {
   return <LandingPage />;
 }
 
+function ScrollToTop() {
+  const [location] = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [location]);
+  return null;
+}
+
 function AppRouter() {
   return (
     <Switch>
@@ -155,6 +163,7 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
+        <ScrollToTop />
         <Toaster />
         <AppRouter />
       </TooltipProvider>

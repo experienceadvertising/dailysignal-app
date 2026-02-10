@@ -1,5 +1,6 @@
 import { useAuth } from "@/hooks/use-auth";
 import { Link, useLocation } from "wouter";
+import { useRef, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
@@ -88,6 +89,12 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
     "--sidebar-width": "16rem",
     "--sidebar-width-icon": "3rem",
   };
+  const mainRef = useRef<HTMLElement>(null);
+  const [location] = useLocation();
+
+  useEffect(() => {
+    mainRef.current?.scrollTo(0, 0);
+  }, [location]);
 
   return (
     <SidebarProvider style={style as React.CSSProperties}>
@@ -97,7 +104,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
           <header className="flex items-center gap-2 p-3 border-b sticky top-0 z-40 bg-background/95 backdrop-blur-sm">
             <SidebarTrigger data-testid="button-sidebar-toggle" />
           </header>
-          <main className="flex-1 overflow-y-auto p-4 md:p-6 lg:p-8">
+          <main ref={mainRef} className="flex-1 overflow-y-auto p-4 md:p-6 lg:p-8">
             {children}
           </main>
         </div>
