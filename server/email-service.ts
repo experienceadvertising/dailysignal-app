@@ -108,7 +108,7 @@ function buildEmailHtml(profile: UserProfile, tools: Tool[], tips: string[]): st
           
           <tr>
             <td style="background: linear-gradient(135deg, #4f46e5, #7c3aed); padding: 32px 32px 24px;">
-              <h1 style="margin: 0; color: white; font-size: 24px; font-weight: 700;">AI Tools Academy</h1>
+              <h1 style="margin: 0; color: white; font-size: 24px; font-weight: 700;">AI Tips, Strategies, and Tools</h1>
               <p style="margin: 8px 0 0; color: rgba(255,255,255,0.85); font-size: 14px;">Your personalized ${goalLabel} update</p>
             </td>
           </tr>
@@ -145,7 +145,7 @@ function buildEmailHtml(profile: UserProfile, tools: Tool[], tips: string[]): st
           <tr>
             <td style="padding: 24px 32px; background: #f8fafc; border-top: 1px solid #e2e8f0;">
               <p style="margin: 0; color: #94a3b8; font-size: 12px; text-align: center; line-height: 1.6;">
-                You're receiving this because you signed up for ${profile.emailFrequency === "daily" ? "daily" : profile.emailFrequency === "weekly" ? "weekly" : "important"} updates at AI Tools Academy.
+                You're receiving this because you signed up for ${profile.emailFrequency === "daily" ? "daily" : profile.emailFrequency === "weekly" ? "weekly" : "important"} updates at AI Tips, Strategies, and Tools.
                 <br>
                 <a href="${process.env.REPLIT_DEV_DOMAIN ? "https://" + process.env.REPLIT_DEV_DOMAIN : "https://ai-tools-academy.replit.app"}/profile" style="color: #4f46e5; text-decoration: none;">Update your preferences</a>
               </p>
@@ -220,8 +220,8 @@ export async function sendPersonalizedEmails(frequency: "daily" | "weekly" | "al
       const goalLabel = profile.primaryGoal ? goalLabels[profile.primaryGoal] || "AI" : "AI";
       const subject =
         frequency === "weekly"
-          ? `Your Weekly ${goalLabel} Digest — AI Tools Academy`
-          : `Today's ${goalLabel} Tips & Tools — AI Tools Academy`;
+          ? `Your Weekly ${goalLabel} Digest — AI Tips, Strategies, and Tools`
+          : `Today's ${goalLabel} Tips & Tools — AI Tips, Strategies, and Tools`;
 
       if (client) {
         await client.sendEmail({
@@ -279,7 +279,7 @@ export async function sendTestEmail(email: string): Promise<boolean> {
     await client.sendEmail({
       From: senderEmail,
       To: email,
-      Subject: "Test Email — AI Tools Academy",
+      Subject: "Test Email — AI Tips, Strategies, and Tools",
       HtmlBody: testHtml,
       MessageStream: "outbound",
     });

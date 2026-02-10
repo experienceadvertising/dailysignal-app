@@ -1,4 +1,4 @@
-# AI Tools Academy
+# AI Tips, Strategies, and Tools
 
 ## Overview
 A premium AI tools education platform that constantly gives users personalized tips and recommends the best AI tools tailored to their industry, skill level, and goals. Features Y Combinator company data (2000+ tools auto-synced daily), Hacker News RSS feeds, authentication, curated tool directory, personalized scrollable feed, and automated email updates via Postmark.
