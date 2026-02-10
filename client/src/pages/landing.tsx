@@ -3,9 +3,10 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { useQuery } from "@tanstack/react-query";
 import type { Tool } from "@shared/schema";
-import { Zap, BookOpen, TrendingUp, ArrowRight, Sparkles, Star, Shield, CalendarDays, Users, Database, UserCheck, Lightbulb, Rocket } from "lucide-react";
+import { Zap, BookOpen, TrendingUp, ArrowRight, Sparkles, Star, Shield, CalendarDays, Users, Database, UserCheck, Lightbulb, Rocket, Target, Mail } from "lucide-react";
 import { Link } from "wouter";
 import { SEOHead } from "@/components/seo-head";
+import { Helmet } from "react-helmet-async";
 
 interface SyncStatus {
   toolCount: number;
@@ -112,13 +113,13 @@ function StatsBar() {
   );
 }
 
-function FeatureCard({ icon: Icon, title, description }: { icon: any; title: string; description: string }) {
+function FeatureCard({ icon: Icon, title, description, testId }: { icon: any; title: string; description: string; testId: string }) {
   return (
-    <Card className="p-6 space-y-4 hover-elevate">
+    <Card className="p-6 space-y-4 hover-elevate" data-testid={testId}>
       <div className="w-12 h-12 rounded-md bg-primary/10 flex items-center justify-center">
         <Icon className="w-6 h-6 text-primary" />
       </div>
-      <h3 className="text-lg font-semibold">{title}</h3>
+      <h3 className="text-lg font-semibold" data-testid={`${testId}-title`}>{title}</h3>
       <p className="text-muted-foreground leading-relaxed">{description}</p>
     </Card>
   );
@@ -136,19 +137,97 @@ function FeaturesSection() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <FeatureCard
           icon={Zap}
-          title="Daily AI Discoveries"
-          description="Get a curated selection of the latest AI tools delivered to your inbox every morning, matched to your industry and skill level."
+          title="Daily AI Tool Discoveries"
+          description="Every day, we surface the most impactful new AI tools across productivity, design, development, marketing, analytics, and content creation. Our curated feed ensures you never miss a breakthrough tool that could transform your workflow."
+          testId="card-feature-discoveries"
         />
         <FeatureCard
           icon={BookOpen}
-          title="Personalized Learning"
-          description="Receive tool recommendations based on your role, experience level, and interests. Never miss a tool that could transform your work."
+          title="Personalized Learning Paths"
+          description="Tell us your industry, goals, and experience level, and we'll create a custom learning path. Get tool recommendations, tips, and strategies specifically matched to your professional needs — from beginner-friendly tools to advanced enterprise platforms."
+          testId="card-feature-learning"
         />
         <FeatureCard
           icon={TrendingUp}
-          title="Industry Insights"
-          description="Stay on top of AI trends in your field with curated use cases, best practices, and real-world success stories from peers."
+          title="Industry-Specific Insights"
+          description="Whether you work in marketing, healthcare, finance, education, or technology, get curated AI use cases and best practices for your field. See how professionals in your industry are using AI to gain a competitive edge."
+          testId="card-feature-insights"
         />
+        <FeatureCard
+          icon={Target}
+          title="Smart Tool Matching"
+          description="Our recommendation engine analyzes your profile to score and rank tools based on category fit, industry relevance, difficulty match, and your stated goals. No more guessing — get the right tool for your specific needs."
+          testId="card-feature-matching"
+        />
+        <FeatureCard
+          icon={Mail}
+          title="Daily & Weekly Email Digests"
+          description="Choose daily or weekly email updates packed with personalized AI tips, new tool spotlights, and actionable strategies. Every email is tailored to your industry and goals — never generic, always relevant."
+          testId="card-feature-email"
+        />
+        <FeatureCard
+          icon={Database}
+          title="1,400+ Verified AI Tools"
+          description="Our directory includes hand-curated tools plus hundreds from Y Combinator's portfolio — all verified, categorized, and updated daily. Filter by pricing, difficulty, category, and YC batch to find exactly what you need."
+          testId="card-feature-directory"
+        />
+      </div>
+    </section>
+  );
+}
+
+function UseCaseSection() {
+  const useCases = [
+    {
+      industry: "Marketing & Sales",
+      description: "AI tools are revolutionizing marketing workflows — from generating ad copy and optimizing campaigns to scoring leads and personalizing customer journeys. Marketing teams using AI report 20-40% improvements in campaign ROI.",
+      tools: "Jasper, Copy.ai, Surfer SEO, Gong, Intercom Fin",
+    },
+    {
+      industry: "Software Development",
+      description: "AI coding assistants boost developer productivity by 30-55%. From code generation and automated testing to intelligent debugging and DevOps automation, these tools help engineering teams ship faster with fewer bugs.",
+      tools: "Cursor, GitHub Copilot, Replit, Codeium, Devin",
+    },
+    {
+      industry: "Design & Creative",
+      description: "AI design tools cut asset production time by 60-80% while maintaining brand consistency. Generate images, edit photos, create presentations, and prototype interfaces in minutes instead of hours.",
+      tools: "Midjourney, Runway, Figma AI, Leonardo AI, Beautiful.ai",
+    },
+    {
+      industry: "Content & Media",
+      description: "Content teams produce 3-5x more output with AI assistance. From writing and editing to video repurposing and music generation, AI handles the heavy lifting so creators can focus on strategy and storytelling.",
+      tools: "Claude, ChatGPT, ElevenLabs, Opus Clip, Suno",
+    },
+    {
+      industry: "Data & Analytics",
+      description: "AI analytics tools make data-driven decisions 5x faster. Ask questions in plain English, get automated insights, predict trends, and generate reports — no SQL or data science expertise required.",
+      tools: "Tableau AI, Obviously AI, Julius AI",
+    },
+    {
+      industry: "HR & Operations",
+      description: "Streamline hiring, onboarding, and operations with AI tools that automate resume screening, schedule interviews, generate reports, and manage knowledge bases across your organization.",
+      tools: "Notion AI, Airtable AI, Fireflies.ai, Granola",
+    },
+  ];
+
+  return (
+    <section className="max-w-6xl mx-auto px-4 py-20" data-testid="section-use-cases">
+      <div className="text-center space-y-4 mb-14">
+        <h2 className="text-3xl font-bold">AI Tools for Every Industry</h2>
+        <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
+          Discover how professionals across industries are using AI tools to work smarter, move faster, and achieve better results.
+        </p>
+      </div>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {useCases.map((uc, i) => (
+          <Card key={uc.industry} className="p-6 space-y-3" data-testid={`card-usecase-${i}`}>
+            <h3 className="text-lg font-semibold" data-testid={`text-usecase-industry-${i}`}>{uc.industry}</h3>
+            <p className="text-sm text-muted-foreground leading-relaxed">{uc.description}</p>
+            <p className="text-xs text-muted-foreground">
+              <span className="font-medium text-foreground">Popular tools:</span> {uc.tools}
+            </p>
+          </Card>
+        ))}
       </div>
     </section>
   );
@@ -320,19 +399,126 @@ function YCDataSection() {
   );
 }
 
+function FAQSection() {
+  const faqs = [
+    {
+      question: "What is DailySignal.app?",
+      answer: "DailySignal.app is an AI tools education platform that delivers personalized daily tips, strategies, and tool recommendations. We help professionals discover the best AI tools for their industry, skill level, and goals. Our directory includes 1,400+ curated tools from top companies and Y Combinator startups, updated daily.",
+    },
+    {
+      question: "How does DailySignal.app personalize recommendations?",
+      answer: "When you sign up, you complete a quick onboarding survey about your industry, job role, AI experience level, and goals. Our recommendation engine then scores and ranks tools based on category fit, industry relevance, difficulty match, and your stated interests. Your personalized feed evolves as you interact with it.",
+    },
+    {
+      question: "Is DailySignal.app free to use?",
+      answer: "Yes, DailySignal.app offers a free forever plan. You can browse our entire tool directory, get personalized recommendations, receive daily or weekly email digests, and save your favorite tools — all at no cost. No credit card required.",
+    },
+    {
+      question: "What types of AI tools does DailySignal.app cover?",
+      answer: "We cover AI tools across six major categories: Productivity (project management, meeting assistants, automation), Design (image generation, photo editing, UI prototyping), Development (code assistants, testing, DevOps), Marketing (ad optimization, SEO, lead generation), Analytics (data visualization, predictive analytics), and Content (writing, video, music, social media).",
+    },
+    {
+      question: "Where does DailySignal.app get its tool data?",
+      answer: "Our directory combines hand-curated tools selected by our team with data from Y Combinator's company database. YC-backed tools are automatically synced daily, ensuring you always have access to the latest AI startups. Every tool includes category, pricing, difficulty level, and industry tags.",
+    },
+    {
+      question: "How often is the tool directory updated?",
+      answer: "Our directory is updated daily. Y Combinator data syncs automatically every 24 hours, and our editorial team regularly adds new hand-curated tools. You can see the sync status and last update time directly on the tools directory page.",
+    },
+    {
+      question: "Can I get AI tool recommendations by email?",
+      answer: "Yes. Choose between daily or weekly email digests. Each email includes personalized AI tips, new tool spotlights, and actionable strategies tailored to your industry and goals. You can change your email frequency or unsubscribe at any time from your profile settings.",
+    },
+    {
+      question: "What is the best AI tool for beginners?",
+      answer: "For beginners, we recommend starting with tools rated 'beginner' difficulty on DailySignal.app. Popular beginner-friendly AI tools include ChatGPT and Claude for conversational AI, Canva AI for design, Notion AI for productivity, and Jasper for content creation. Sign up to get personalized beginner recommendations based on your specific industry.",
+    },
+  ];
+
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: faq.answer,
+      },
+    })),
+  };
+
+  return (
+    <section className="max-w-4xl mx-auto px-4 py-20" data-testid="section-faq">
+      <Helmet>
+        <script type="application/ld+json">{JSON.stringify(faqJsonLd)}</script>
+      </Helmet>
+      <div className="text-center space-y-4 mb-14">
+        <h2 className="text-3xl font-bold">Frequently Asked Questions</h2>
+        <p className="text-muted-foreground text-lg max-w-xl mx-auto">
+          Everything you need to know about DailySignal.app and our AI tools platform.
+        </p>
+      </div>
+      <div className="space-y-4">
+        {faqs.map((faq, i) => (
+          <Card key={i} className="p-6" data-testid={`faq-item-${i}`}>
+            <h3 className="font-semibold text-base mb-2">{faq.question}</h3>
+            <p className="text-sm text-muted-foreground leading-relaxed">{faq.answer}</p>
+          </Card>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
-    <footer className="border-t bg-card/50">
-      <div className="max-w-6xl mx-auto px-4 py-10">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-md bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center">
-              <Sparkles className="w-4 h-4 text-white" />
+    <footer className="border-t bg-card/50" data-testid="footer">
+      <div className="max-w-6xl mx-auto px-4 py-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
+          <div className="space-y-3">
+            <div className="flex items-center gap-2">
+              <div className="w-8 h-8 rounded-md bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center">
+                <Sparkles className="w-4 h-4 text-white" />
+              </div>
+              <span className="font-bold text-lg">DailySignal.app</span>
             </div>
-            <span className="font-bold text-lg">DailySignal.app</span>
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              Your daily source for AI tips, strategies, and personalized tool recommendations. Helping professionals discover and master the best AI tools for their workflow.
+            </p>
           </div>
+          <div>
+            <h4 className="font-semibold text-sm mb-3">Browse Tools</h4>
+            <ul className="space-y-2 text-sm text-muted-foreground">
+              <li><Link href="/tools" className="transition-colors hover:text-foreground" data-testid="link-footer-all-tools">All AI Tools</Link></li>
+              <li><Link href="/tools/category/Productivity" className="transition-colors hover:text-foreground" data-testid="link-footer-productivity">Productivity Tools</Link></li>
+              <li><Link href="/tools/category/Design" className="transition-colors hover:text-foreground" data-testid="link-footer-design">Design Tools</Link></li>
+              <li><Link href="/tools/category/Development" className="transition-colors hover:text-foreground" data-testid="link-footer-development">Development Tools</Link></li>
+            </ul>
+          </div>
+          <div>
+            <h4 className="font-semibold text-sm mb-3">More Categories</h4>
+            <ul className="space-y-2 text-sm text-muted-foreground">
+              <li><Link href="/tools/category/Marketing" className="transition-colors hover:text-foreground" data-testid="link-footer-marketing">Marketing Tools</Link></li>
+              <li><Link href="/tools/category/Analytics" className="transition-colors hover:text-foreground" data-testid="link-footer-analytics">Analytics Tools</Link></li>
+              <li><Link href="/tools/category/Content" className="transition-colors hover:text-foreground" data-testid="link-footer-content">Content Tools</Link></li>
+            </ul>
+          </div>
+          <div>
+            <h4 className="font-semibold text-sm mb-3">Platform</h4>
+            <ul className="space-y-2 text-sm text-muted-foreground">
+              <li><a href="/api/login" className="transition-colors hover:text-foreground" data-testid="link-footer-signup">Sign Up Free</a></li>
+              <li><a href="/api/login" className="transition-colors hover:text-foreground" data-testid="link-footer-login">Log In</a></li>
+              <li><Link href="/tools" className="transition-colors hover:text-foreground" data-testid="link-footer-browse">Browse Directory</Link></li>
+            </ul>
+          </div>
+        </div>
+        <div className="border-t pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-sm text-muted-foreground">
             &copy; {new Date().getFullYear()} DailySignal.app. All rights reserved.
+          </p>
+          <p className="text-xs text-muted-foreground">
+            Powered by Y Combinator data. Updated daily.
           </p>
         </div>
       </div>
@@ -341,6 +527,30 @@ function Footer() {
 }
 
 export default function LandingPage() {
+  const organizationJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "DailySignal.app",
+    url: typeof window !== "undefined" ? window.location.origin : "https://dailysignal.app",
+    description: "AI tools education platform delivering daily tips, strategies, and personalized tool recommendations",
+    sameAs: [],
+  };
+  const websiteJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "DailySignal.app",
+    url: typeof window !== "undefined" ? window.location.origin : "https://dailysignal.app",
+    description: "Discover and master the best AI tools with personalized daily recommendations",
+    potentialAction: {
+      "@type": "SearchAction",
+      target: {
+        "@type": "EntryPoint",
+        urlTemplate: `${typeof window !== "undefined" ? window.location.origin : "https://dailysignal.app"}/tools?search={search_term_string}`,
+      },
+      "query-input": "required name=search_term_string",
+    },
+  };
+
   return (
     <div className="min-h-screen bg-background">
       <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-lg border-b">
@@ -365,17 +575,23 @@ export default function LandingPage() {
       </nav>
       <div className="pt-16">
         <SEOHead
-          title="Discover & Master AI Tools - Personalized Recommendations"
-          description="Your personalized AI education platform. Discover 2000+ curated AI tools backed by Y Combinator, get expert recommendations tailored to your industry, and stay ahead with personalized tips and weekly updates."
-          keywords="AI tools, best AI tools, AI tool directory, AI software, Y Combinator AI tools, AI recommendations, AI education platform"
+          title="Best AI Tools Directory 2025 - Daily Tips, Strategies & Personalized Recommendations"
+          description="DailySignal.app delivers daily AI tips, strategies, and personalized tool recommendations. Browse 1,400+ curated AI tools from Y Combinator and top companies. Get matched to the best AI productivity, design, development, marketing, analytics, and content tools for your industry and skill level."
+          keywords="AI tools, best AI tools 2025, AI tool directory, AI tips, AI strategies, AI recommendations, AI productivity tools, AI design tools, AI development tools, AI marketing tools, Y Combinator AI startups, ChatGPT alternatives, AI for business, AI workflow automation, daily AI tips, personalized AI tools"
           canonicalPath="/"
         />
+        <Helmet>
+          <script type="application/ld+json">{JSON.stringify(organizationJsonLd)}</script>
+          <script type="application/ld+json">{JSON.stringify(websiteJsonLd)}</script>
+        </Helmet>
         <HeroSection />
         <StatsBar />
         <FeaturesSection />
+        <UseCaseSection />
         <HowItWorksSection />
         <PopularToolsSection />
         <YCDataSection />
+        <FAQSection />
         <Footer />
       </div>
     </div>

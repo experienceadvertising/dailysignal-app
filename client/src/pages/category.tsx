@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { SEOHead } from "@/components/seo-head";
+import { Helmet } from "react-helmet-async";
 import type { Tool } from "@shared/schema";
 import {
   ArrowRight, Layers, Sparkles, TrendingUp, Target,
@@ -188,11 +189,38 @@ export default function CategoryPage() {
   return (
     <div className="space-y-10 max-w-5xl mx-auto">
       <SEOHead
-        title={`${meta.headline} - Best ${categoryName} AI Software ${new Date().getFullYear()}`}
-        description={`Discover ${toolCount}+ ${categoryName.toLowerCase()} AI tools. ${meta.intro.slice(0, 120)}... Compare features, pricing, and reviews.`}
-        keywords={meta.keywords}
+        title={`${meta.headline} - Best ${categoryName} AI Software ${new Date().getFullYear()} | Compare & Review`}
+        description={`Discover ${toolCount}+ ${categoryName.toLowerCase()} AI tools. ${meta.intro.slice(0, 150)} Compare features, pricing, difficulty levels, and Y Combinator backing. Find the best ${categoryName.toLowerCase()} AI tool for your workflow.`}
+        keywords={`${meta.keywords}, best ${categoryName.toLowerCase()} AI tools ${new Date().getFullYear()}, ${categoryName.toLowerCase()} AI software comparison, top ${categoryName.toLowerCase()} AI apps, ${categoryName.toLowerCase()} automation tools`}
         canonicalPath={`/tools/category/${categorySlug}`}
       />
+      <Helmet>
+        <script type="application/ld+json">{JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "CollectionPage",
+          name: `${meta.headline} - Best ${categoryName} AI Software`,
+          description: meta.intro,
+          url: typeof window !== "undefined" ? `${window.location.origin}/tools/category/${categorySlug}` : `https://dailysignal.app/tools/category/${categorySlug}`,
+          mainEntity: {
+            "@type": "ItemList",
+            numberOfItems: toolCount,
+            itemListElement: data.tools.slice(0, 10).map((tool: Tool, i: number) => ({
+              "@type": "ListItem",
+              position: i + 1,
+              name: tool.name,
+              url: typeof window !== "undefined" ? `${window.location.origin}/tools/${tool.slug}` : `https://dailysignal.app/tools/${tool.slug}`,
+            })),
+          },
+          breadcrumb: {
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Home", item: typeof window !== "undefined" ? window.location.origin : "https://dailysignal.app" },
+              { "@type": "ListItem", position: 2, name: "AI Tools", item: typeof window !== "undefined" ? `${window.location.origin}/tools` : "https://dailysignal.app/tools" },
+              { "@type": "ListItem", position: 3, name: categoryName },
+            ],
+          },
+        })}</script>
+      </Helmet>
 
       <Link href="/tools">
         <Button variant="ghost" size="sm" data-testid="button-back-to-tools">

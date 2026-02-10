@@ -98,12 +98,19 @@ A premium AI tools education platform (DailySignal.app) that constantly gives us
 ### SEO System
 - `client/src/components/seo-head.tsx` - Reusable SEO component using react-helmet-async with JSON-LD, og:image, Twitter cards
 - Every public page has unique title, description, keywords, Open Graph, and Twitter Card meta tags
+- `index.html` has default meta description, keywords, author, robots directives, canonical URL
+- Landing page: Organization + WebSite JSON-LD (with SearchAction), FAQPage JSON-LD, 6 feature cards, 6 use-case-by-industry cards, 8 FAQ items, 4-column footer with internal links
 - Tool detail pages: heavily SEO-optimized with JSON-LD (SoftwareApplication, BreadcrumbList, FAQPage), dynamic title/description/keywords including review + pricing + alternatives keywords, breadcrumb navigation, "What is" section, "Who Uses" section, pricing section, FAQ section, gated content (features/use cases limited for non-auth), multiple CTA sign-up prompts, proper H1/H2/H3 hierarchy
-- Category pages: keyword-rich content with benefits, audience, industry insights
-- Tools directory: category browse section with internal links to category pages
+- Category pages: CollectionPage + ItemList + BreadcrumbList JSON-LD, keyword-rich content with benefits, audience, industry insights
+- Tools directory: CollectionPage + ItemList JSON-LD, category browse section with internal links, "About" section with keyword-rich paragraphs
 - CTA sections on tool detail and category pages drive registration
 
 ## Recent Changes
+- Comprehensive SEO & LLM optimization across all public pages
+- Landing page: 6 feature cards, 6 use-case-by-industry cards, 8 FAQ items, Organization + WebSite + FAQPage JSON-LD, 4-column footer with internal links
+- Tools directory: CollectionPage + ItemList JSON-LD, enriched intro text, "About" section with keyword-rich paragraphs
+- Category pages: CollectionPage + ItemList + BreadcrumbList JSON-LD, enriched SEO titles/descriptions/keywords
+- index.html: default meta description, keywords, author, robots directives, canonical URL
 - SEO-optimized category landing pages at /tools/category/:category with rich content
 - SEO meta tags on all public pages (landing, tools directory, tool detail, category)
 - CTA registration prompts on tool detail and category pages for non-auth users

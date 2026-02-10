@@ -14,6 +14,7 @@ import { Link } from "wouter";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { SEOHead } from "@/components/seo-head";
+import { Helmet } from "react-helmet-async";
 
 const categories = ["Content", "Design", "Productivity", "Analytics", "Development", "Marketing"];
 const pricingOptions = ["free", "freemium", "paid"];
@@ -248,18 +249,41 @@ export default function ToolsDirectoryPage() {
   const total = data?.total ?? 0;
   const totalPages = Math.ceil(total / ITEMS_PER_PAGE);
 
+  const itemListJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "AI Tool Directory - Compare the Best AI Tools",
+    description: "Browse and compare 1,400+ curated AI tools across productivity, design, development, marketing, analytics, and content creation. Filter by pricing, difficulty, and Y Combinator batch.",
+    url: typeof window !== "undefined" ? `${window.location.origin}/tools` : "https://dailysignal.app/tools",
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: total,
+      itemListElement: tools.slice(0, 10).map((tool, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: tool.name,
+        url: typeof window !== "undefined" ? `${window.location.origin}/tools/${tool.slug}` : `https://dailysignal.app/tools/${tool.slug}`,
+      })),
+    },
+  };
+
   return (
     <div className="space-y-6">
       <SEOHead
-        title="AI Tool Directory - Browse 2000+ AI Tools"
-        description="Explore our curated directory of 2000+ AI tools. Filter by category, pricing, difficulty, and Y Combinator batch. Compare AI productivity, analytics, development, content, design, and marketing tools."
-        keywords="AI tool directory, AI tools list, best AI tools, compare AI tools, AI software directory, Y Combinator AI startups"
+        title="AI Tool Directory 2025 - Compare 1,400+ Best AI Tools by Category"
+        description="Browse and compare 1,400+ curated AI tools for productivity, design, development, marketing, analytics, and content creation. Filter by pricing, difficulty, and Y Combinator batch. Find the perfect AI tool for your workflow — updated daily."
+        keywords="AI tool directory, AI tools list, best AI tools 2025, compare AI tools, AI software directory, Y Combinator AI startups, AI productivity tools, AI design tools, AI development tools, AI marketing tools, free AI tools, AI tool comparison, ChatGPT alternatives, AI for business"
         canonicalPath="/tools"
       />
+      <Helmet>
+        <script type="application/ld+json">{JSON.stringify(itemListJsonLd)}</script>
+      </Helmet>
       <div className="flex items-start justify-between gap-4 flex-wrap">
         <div>
           <h1 className="text-3xl font-bold" data-testid="text-page-title">AI Tool Directory</h1>
-          <p className="text-muted-foreground mt-1">Discover and compare the best AI tools for your workflow.</p>
+          <p className="text-muted-foreground mt-1 max-w-2xl">
+            Browse and compare the best AI tools for productivity, design, development, marketing, analytics, and content creation. Filter by category, pricing, difficulty level, or Y Combinator batch to find the perfect tool for your workflow.
+          </p>
         </div>
         <div className="flex items-center gap-3 flex-wrap">
           {syncStatus && (
@@ -437,10 +461,10 @@ export default function ToolsDirectoryPage() {
       <div className="mt-8 pt-8 border-t">
         <h2 className="text-lg font-bold mb-3 flex items-center gap-2 flex-wrap">
           <Layers className="w-5 h-5 text-primary" />
-          Browse by Category
+          Browse AI Tools by Category
         </h2>
-        <p className="text-sm text-muted-foreground mb-4">
-          Explore AI tools organized by category. Each page features detailed descriptions, curated picks, and insights on how these tools can transform your workflow.
+        <p className="text-sm text-muted-foreground mb-4 max-w-3xl">
+          Explore AI tools organized by category. Whether you need AI-powered productivity automation, intelligent design generation, code assistants, marketing optimization, data analytics, or content creation — each category page features detailed descriptions, curated picks, and expert insights.
         </p>
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
           {categories.map((cat) => (
@@ -451,6 +475,21 @@ export default function ToolsDirectoryPage() {
               </Card>
             </Link>
           ))}
+        </div>
+      </div>
+
+      <div className="mt-8 pt-8 border-t" data-testid="section-about-directory">
+        <h2 className="text-lg font-bold mb-3">About the DailySignal AI Tool Directory</h2>
+        <div className="text-sm text-muted-foreground space-y-3 max-w-3xl leading-relaxed">
+          <p>
+            The DailySignal.app AI Tool Directory is one of the most comprehensive collections of artificial intelligence tools available online. Our directory combines hand-curated selections of the best AI tools with data from Y Combinator's company portfolio, automatically synced every 24 hours to ensure you always have access to the latest AI startups and established platforms.
+          </p>
+          <p>
+            Every tool in our directory is categorized by use case (Productivity, Design, Development, Marketing, Analytics, Content), pricing model (Free, Freemium, Paid), and difficulty level (Beginner, Intermediate, Advanced). This makes it easy to find the right AI tool whether you're a solo entrepreneur looking for free AI tools, a developer searching for the best AI coding assistants, or an enterprise team evaluating AI analytics platforms.
+          </p>
+          <p>
+            Unlike generic software directories, DailySignal.app is built specifically for AI tools and delivers personalized recommendations. Sign up free to get tool suggestions matched to your industry, skill level, and goals — plus daily or weekly email digests with the latest AI discoveries.
+          </p>
         </div>
       </div>
     </div>
