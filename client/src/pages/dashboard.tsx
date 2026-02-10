@@ -116,8 +116,18 @@ interface HNItem {
   title: string;
   link: string;
   pubDate: string;
+  source: string;
   comments?: string;
+  industry?: string;
 }
+
+const sourceColors: Record<string, string> = {
+  "Hacker News": "bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-400",
+  "TechCrunch": "bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400",
+  "The Verge": "bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-400",
+  "Ars Technica": "bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-400",
+  "WIRED": "bg-slate-100 text-slate-700 dark:bg-slate-900/30 dark:text-slate-400",
+};
 
 function StatCard({ icon: Icon, label, value, loading }: { icon: any; label: string; value: number | string; loading: boolean }) {
   return (
@@ -310,23 +320,29 @@ function HNFeedSection() {
 
   if (!hnItems || hnItems.length === 0) return null;
 
+  const sources = [...new Set(hnItems.map(i => i.source))];
+
   return (
     <Card className="p-5">
       <div className="flex items-center justify-between mb-4 gap-4 flex-wrap">
         <div className="flex items-center gap-2">
           <MessageSquare className="w-5 h-5 text-orange-500" />
-          <h2 className="text-base font-bold">Trending AI News</h2>
+          <h2 className="text-base font-bold" data-testid="text-news-header">Trending AI News</h2>
           <Badge variant="secondary" className="text-xs">Live</Badge>
         </div>
-        <a href="https://news.ycombinator.com" target="_blank" rel="noopener noreferrer">
-          <Button variant="ghost" size="sm" data-testid="link-hn-source">
-            <ExternalLink className="w-3.5 h-3.5" />
-          </Button>
-        </a>
       </div>
+      {sources.length > 1 && (
+        <div className="flex items-center gap-1.5 mb-3 flex-wrap">
+          {sources.slice(0, 5).map(s => (
+            <span key={s} className={`text-[10px] font-medium px-1.5 py-0.5 rounded ${sourceColors[s] || "bg-muted text-muted-foreground"}`}>
+              {s}
+            </span>
+          ))}
+        </div>
+      )}
       <div className="space-y-3">
-        {hnItems.slice(0, 8).map((item, i) => (
-          <div key={i} className="flex items-start gap-3 group" data-testid={`item-hn-${i}`}>
+        {hnItems.slice(0, 10).map((item, i) => (
+          <div key={i} className="flex items-start gap-3 group" data-testid={`item-news-${i}`}>
             <span className="text-xs text-muted-foreground mt-1 w-5 text-right flex-shrink-0">{i + 1}.</span>
             <div className="min-w-0 flex-1">
               <a
@@ -334,18 +350,26 @@ function HNFeedSection() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-sm leading-relaxed group-hover:text-primary transition-colors line-clamp-2"
-                data-testid={`link-hn-item-${i}`}
+                data-testid={`link-news-item-${i}`}
               >
                 {item.title}
               </a>
-              <div className="flex items-center gap-3 mt-1">
+              <div className="flex items-center gap-3 mt-1 flex-wrap">
+                <span className={`text-[10px] font-medium px-1.5 py-0.5 rounded ${sourceColors[item.source] || "bg-muted text-muted-foreground"}`}>
+                  {item.source}
+                </span>
+                {item.industry && (
+                  <span className="text-[10px] font-medium px-1.5 py-0.5 rounded bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400">
+                    {item.industry}
+                  </span>
+                )}
                 {item.comments && (
                   <a
                     href={item.comments}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-xs text-muted-foreground hover:text-primary transition-colors"
-                    data-testid={`link-hn-discuss-${i}`}
+                    data-testid={`link-news-discuss-${i}`}
                   >
                     discuss
                   </a>

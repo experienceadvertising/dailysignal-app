@@ -4,7 +4,7 @@ import { storage } from "./storage";
 import { setupAuth, registerAuthRoutes, isAuthenticated as replitIsAuthenticated } from "./replit_integrations/auth";
 import { z } from "zod";
 import { syncYCTools } from "./yc-sync";
-import { fetchHNFeed, getHNFeedItems } from "./hn-rss";
+import { fetchHNFeed, getAINewsFeed } from "./hn-rss";
 import { sendPersonalizedEmails, sendTestEmail, sendWelcomeEmail } from "./email-service";
 import { feedItems, type FeedItem } from "./feed-content";
 import bcrypt from "bcryptjs";
@@ -425,13 +425,18 @@ export async function registerRoutes(
     });
   });
 
-  app.get("/api/hn-feed", async (_req, res) => {
+  app.get("/api/hn-feed", async (req: any, res) => {
     try {
-      const items = await getHNFeedItems();
+      let industry: string | undefined;
+      if (req.user?.claims?.sub) {
+        const profile = await storage.getProfile(req.user.claims.sub);
+        industry = profile?.industry || undefined;
+      }
+      const items = await getAINewsFeed(industry);
       res.json(items);
     } catch (error) {
-      console.error("Error fetching HN feed:", error);
-      res.status(500).json({ message: "Failed to fetch HN feed" });
+      console.error("Error fetching AI news feed:", error);
+      res.status(500).json({ message: "Failed to fetch AI news feed" });
     }
   });
 

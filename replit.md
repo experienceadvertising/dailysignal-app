@@ -1,14 +1,14 @@
 # DailySignal.app
 
 ## Overview
-A premium AI tools education platform (DailySignal.app) that constantly gives users personalized tips and recommends the best AI tools tailored to their industry, skill level, and goals. Features Y Combinator company data (2000+ tools auto-synced daily), Hacker News RSS feeds, authentication, curated tool directory, personalized scrollable feed, and automated email updates via Postmark.
+A premium AI tools education platform (DailySignal.app) that constantly gives users personalized tips and recommends the best AI tools tailored to their industry, skill level, and goals. Features Y Combinator company data (2000+ tools auto-synced daily), multi-source AI news aggregation (HN, TechCrunch, The Verge, WIRED, Ars Technica + industry-specific feeds), authentication, curated tool directory, personalized scrollable feed, and automated email updates via Postmark.
 
 ## Tech Stack
 - **Frontend**: React + Vite + TypeScript, Tailwind CSS, shadcn/ui components, wouter routing
 - **Backend**: Express.js, Drizzle ORM, PostgreSQL
 - **Auth**: Dual auth — Replit Auth (OpenID Connect) + Email/Password (bcryptjs)
 - **State Management**: TanStack React Query
-- **External Data**: Y Combinator API (yc-oss/api - all companies endpoint + 10 AI-related tag endpoints), Hacker News RSS feed
+- **External Data**: Y Combinator API (yc-oss/api - all companies endpoint + 10 AI-related tag endpoints), Multi-source AI news (HN, TechCrunch, The Verge, WIRED, Ars Technica + industry feeds)
 
 ## Project Architecture
 
@@ -137,7 +137,10 @@ A premium AI tools education platform (DailySignal.app) that constantly gives us
 - Added HN feed sidebar to dashboard with live trending AI news
 - Added notification preferences (email + push) with toggle switches on profile page
 - YC integration: 2000+ YC-backed AI tools synced with batch badges
-- HN RSS integration showing live trending AI news
+- Multi-source AI news: HN, TechCrunch, The Verge, WIRED, Ars Technica + industry-specific feeds (Healthcare IT News, MarTech, Finextra, EdSurge, Artificial Lawyer)
+- News feed personalized by user industry with smart ranking (global headlines first, industry news blended in)
+- Expanded AI keyword matching (40+ keywords including Claude, Gemini, Mistral, Perplexity, ChatGPT, etc.)
+- 10-minute feed caching for performance
 
 ## User Preferences
 - Font: Inter

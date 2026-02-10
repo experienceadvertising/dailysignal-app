@@ -12,7 +12,9 @@ interface HNItem {
   title: string;
   link: string;
   pubDate: string;
+  source: string;
   comments?: string;
+  industry?: string;
 }
 
 export default function NewslettersPage() {
@@ -92,11 +94,7 @@ export default function NewslettersPage() {
             <h2 className="text-xl font-bold">Latest AI News</h2>
             <Badge variant="secondary" className="text-xs">Live</Badge>
           </div>
-          <a href="https://news.ycombinator.com" target="_blank" rel="noopener noreferrer">
-            <Button variant="ghost" size="sm" data-testid="link-hn-all">
-              Hacker News <ExternalLink className="w-3.5 h-3.5 ml-1" />
-            </Button>
-          </a>
+          <Badge variant="secondary" className="text-xs">Multi-source</Badge>
         </div>
 
         {hnLoading ? (
@@ -125,6 +123,9 @@ export default function NewslettersPage() {
                       {item.title}
                     </a>
                     <div className="flex items-center gap-3 mt-1.5 flex-wrap">
+                      <span className="text-[10px] font-medium px-1.5 py-0.5 rounded bg-muted text-muted-foreground">
+                        {item.source}
+                      </span>
                       <span className="text-xs text-muted-foreground">
                         {new Date(item.pubDate).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}
                       </span>
@@ -134,7 +135,7 @@ export default function NewslettersPage() {
                           target="_blank"
                           rel="noopener noreferrer"
                           className="text-xs text-primary hover:underline flex items-center gap-1"
-                          data-testid={`link-hn-discuss-${i}`}
+                          data-testid={`link-news-discuss-${i}`}
                         >
                           <MessageSquare className="w-3 h-3" />
                           discuss
