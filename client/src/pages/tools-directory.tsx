@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -199,6 +199,8 @@ export default function ToolsDirectoryPage() {
   const [selectedBatch, setSelectedBatch] = useState("");
   const [sortBy, setSortBy] = useState("relevance");
   const [page, setPage] = useState(1);
+  const resultsRef = useRef<HTMLDivElement>(null);
+  const isInitialMount = useRef(true);
 
   useEffect(() => {
     const timer = setTimeout(() => setDebouncedSearch(search), 300);
@@ -206,6 +208,14 @@ export default function ToolsDirectoryPage() {
   }, [search]);
 
   useEffect(() => { setPage(1); }, [debouncedSearch, selectedCategories, selectedPricing, selectedDifficulty, selectedSource, selectedBatch, sortBy]);
+
+  useEffect(() => {
+    if (isInitialMount.current) {
+      isInitialMount.current = false;
+      return;
+    }
+    resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [page, debouncedSearch, selectedCategories, selectedPricing, selectedDifficulty, selectedSource, selectedBatch, sortBy]);
 
   const buildQueryString = useCallback(() => {
     const params = new URLSearchParams();
@@ -304,7 +314,7 @@ export default function ToolsDirectoryPage() {
         </div>
       </div>
 
-      <div className="flex items-center gap-3 flex-wrap">
+      <div ref={resultsRef} className="flex items-center gap-3 flex-wrap scroll-mt-4">
         <div className="relative flex-1 min-w-[200px]">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
           <Input
