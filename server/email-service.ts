@@ -132,7 +132,7 @@ function buildEmailHtml(profile: UserProfile, tools: Tool[], tips: string[]): st
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
                 <tr>
                   <td align="center" style="padding: 16px 0;">
-                    <a href="${process.env.REPLIT_DEV_DOMAIN ? "https://" + process.env.REPLIT_DEV_DOMAIN : "https://dailysignal.app"}/tools" 
+                    <a href="${getBaseUrl()}/tools" 
                        style="display: inline-block; background: #4f46e5; color: white; padding: 12px 32px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 14px;">
                       Explore All Tools
                     </a>
@@ -147,7 +147,7 @@ function buildEmailHtml(profile: UserProfile, tools: Tool[], tips: string[]): st
               <p style="margin: 0; color: #94a3b8; font-size: 12px; text-align: center; line-height: 1.6;">
                 You're receiving this because you signed up for ${profile.emailFrequency === "daily" ? "daily" : profile.emailFrequency === "weekly" ? "weekly" : "important"} updates at DailySignal.app.
                 <br>
-                <a href="${process.env.REPLIT_DEV_DOMAIN ? "https://" + process.env.REPLIT_DEV_DOMAIN : "https://dailysignal.app"}/profile" style="color: #4f46e5; text-decoration: none;">Update your preferences</a>
+                <a href="${getBaseUrl()}/profile" style="color: #4f46e5; text-decoration: none;">Update your preferences</a>
               </p>
             </td>
           </tr>
@@ -247,8 +247,7 @@ export async function sendPersonalizedEmails(frequency: "daily" | "weekly" | "al
 }
 
 function getBaseUrl(): string {
-  if (process.env.REPLIT_DEV_DOMAIN) return "https://" + process.env.REPLIT_DEV_DOMAIN;
-  return "https://dailysignal.app";
+  return process.env.APP_BASE_URL || "https://dailysignal.app";
 }
 
 function escapeHtml(str: string): string {
