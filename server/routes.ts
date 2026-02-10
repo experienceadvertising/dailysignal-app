@@ -521,7 +521,22 @@ export async function registerRoutes(
           return { ...item, score };
         });
 
-      scored.sort((a, b) => b.score - a.score);
+      const today = new Date();
+      const daySeed = today.getFullYear() * 10000 + (today.getMonth() + 1) * 100 + today.getDate();
+      function seededHash(str: string, seed: number): number {
+        let hash = seed;
+        for (let i = 0; i < str.length; i++) {
+          hash = ((hash << 5) - hash + str.charCodeAt(i)) | 0;
+        }
+        return hash;
+      }
+
+      scored.sort((a, b) => {
+        if (b.score !== a.score) return b.score - a.score;
+        const hashA = seededHash(a.id + userId, daySeed);
+        const hashB = seededHash(b.id + userId, daySeed);
+        return hashA - hashB;
+      });
 
       const page = parseInt(req.query.page as string) || 1;
       const limit = parseInt(req.query.limit as string) || 10;

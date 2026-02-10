@@ -139,6 +139,39 @@ function StatCard({ icon: Icon, label, value, loading }: { icon: any; label: str
   );
 }
 
+function formatFeedBody(body: string) {
+  const stepPattern = /(?:Step \d+[:\s]|^\d+[\)\.])/;
+  const weekPattern = /Week \d+\s*[—\-:]/;
+  const tierPattern = /Tier \d+\s*[—\-:]/;
+
+  if (stepPattern.test(body) || weekPattern.test(body) || tierPattern.test(body)) {
+    const parts = body.split(/(?=(?:Step \d+[:\s]|\d+[\)\.]\s|Week \d+\s*[—\-:]|Tier \d+\s*[—\-:]))/g).filter(Boolean);
+    if (parts.length > 1) {
+      const intro = !parts[0].match(/^(?:Step \d|Week \d|Tier \d|\d[\)\.])/i) ? parts.shift() : null;
+      return (
+        <>
+          {intro && <p className="mb-3">{intro.trim()}</p>}
+          <div className="space-y-2">
+            {parts.map((part, i) => {
+              const match = part.match(/^(Step \d+[:\s]?|^\d+[\)\.]?\s?|Week \d+\s*[—\-:]?\s?|Tier \d+\s*[—\-:]?\s?)/i);
+              const label = match ? match[0].trim() : "";
+              const content = match ? part.slice(match[0].length).trim() : part.trim();
+              return (
+                <div key={i} className="flex gap-2">
+                  {label && <span className="font-semibold text-foreground whitespace-nowrap">{label}</span>}
+                  <span>{content}</span>
+                </div>
+              );
+            })}
+          </div>
+        </>
+      );
+    }
+  }
+
+  return <p>{body}</p>;
+}
+
 function FeedCard({ item, onDismiss }: { item: FeedItemData; onDismiss: (id: string) => void }) {
   const config = feedTypeConfig[item.type] || feedTypeConfig.tip;
   const Icon = config.icon;
@@ -175,7 +208,9 @@ function FeedCard({ item, onDismiss }: { item: FeedItemData; onDismiss: (id: str
             )}
           </div>
           <h3 className="font-semibold text-base mb-2" data-testid={`text-feed-title-${item.id}`}>{item.title}</h3>
-          <p className="text-sm text-muted-foreground leading-relaxed" data-testid={`text-feed-body-${item.id}`}>{item.body}</p>
+          <div className="text-sm text-muted-foreground leading-relaxed" data-testid={`text-feed-body-${item.id}`}>
+            {formatFeedBody(item.body)}
+          </div>
 
           {item.toolSlug && (
             <div className="mt-3">
@@ -439,6 +474,9 @@ export default function DashboardPage() {
 
   const displayName = user?.firstName || user?.email?.split("@")[0] || "there";
 
+  const hour = new Date().getHours();
+  const timeGreeting = hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
+
   const subtitle = profile?.primaryGoal && goalSubtitles[profile.primaryGoal]
     ? goalSubtitles[profile.primaryGoal]
     : "Your personalized AI tips, strategies, and tool recommendations.";
@@ -468,9 +506,14 @@ export default function DashboardPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-3xl font-bold" data-testid="text-welcome">
-          Welcome back, {displayName}!
-        </h1>
+        <div className="flex items-center justify-between gap-4 flex-wrap">
+          <h1 className="text-3xl font-bold" data-testid="text-welcome">
+            {timeGreeting}, {displayName}
+          </h1>
+          <span className="text-sm text-muted-foreground" data-testid="text-today-date">
+            {new Date().toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" })}
+          </span>
+        </div>
         <p className="text-muted-foreground mt-1" data-testid="text-subtitle">{subtitle}</p>
         {(profile?.primaryGoal || interestTags.length > 0) && (
           <div className="flex items-center gap-2 mt-3 flex-wrap">
