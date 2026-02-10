@@ -11,7 +11,7 @@ interface SEOHeadProps {
 }
 
 export function SEOHead({ title, description, canonicalPath, ogType = "website", keywords, ogImage, jsonLd }: SEOHeadProps) {
-  const siteName = "AI Tips, Strategies, and Tools";
+  const siteName = "DailySignal.app";
   const fullTitle = `${title} | ${siteName}`;
   const baseUrl = typeof window !== "undefined" ? window.location.origin : "";
   const absoluteUrl = canonicalPath ? `${baseUrl}${canonicalPath}` : undefined;

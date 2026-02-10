@@ -108,7 +108,7 @@ function buildEmailHtml(profile: UserProfile, tools: Tool[], tips: string[]): st
           
           <tr>
             <td style="background: linear-gradient(135deg, #4f46e5, #7c3aed); padding: 32px 32px 24px;">
-              <h1 style="margin: 0; color: white; font-size: 24px; font-weight: 700;">AI Tips, Strategies, and Tools</h1>
+              <h1 style="margin: 0; color: white; font-size: 24px; font-weight: 700;">DailySignal.app</h1>
               <p style="margin: 8px 0 0; color: rgba(255,255,255,0.85); font-size: 14px;">Your personalized ${goalLabel} update</p>
             </td>
           </tr>
@@ -132,7 +132,7 @@ function buildEmailHtml(profile: UserProfile, tools: Tool[], tips: string[]): st
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
                 <tr>
                   <td align="center" style="padding: 16px 0;">
-                    <a href="${process.env.REPLIT_DEV_DOMAIN ? "https://" + process.env.REPLIT_DEV_DOMAIN : "https://ai-tools-academy.replit.app"}/tools" 
+                    <a href="${process.env.REPLIT_DEV_DOMAIN ? "https://" + process.env.REPLIT_DEV_DOMAIN : "https://dailysignal.app"}/tools" 
                        style="display: inline-block; background: #4f46e5; color: white; padding: 12px 32px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 14px;">
                       Explore All Tools
                     </a>
@@ -145,9 +145,9 @@ function buildEmailHtml(profile: UserProfile, tools: Tool[], tips: string[]): st
           <tr>
             <td style="padding: 24px 32px; background: #f8fafc; border-top: 1px solid #e2e8f0;">
               <p style="margin: 0; color: #94a3b8; font-size: 12px; text-align: center; line-height: 1.6;">
-                You're receiving this because you signed up for ${profile.emailFrequency === "daily" ? "daily" : profile.emailFrequency === "weekly" ? "weekly" : "important"} updates at AI Tips, Strategies, and Tools.
+                You're receiving this because you signed up for ${profile.emailFrequency === "daily" ? "daily" : profile.emailFrequency === "weekly" ? "weekly" : "important"} updates at DailySignal.app.
                 <br>
-                <a href="${process.env.REPLIT_DEV_DOMAIN ? "https://" + process.env.REPLIT_DEV_DOMAIN : "https://ai-tools-academy.replit.app"}/profile" style="color: #4f46e5; text-decoration: none;">Update your preferences</a>
+                <a href="${process.env.REPLIT_DEV_DOMAIN ? "https://" + process.env.REPLIT_DEV_DOMAIN : "https://dailysignal.app"}/profile" style="color: #4f46e5; text-decoration: none;">Update your preferences</a>
               </p>
             </td>
           </tr>
@@ -199,7 +199,7 @@ export async function sendPersonalizedEmails(frequency: "daily" | "weekly" | "al
   errors: number;
 }> {
   const client = getPostmarkClient();
-  const senderEmail = process.env.POSTMARK_SENDER_EMAIL || "hello@ai-tools-academy.com";
+  const senderEmail = process.env.POSTMARK_SENDER_EMAIL || "hello@dailysignal.app";
 
   const profiles = await storage.getEmailableProfiles(frequency);
   let sent = 0;
@@ -220,8 +220,8 @@ export async function sendPersonalizedEmails(frequency: "daily" | "weekly" | "al
       const goalLabel = profile.primaryGoal ? goalLabels[profile.primaryGoal] || "AI" : "AI";
       const subject =
         frequency === "weekly"
-          ? `Your Weekly ${goalLabel} Digest — AI Tips, Strategies, and Tools`
-          : `Today's ${goalLabel} Tips & Tools — AI Tips, Strategies, and Tools`;
+          ? `Your Weekly ${goalLabel} Digest — DailySignal.app`
+          : `Today's ${goalLabel} Tips & Tools — DailySignal.app`;
 
       if (client) {
         await client.sendEmail({
@@ -248,7 +248,7 @@ export async function sendPersonalizedEmails(frequency: "daily" | "weekly" | "al
 
 export async function sendTestEmail(email: string): Promise<boolean> {
   const client = getPostmarkClient();
-  const senderEmail = process.env.POSTMARK_SENDER_EMAIL || "hello@ai-tools-academy.com";
+  const senderEmail = process.env.POSTMARK_SENDER_EMAIL || "hello@dailysignal.app";
 
   const testHtml = buildEmailHtml(
     {
@@ -279,7 +279,7 @@ export async function sendTestEmail(email: string): Promise<boolean> {
     await client.sendEmail({
       From: senderEmail,
       To: email,
-      Subject: "Test Email — AI Tips, Strategies, and Tools",
+      Subject: "Test Email — DailySignal.app",
       HtmlBody: testHtml,
       MessageStream: "outbound",
     });

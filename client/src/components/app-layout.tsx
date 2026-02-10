@@ -40,7 +40,7 @@ function AppSidebar() {
             <div className="w-8 h-8 rounded-md bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center flex-shrink-0">
               <Sparkles className="w-4 h-4 text-white" />
             </div>
-            <span className="font-bold text-sm">AI Tips, Strategies, and Tools</span>
+            <span className="font-bold text-sm">DailySignal.app</span>
           </div>
         </Link>
       </SidebarHeader>

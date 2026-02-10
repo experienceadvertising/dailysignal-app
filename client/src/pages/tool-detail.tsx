@@ -125,7 +125,7 @@ function generateFAQs(tool: Tool): Array<{ question: string; answer: string }> {
 
   faqs.push({
     question: `What are the best alternatives to ${tool.name}?`,
-    answer: `AI Tips, Strategies, and Tools tracks over 1,400 AI tools across every category. Sign up free to discover personalized alternatives to ${tool.name} matched to your specific industry, skill level, and goals.`,
+    answer: `DailySignal.app tracks over 1,400 AI tools across every category. Sign up free to discover personalized alternatives to ${tool.name} matched to your specific industry, skill level, and goals.`,
   });
 
   return faqs;
@@ -259,7 +259,7 @@ export default function ToolDetailPage() {
     );
   }
 
-  const seoDescription = `${tool.name} is ${tool.descriptionShort ? tool.descriptionShort.slice(0, 120) : `an AI-powered ${tool.category.toLowerCase()} tool`}. Compare pricing, features, use cases${isYc ? ". YC-backed" : ""}. Find the best AI ${tool.category.toLowerCase()} tools at AI Tips, Strategies, and Tools.`;
+  const seoDescription = `${tool.name} is ${tool.descriptionShort ? tool.descriptionShort.slice(0, 120) : `an AI-powered ${tool.category.toLowerCase()} tool`}. Compare pricing, features, use cases${isYc ? ". YC-backed" : ""}. Find the best AI ${tool.category.toLowerCase()} tools at DailySignal.app.`;
   const seoTitle = `${tool.name} Review 2025 - ${tool.category} AI Tool${isYc ? " (YC-Backed)" : ""} | Pricing, Features & Alternatives`;
   const seoKeywords = `${tool.name}, ${tool.name} review, ${tool.name} pricing, ${tool.name} alternatives, ${tool.name} features, ${tool.category} AI tool, best ${tool.category.toLowerCase()} AI tools, AI ${tool.category.toLowerCase()} software, ${tool.name} vs competitors${isYc ? `, ${tool.name} Y Combinator` : ""}${tool.industries ? `, ${tool.industries.slice(0, 3).map(i => `${tool.name} for ${i.toLowerCase()}`).join(", ")}` : ""}`;
 
