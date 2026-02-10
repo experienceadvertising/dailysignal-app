@@ -65,34 +65,63 @@ const goalLabels: Record<string, string> = {
 
 function buildEmailHtml(profile: UserProfile, tools: Tool[], tips: string[]): string {
   const goalLabel = profile.primaryGoal ? goalLabels[profile.primaryGoal] || "AI" : "AI";
-  const greeting = "Hi there";
+  const baseUrl = getBaseUrl();
+  const today = new Date();
+  const dateStr = today.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" });
+
+  const tipNumbers = ["01", "02", "03", "04", "05"];
+  const tipItems = tips
+    .map(
+      (tip, i) => `
+      <tr>
+        <td style="padding: 16px 20px; ${i < tips.length - 1 ? "border-bottom: 1px solid #f1f5f9;" : ""}">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+            <tr>
+              <td width="40" valign="top" style="padding-right: 14px;">
+                <div style="width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, #eef2ff, #e0e7ff); color: #4f46e5; font-size: 13px; font-weight: 700; text-align: center; line-height: 32px;">${tipNumbers[i] || String(i + 1).padStart(2, "0")}</div>
+              </td>
+              <td valign="top">
+                <p style="margin: 0; color: #334155; font-size: 14px; line-height: 1.65;">${tip}</p>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>`
+    )
+    .join("");
 
   const toolCards = tools
     .slice(0, 3)
     .map(
       (t) => `
       <tr>
-        <td style="padding: 12px 0; border-bottom: 1px solid #eee;">
-          <a href="${t.websiteUrl || "#"}" style="color: #4f46e5; text-decoration: none; font-weight: 600; font-size: 16px;">${t.name}</a>
-          <span style="display: inline-block; background: #f3f4f6; color: #6b7280; font-size: 11px; padding: 2px 8px; border-radius: 12px; margin-left: 8px;">${t.category}</span>
-          ${t.pricingType ? `<span style="display: inline-block; background: #ecfdf5; color: #059669; font-size: 11px; padding: 2px 8px; border-radius: 12px; margin-left: 4px;">${t.pricingType}</span>` : ""}
-          <p style="margin: 4px 0 0; color: #6b7280; font-size: 14px; line-height: 1.5;">${t.descriptionShort || ""}</p>
+        <td style="padding: 16px 20px; border-bottom: 1px solid #f1f5f9;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+            <tr>
+              <td width="44" valign="top" style="padding-right: 14px;">
+                <div style="width: 40px; height: 40px; border-radius: 10px; background: linear-gradient(135deg, #4f46e5, #7c3aed); color: white; font-size: 16px; font-weight: 700; text-align: center; line-height: 40px;">${(t.name || "?")[0].toUpperCase()}</div>
+              </td>
+              <td valign="top">
+                <a href="${t.websiteUrl || baseUrl + "/tools/" + t.slug}" style="color: #1e293b; text-decoration: none; font-weight: 600; font-size: 15px; line-height: 1.4;">${t.name}</a>
+                <div style="margin-top: 4px;">
+                  <span style="display: inline-block; background: #f1f5f9; color: #475569; font-size: 11px; padding: 2px 8px; border-radius: 10px;">${t.category}</span>
+                  ${t.pricingType ? `<span style="display: inline-block; background: #ecfdf5; color: #059669; font-size: 11px; padding: 2px 8px; border-radius: 10px; margin-left: 4px;">${t.pricingType}</span>` : ""}
+                  ${t.ycBatch ? `<span style="display: inline-block; background: #fef3c7; color: #b45309; font-size: 11px; padding: 2px 8px; border-radius: 10px; margin-left: 4px;">YC ${t.ycBatch}</span>` : ""}
+                </div>
+                ${t.descriptionShort ? `<p style="margin: 6px 0 0; color: #64748b; font-size: 13px; line-height: 1.5;">${t.descriptionShort}</p>` : ""}
+              </td>
+            </tr>
+          </table>
         </td>
       </tr>`
     )
     .join("");
 
-  const tipItems = tips
-    .map(
-      (tip) => `
-      <tr>
-        <td style="padding: 10px 16px; background: #f8fafc; border-left: 3px solid #4f46e5; margin-bottom: 8px; border-radius: 0 8px 8px 0;">
-          <p style="margin: 0; color: #334155; font-size: 14px; line-height: 1.6;">${tip}</p>
-        </td>
-      </tr>
-      <tr><td style="height: 8px;"></td></tr>`
-    )
-    .join("");
+  const noToolsMessage = tools.length === 0
+    ? `<tr><td style="padding: 20px; text-align: center; color: #94a3b8; font-size: 14px;">Complete your profile to get personalized tool recommendations.</td></tr>`
+    : "";
+
+  const frequencyLabel = profile.emailFrequency === "daily" ? "daily" : profile.emailFrequency === "weekly" ? "weekly" : "important";
 
   return `<!DOCTYPE html>
 <html>
@@ -100,41 +129,83 @@ function buildEmailHtml(profile: UserProfile, tools: Tool[], tips: string[]): st
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
-<body style="margin: 0; padding: 0; background-color: #f8fafc; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color: #f8fafc;">
+<body style="margin: 0; padding: 0; background-color: #f1f5f9; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color: #f1f5f9;">
     <tr>
-      <td align="center" style="padding: 40px 16px;">
-        <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
-          
+      <td align="center" style="padding: 48px 16px;">
+        <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width: 600px; width: 100%; background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 24px rgba(0,0,0,0.08);">
+
+          <!-- Header -->
           <tr>
-            <td style="background: linear-gradient(135deg, #4f46e5, #7c3aed); padding: 32px 32px 24px;">
-              <h1 style="margin: 0; color: white; font-size: 24px; font-weight: 700;">DailySignal.app</h1>
-              <p style="margin: 8px 0 0; color: rgba(255,255,255,0.85); font-size: 14px;">Your personalized ${goalLabel} update</p>
+            <td style="background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #6d28d9 100%); padding: 36px 40px 28px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                <tr>
+                  <td>
+                    <div style="display: inline-block; width: 36px; height: 36px; background: rgba(255,255,255,0.2); border-radius: 10px; text-align: center; line-height: 36px; font-size: 16px; font-weight: 800; color: white; vertical-align: middle;">DS</div>
+                    <span style="vertical-align: middle; margin-left: 10px; color: white; font-size: 18px; font-weight: 700; letter-spacing: -0.3px;">DailySignal</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="padding-top: 16px;">
+                    <h1 style="margin: 0 0 4px; color: white; font-size: 22px; font-weight: 800; letter-spacing: -0.5px;">Your ${goalLabel} Update</h1>
+                    <p style="margin: 0; color: rgba(255,255,255,0.7); font-size: 13px;">${dateStr}</p>
+                  </td>
+                </tr>
+              </table>
             </td>
           </tr>
 
+          <!-- Intro -->
           <tr>
-            <td style="padding: 32px;">
-              <p style="margin: 0 0 24px; color: #1e293b; font-size: 16px; line-height: 1.6;">
-                ${greeting}, here are today's handpicked AI tips and tools based on your preferences.
+            <td style="padding: 32px 40px 16px;">
+              <p style="margin: 0; font-size: 15px; color: #475569; line-height: 1.7;">
+                Here are today's handpicked AI tips and tools based on your ${goalLabel.toLowerCase()} goals. Each recommendation is personalized to help you work smarter.
               </p>
+            </td>
+          </tr>
 
-              <h2 style="margin: 0 0 16px; color: #1e293b; font-size: 18px; font-weight: 600;">AI Tips for You</h2>
-              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-bottom: 32px;">
+          <!-- Tips Section -->
+          <tr>
+            <td style="padding: 8px 40px 4px;">
+              <h2 style="margin: 0; font-size: 16px; font-weight: 700; color: #1e293b; text-transform: uppercase; letter-spacing: 0.5px;">AI Tips for You</h2>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding: 12px 20px 8px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background: #fafbfc; border-radius: 12px; border: 1px solid #e2e8f0;">
                 ${tipItems}
               </table>
+            </td>
+          </tr>
 
-              <h2 style="margin: 0 0 16px; color: #1e293b; font-size: 18px; font-weight: 600;">Recommended Tools</h2>
-              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-bottom: 32px;">
+          <!-- Tools Section -->
+          <tr>
+            <td style="padding: 24px 40px 4px;">
+              <h2 style="margin: 0; font-size: 16px; font-weight: 700; color: #1e293b; text-transform: uppercase; letter-spacing: 0.5px;">Recommended Tools</h2>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding: 12px 20px 8px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background: #fafbfc; border-radius: 12px; border: 1px solid #e2e8f0;">
                 ${toolCards}
+                ${noToolsMessage}
               </table>
+            </td>
+          </tr>
 
-              <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+          <!-- CTA -->
+          <tr>
+            <td align="center" style="padding: 28px 40px 16px;">
+              <table role="presentation" cellpadding="0" cellspacing="0">
                 <tr>
-                  <td align="center" style="padding: 16px 0;">
-                    <a href="${getBaseUrl()}/tools" 
-                       style="display: inline-block; background: #4f46e5; color: white; padding: 12px 32px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 14px;">
-                      Explore All Tools
+                  <td style="padding-right: 8px;">
+                    <a href="${baseUrl}/tools" style="display: inline-block; background: linear-gradient(135deg, #4f46e5, #7c3aed); color: white; padding: 12px 28px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 14px; box-shadow: 0 4px 14px rgba(79,70,229,0.4);">
+                      Browse All Tools
+                    </a>
+                  </td>
+                  <td style="padding-left: 8px;">
+                    <a href="${baseUrl}/" style="display: inline-block; background: white; color: #4f46e5; padding: 12px 28px; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 14px; border: 1px solid #e2e8f0;">
+                      My Dashboard
                     </a>
                   </td>
                 </tr>
@@ -142,12 +213,46 @@ function buildEmailHtml(profile: UserProfile, tools: Tool[], tips: string[]): st
             </td>
           </tr>
 
+          <!-- Divider -->
           <tr>
-            <td style="padding: 24px 32px; background: #f8fafc; border-top: 1px solid #e2e8f0;">
-              <p style="margin: 0; color: #94a3b8; font-size: 12px; text-align: center; line-height: 1.6;">
-                You're receiving this because you signed up for ${profile.emailFrequency === "daily" ? "daily" : profile.emailFrequency === "weekly" ? "weekly" : "important"} updates at DailySignal.app.
-                <br>
-                <a href="${getBaseUrl()}/profile" style="color: #4f46e5; text-decoration: none;">Update your preferences</a>
+            <td style="padding: 8px 40px;">
+              <div style="border-top: 1px solid #e2e8f0;"></div>
+            </td>
+          </tr>
+
+          <!-- Quick stat -->
+          <tr>
+            <td style="padding: 16px 40px 24px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background: #f8fafc; border-radius: 10px; border: 1px solid #e2e8f0;">
+                <tr>
+                  <td width="50%" align="center" style="padding: 16px 8px; border-right: 1px solid #e2e8f0;">
+                    <p style="margin: 0 0 2px; font-size: 20px; font-weight: 800; color: #4f46e5;">1,400+</p>
+                    <p style="margin: 0; font-size: 12px; color: #94a3b8;">AI Tools Tracked</p>
+                  </td>
+                  <td width="50%" align="center" style="padding: 16px 8px;">
+                    <p style="margin: 0 0 2px; font-size: 20px; font-weight: 800; color: #4f46e5;">Daily</p>
+                    <p style="margin: 0; font-size: 12px; color: #94a3b8;">Updates & Syncs</p>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Footer -->
+          <tr>
+            <td style="padding: 28px 40px; background: #f8fafc; border-top: 1px solid #e2e8f0; text-align: center;">
+              <p style="margin: 0 0 8px; font-size: 13px; color: #64748b; line-height: 1.6;">
+                <strong style="color: #475569;">DailySignal.app</strong> &mdash; AI tips, strategies and tools to make you more productive
+              </p>
+              <p style="margin: 0 0 12px; font-size: 12px; color: #94a3b8; line-height: 1.6;">
+                You're receiving this because you signed up for ${frequencyLabel} updates.
+              </p>
+              <p style="margin: 0; font-size: 12px; color: #94a3b8;">
+                <a href="${baseUrl}/profile" style="color: #4f46e5; text-decoration: none;">Update preferences</a>
+                &nbsp;&middot;&nbsp;
+                <a href="${baseUrl}/tools" style="color: #4f46e5; text-decoration: none;">Browse tools</a>
+                &nbsp;&middot;&nbsp;
+                <a href="${baseUrl}/" style="color: #4f46e5; text-decoration: none;">Dashboard</a>
               </p>
             </td>
           </tr>
