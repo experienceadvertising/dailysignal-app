@@ -13,6 +13,7 @@ import OnboardingPage from "@/pages/onboarding";
 import ProfilePage from "@/pages/profile";
 import NewslettersPage from "@/pages/newsletters";
 import CategoryPage from "@/pages/category";
+import AuthPage from "@/pages/auth";
 import NotFound from "@/pages/not-found";
 import { Loader2 } from "lucide-react";
 import { useEffect } from "react";
@@ -28,9 +29,9 @@ function ProtectedRoute({ component: Component }: { component: () => JSX.Element
 
   useEffect(() => {
     if (!isLoading && !user) {
-      window.location.href = "/api/login";
+      navigate("/auth");
     }
-  }, [isLoading, user]);
+  }, [isLoading, user, navigate]);
 
   useEffect(() => {
     if (user && !profileLoading && (!profile || profile.onboardingCompleted !== "true")) {
@@ -72,7 +73,7 @@ function PublicToolsLayout({ children }: { children: React.ReactNode }) {
             <span className="font-bold text-lg hidden sm:block">DailySignal.app</span>
           </a>
           <div className="flex items-center gap-3">
-            <a href="/api/login">
+            <a href="/auth">
               <button className="inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 bg-primary text-primary-foreground min-h-9 px-4 py-2" data-testid="button-login">
                 Log In
               </button>
@@ -135,6 +136,7 @@ function AppRouter() {
   return (
     <Switch>
       <Route path="/" component={HomePage} />
+      <Route path="/auth" component={AuthPage} />
       <Route path="/onboarding" component={OnboardingPage} />
       <Route path="/tools/category/:category">
         <PublicToolsLayout><CategoryPage /></PublicToolsLayout>

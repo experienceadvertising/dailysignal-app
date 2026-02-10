@@ -316,7 +316,7 @@ export default function CategoryPage() {
               Sign up free to unlock AI-powered recommendations based on your industry, goals, and experience level. See detailed comparisons, save your favorites, and get weekly updates on new {categoryName.toLowerCase()} tools.
             </p>
           </div>
-          <a href="/api/login">
+          <a href="/auth">
             <Button data-testid="button-cta-register">
               Sign Up Free <ArrowRight className="w-4 h-4 ml-1.5" />
             </Button>

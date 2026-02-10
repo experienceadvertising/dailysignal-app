@@ -6,7 +6,7 @@ A premium AI tools education platform (DailySignal.app) that constantly gives us
 ## Tech Stack
 - **Frontend**: React + Vite + TypeScript, Tailwind CSS, shadcn/ui components, wouter routing
 - **Backend**: Express.js, Drizzle ORM, PostgreSQL
-- **Auth**: Replit Auth (OpenID Connect)
+- **Auth**: Dual auth — Replit Auth (OpenID Connect) + Email/Password (bcryptjs)
 - **State Management**: TanStack React Query
 - **External Data**: Y Combinator API (yc-oss/api - all companies endpoint + 10 AI-related tag endpoints), Hacker News RSS feed
 
@@ -14,6 +14,7 @@ A premium AI tools education platform (DailySignal.app) that constantly gives us
 
 ### Frontend Pages
 - `/` - Landing page (unauthenticated) with live stats, SEO meta tags, or Dashboard (authenticated)
+- `/auth` - Dual login/register page: "Continue with Replit" + email/password forms
 - `/dashboard` - Personalized scrollable feed + New This Week + recommended tools sidebar + HN feed (auth required)
 - `/tools` - Public tool directory with search, filters, sort, pagination, sync status, category browse section, SEO meta tags
 - `/tools/:slug` - Public tool detail page with tabs, YC banner, Quick Facts, SEO meta tags (title/desc/keywords per tool), CTA for non-auth users
@@ -46,6 +47,9 @@ A premium AI tools education platform (DailySignal.app) that constantly gives us
 - `GET /api/sync/status` - Get sync status (lastSyncAt, result, isSyncing, toolCount)
 - `POST /api/sync/hn-newsletter` - Generate newsletter from HN
 - `GET /api/feed` - Personalized scrollable feed with scoring, pagination, dismiss filtering (auth required)
+- `POST /api/auth/register` - Email/password registration (body: `{email, password, firstName, lastName}`)
+- `POST /api/auth/login` - Email/password login (body: `{email, password}`)
+- `POST /api/auth/logout` - Logout (destroys session for both auth types)
 - `POST /api/feed/dismiss` - Dismiss a feed item so it no longer appears (auth required)
 
 ### YC Sync System
@@ -106,6 +110,9 @@ A premium AI tools education platform (DailySignal.app) that constantly gives us
 - CTA sections on tool detail and category pages drive registration
 
 ## Recent Changes
+- Dual authentication: Added email/password registration alongside Replit Auth
+- New /auth page with "Continue with Replit" and email/password forms
+- All login links across app now route to /auth page
 - Comprehensive SEO & LLM optimization across all public pages
 - Landing page: 6 feature cards, 6 use-case-by-industry cards, 8 FAQ items, Organization + WebSite + FAQPage JSON-LD, 4-column footer with internal links
 - Tools directory: CollectionPage + ItemList JSON-LD, enriched intro text, "About" section with keyword-rich paragraphs

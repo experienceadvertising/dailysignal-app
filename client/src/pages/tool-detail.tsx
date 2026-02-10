@@ -444,7 +444,7 @@ export default function ToolDetailPage() {
               </ul>
               {features.length > 4 && !isAuthenticated && (
                 <p className="text-sm text-muted-foreground mt-3">
-                  +{features.length - 4} more features. <a href="/api/login" className="text-primary font-medium" data-testid="link-signup-features">Sign up free</a> to see the complete feature list.
+                  +{features.length - 4} more features. <a href="/auth" className="text-primary font-medium" data-testid="link-signup-features">Sign up free</a> to see the complete feature list.
                 </p>
               )}
               {features.length > 4 && isAuthenticated && (
@@ -508,7 +508,7 @@ export default function ToolDetailPage() {
                 </p>
                 {!isAuthenticated && (
                   <p className="text-sm mt-3">
-                    <a href="/api/login" className="text-primary font-medium" data-testid="link-signup-pricing">Sign up free</a> to get personalized pricing comparisons with similar {tool.category.toLowerCase()} tools.
+                    <a href="/auth" className="text-primary font-medium" data-testid="link-signup-pricing">Sign up free</a> to get personalized pricing comparisons with similar {tool.category.toLowerCase()} tools.
                   </p>
                 )}
               </div>
@@ -553,7 +553,7 @@ export default function ToolDetailPage() {
             <div className="mt-4 flex items-center gap-2 text-sm text-muted-foreground">
               <Lock className="w-4 h-4" />
               <span>
-                +{tool.industries.length - 2} more industry use cases. <a href="/api/login" className="text-primary font-medium" data-testid="link-signup-usecases">Sign up free</a> to unlock all.
+                +{tool.industries.length - 2} more industry use cases. <a href="/auth" className="text-primary font-medium" data-testid="link-signup-usecases">Sign up free</a> to unlock all.
               </span>
             </div>
           )}
@@ -572,7 +572,7 @@ export default function ToolDetailPage() {
                 Sign up free to unlock full insights on {tool.name}, compare it with {similarTools?.length || "similar"} alternatives, save tools to your toolkit, and receive personalized AI tool recommendations matched to your industry and goals.
               </p>
               <div className="flex items-center justify-center gap-4 flex-wrap">
-                <a href="/api/login" data-testid="link-cta-register">
+                <a href="/auth" data-testid="link-cta-register">
                   <Button size="lg" data-testid="button-cta-register">
                     Sign Up Free <ArrowRight className="w-4 h-4 ml-1.5" />
                   </Button>
@@ -693,7 +693,7 @@ export default function ToolDetailPage() {
                   Join thousands of professionals who discover and compare AI tools tailored to their industry. Get weekly digests, save your favorites, and stay ahead of the AI curve.
                 </p>
               </div>
-              <a href="/api/login" data-testid="link-cta-bottom-register">
+              <a href="/auth" data-testid="link-cta-bottom-register">
                 <Button data-testid="button-cta-bottom-register">
                   Start Free <ArrowRight className="w-4 h-4 ml-1.5" />
                 </Button>

@@ -46,12 +46,12 @@ function HeroSection() {
             Daily AI tips, strategies, and the best tools to make you more productive and efficient. Personalized to your industry, skill level, and goals.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
-            <a href="/api/login">
+            <Link href="/auth">
               <Button size="lg" className="bg-white text-indigo-700 border-white/80 font-semibold text-base px-8 min-h-12" data-testid="button-start-learning">
                 Start Learning Free
                 <ArrowRight className="w-4 h-4 ml-2" />
               </Button>
-            </a>
+            </Link>
             <Link href="/tools">
               <Button size="lg" variant="outline" className="text-white border-white/30 bg-white/10 backdrop-blur-sm font-semibold text-base px-8 min-h-12" data-testid="button-browse-tools-hero">
                 Browse Tools
@@ -507,8 +507,8 @@ function Footer() {
           <div>
             <h4 className="font-semibold text-sm mb-3">Platform</h4>
             <ul className="space-y-2 text-sm text-muted-foreground">
-              <li><a href="/api/login" className="transition-colors hover:text-foreground" data-testid="link-footer-signup">Sign Up Free</a></li>
-              <li><a href="/api/login" className="transition-colors hover:text-foreground" data-testid="link-footer-login">Log In</a></li>
+              <li><Link href="/auth" className="transition-colors hover:text-foreground" data-testid="link-footer-signup">Sign Up Free</Link></li>
+              <li><Link href="/auth" className="transition-colors hover:text-foreground" data-testid="link-footer-login">Log In</Link></li>
               <li><Link href="/tools" className="transition-colors hover:text-foreground" data-testid="link-footer-browse">Browse Directory</Link></li>
             </ul>
           </div>
@@ -567,9 +567,9 @@ export default function LandingPage() {
             <Link href="/tools">
               <Button variant="ghost" data-testid="link-browse-tools">Browse Tools</Button>
             </Link>
-            <a href="/api/login">
+            <Link href="/auth">
               <Button data-testid="button-login">Log In</Button>
-            </a>
+            </Link>
           </div>
         </div>
       </nav>
