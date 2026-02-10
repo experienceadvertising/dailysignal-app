@@ -1,4 +1,4 @@
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect } from "react";
 import { useAuth } from "@/hooks/use-auth";
 import { useQuery, useMutation, useQueryClient, useInfiniteQuery } from "@tanstack/react-query";
 import { Card } from "@/components/ui/card";
@@ -10,7 +10,7 @@ import {
   Bookmark, CalendarDays, Compass, Lightbulb, ArrowRight,
   Sparkles, ExternalLink, MessageSquare, Target, X,
   Zap, BookOpen, Workflow, Trophy, Eye, Wrench,
-  ChevronDown, ArrowUpRight,
+  ChevronDown, ArrowUpRight, Bell,
 } from "lucide-react";
 import { Link } from "wouter";
 import { ToolCard } from "@/components/tool-card";
@@ -480,6 +480,102 @@ function RecommendedToolsSection() {
   );
 }
 
+function NotificationPrompt() {
+  const [visible, setVisible] = useState(false);
+  const [dismissed, setDismissed] = useState(false);
+  const queryClient = useQueryClient();
+
+  const updateProfileMutation = useMutation({
+    mutationFn: async () => {
+      await apiRequest("PATCH", "/api/profile", { pushNotifications: "enabled" });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/profile"] });
+    },
+  });
+
+  useEffect(() => {
+    if (typeof window === "undefined" || !("Notification" in window)) return;
+    if (Notification.permission !== "default") return;
+    if (localStorage.getItem("ds_notif_dismissed")) return;
+
+    const timer = setTimeout(() => setVisible(true), 3000);
+    return () => clearTimeout(timer);
+  }, []);
+
+  const handleEnable = async () => {
+    try {
+      const permission = await Notification.requestPermission();
+      if (permission === "granted") {
+        updateProfileMutation.mutate();
+        new Notification("DailySignal", {
+          body: "You'll now receive AI tips and tool recommendations!",
+          icon: "/favicon.ico",
+        });
+      }
+    } catch {}
+    setDismissed(true);
+    localStorage.setItem("ds_notif_dismissed", "true");
+  };
+
+  const handleDismiss = () => {
+    setDismissed(true);
+    localStorage.setItem("ds_notif_dismissed", "true");
+  };
+
+  if (!visible || dismissed) return null;
+
+  return (
+    <div
+      className="fixed bottom-6 right-6 z-50 max-w-sm w-full animate-in slide-in-from-right-full duration-500"
+      data-testid="notification-prompt"
+    >
+      <Card className="p-4 shadow-lg border-primary/20">
+        <div className="flex items-start gap-3">
+          <div className="flex-shrink-0 w-10 h-10 rounded-md bg-primary/10 flex items-center justify-center">
+            <Bell className="w-5 h-5 text-primary" />
+          </div>
+          <div className="flex-1 min-w-0">
+            <div className="flex items-start justify-between gap-2">
+              <h3 className="font-semibold text-sm" data-testid="text-notif-title">
+                Stay in the loop
+              </h3>
+              <button
+                onClick={handleDismiss}
+                className="flex-shrink-0 text-muted-foreground hover-elevate rounded-md p-0.5"
+                data-testid="button-notif-dismiss"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <p className="text-xs text-muted-foreground mt-1" data-testid="text-notif-body">
+              Get notified about new AI tips, trending tools, and personalized recommendations.
+            </p>
+            <div className="flex items-center gap-2 mt-3">
+              <Button
+                size="sm"
+                onClick={handleEnable}
+                data-testid="button-notif-enable"
+              >
+                <Bell className="w-3.5 h-3.5 mr-1.5" />
+                Enable notifications
+              </Button>
+              <Button
+                size="sm"
+                variant="ghost"
+                onClick={handleDismiss}
+                data-testid="button-notif-later"
+              >
+                Maybe later
+              </Button>
+            </div>
+          </div>
+        </div>
+      </Card>
+    </div>
+  );
+}
+
 export default function DashboardPage() {
   const { user } = useAuth();
   const queryClient = useQueryClient();
@@ -556,6 +652,7 @@ export default function DashboardPage() {
 
   return (
     <div className="space-y-6">
+      <NotificationPrompt />
       <div>
         <div className="flex items-center justify-between gap-4 flex-wrap">
           <h1 className="text-3xl font-bold" data-testid="text-welcome">
