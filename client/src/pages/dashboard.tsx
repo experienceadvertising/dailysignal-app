@@ -140,20 +140,71 @@ function StatCard({ icon: Icon, label, value, loading }: { icon: any; label: str
 }
 
 function formatFeedBody(body: string) {
+  if (body.includes("\n")) {
+    const lines = body.split("\n").map(l => l.trim()).filter(Boolean);
+    const labelPattern = /^(Step \d+[:\s]?|^\d+[\)\.]?\s?|Week \d+\s*[—\-:]?\s?|Tier \d+\s*[—\-:]?\s?|Day \d+[:\s]?\s?)/i;
+    const hasLabels = lines.some(l => labelPattern.test(l));
+
+    if (hasLabels) {
+      const intro = !labelPattern.test(lines[0]) ? lines.shift() : null;
+      return (
+        <>
+          {intro && <p className="mb-3">{intro}</p>}
+          <div className="space-y-2">
+            {lines.map((line, i) => {
+              const match = line.match(labelPattern);
+              const label = match ? match[0].trim() : "";
+              const content = match ? line.slice(match[0].length).trim() : line;
+              return (
+                <div key={i} className="flex gap-2">
+                  {label && <span className="font-semibold text-foreground whitespace-nowrap">{label}</span>}
+                  <span>{content}</span>
+                </div>
+              );
+            })}
+          </div>
+        </>
+      );
+    }
+
+    const hasBulletLines = lines.length > 1;
+    if (hasBulletLines) {
+      const isFirstIntro = lines[0].length > 80 || (!lines[0].startsWith("-") && lines.slice(1).every(l => l.length < lines[0].length * 1.5));
+      const intro = isFirstIntro && lines.length > 2 ? lines.shift() : null;
+      return (
+        <>
+          {intro && <p className="mb-3">{intro}</p>}
+          <ul className="space-y-1.5 list-none">
+            {lines.map((line, i) => {
+              const cleaned = line.replace(/^[-]/, "").trim();
+              return (
+                <li key={i} className="flex gap-2 items-start">
+                  <span className="text-primary mt-1.5 flex-shrink-0 w-1.5 h-1.5 rounded-full bg-primary/60" />
+                  <span>{cleaned}</span>
+                </li>
+              );
+            })}
+          </ul>
+        </>
+      );
+    }
+  }
+
   const stepPattern = /(?:Step \d+[:\s]|^\d+[\)\.])/;
   const weekPattern = /Week \d+\s*[—\-:]/;
   const tierPattern = /Tier \d+\s*[—\-:]/;
+  const dayPattern = /Day \d+[:\s]/;
 
-  if (stepPattern.test(body) || weekPattern.test(body) || tierPattern.test(body)) {
-    const parts = body.split(/(?=(?:Step \d+[:\s]|\d+[\)\.]\s|Week \d+\s*[—\-:]|Tier \d+\s*[—\-:]))/g).filter(Boolean);
+  if (stepPattern.test(body) || weekPattern.test(body) || tierPattern.test(body) || dayPattern.test(body)) {
+    const parts = body.split(/(?=(?:Step \d+[:\s]|\d+[\)\.]\s|Week \d+\s*[—\-:]|Tier \d+\s*[—\-:]|Day \d+[:\s]))/g).filter(Boolean);
     if (parts.length > 1) {
-      const intro = !parts[0].match(/^(?:Step \d|Week \d|Tier \d|\d[\)\.])/i) ? parts.shift() : null;
+      const intro = !parts[0].match(/^(?:Step \d|Week \d|Tier \d|Day \d|\d[\)\.])/i) ? parts.shift() : null;
       return (
         <>
           {intro && <p className="mb-3">{intro.trim()}</p>}
           <div className="space-y-2">
             {parts.map((part, i) => {
-              const match = part.match(/^(Step \d+[:\s]?|^\d+[\)\.]?\s?|Week \d+\s*[—\-:]?\s?|Tier \d+\s*[—\-:]?\s?)/i);
+              const match = part.match(/^(Step \d+[:\s]?|\d+[\)\.]?\s?|Week \d+\s*[—\-:]?\s?|Tier \d+\s*[—\-:]?\s?|Day \d+[:\s]?\s?)/i);
               const label = match ? match[0].trim() : "";
               const content = match ? part.slice(match[0].length).trim() : part.trim();
               return (
