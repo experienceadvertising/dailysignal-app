@@ -5,7 +5,7 @@ import { setupAuth, registerAuthRoutes, isAuthenticated as replitIsAuthenticated
 import { z } from "zod";
 import { syncYCTools } from "./yc-sync";
 import { fetchHNFeed, getHNFeedItems } from "./hn-rss";
-import { sendPersonalizedEmails, sendTestEmail } from "./email-service";
+import { sendPersonalizedEmails, sendTestEmail, sendWelcomeEmail } from "./email-service";
 import { feedItems, type FeedItem } from "./feed-content";
 import bcrypt from "bcryptjs";
 import { db } from "./db";
@@ -118,6 +118,9 @@ export async function registerRoutes(
           console.error("Session error:", err);
           return res.status(500).json({ message: "Failed to create session" });
         }
+        sendWelcomeEmail(email, firstName).catch((e) =>
+          console.error("Welcome email error:", e)
+        );
         res.json({ id: newUser.id, email: newUser.email, firstName: newUser.firstName, lastName: newUser.lastName });
       });
     } catch (error) {
@@ -587,6 +590,20 @@ export async function registerRoutes(
     } catch (error) {
       console.error("Error sending test email:", error);
       res.status(500).json({ message: "Failed to send test email" });
+    }
+  });
+
+  app.post("/api/emails/test-welcome", isAuthenticated, async (req: any, res) => {
+    try {
+      const { email, firstName } = req.body;
+      if (!email) {
+        return res.status(400).json({ message: "Email address required" });
+      }
+      const sent = await sendWelcomeEmail(email, firstName || "there");
+      res.json({ sent, message: sent ? "Welcome email sent" : "Postmark not configured — email logged to console" });
+    } catch (error) {
+      console.error("Error sending welcome email:", error);
+      res.status(500).json({ message: "Failed to send welcome email" });
     }
   });
 

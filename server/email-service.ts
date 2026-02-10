@@ -199,7 +199,7 @@ export async function sendPersonalizedEmails(frequency: "daily" | "weekly" | "al
   errors: number;
 }> {
   const client = getPostmarkClient();
-  const senderEmail = process.env.POSTMARK_SENDER_EMAIL || "hello@dailysignal.app";
+  const senderEmail = process.env.POSTMARK_SENDER_EMAIL || "info@dailysignal.app";
 
   const profiles = await storage.getEmailableProfiles(frequency);
   let sent = 0;
@@ -433,7 +433,7 @@ export async function sendWelcomeEmail(email: string, firstName: string): Promis
 
 export async function sendTestEmail(email: string): Promise<boolean> {
   const client = getPostmarkClient();
-  const senderEmail = process.env.POSTMARK_SENDER_EMAIL || "hello@dailysignal.app";
+  const senderEmail = process.env.POSTMARK_SENDER_EMAIL || "info@dailysignal.app";
 
   const testHtml = buildEmailHtml(
     {
