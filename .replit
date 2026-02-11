@@ -45,3 +45,7 @@ integrations = ["javascript_log_in_with_replit:2.0.0", "javascript_database:1.0.
 
 [userenv.shared]
 POSTMARK_SENDER_EMAIL = "info@dailysignal.app"
+VAPID_PUBLIC_KEY = "BIbHt-tnPfDujzRGC6DlKueoIaTKS928H5VZWh4wzE5eTzVg2vdEo8MRp1GSteEGpxG-scikvnHVb2dHZE9_T8g"
+VITE_VAPID_PUBLIC_KEY = "BIbHt-tnPfDujzRGC6DlKueoIaTKS928H5VZWh4wzE5eTzVg2vdEo8MRp1GSteEGpxG-scikvnHVb2dHZE9_T8g"
+VAPID_PRIVATE_KEY = "mOuas9UWoHdBhlED0d9JHJ_Mx1n6uS9g8jTCscxiDNQ"
+VAPID_SUBJECT = "mailto:info@dailysignal.app"
