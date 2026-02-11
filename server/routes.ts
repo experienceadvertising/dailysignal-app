@@ -685,18 +685,20 @@ export async function registerRoutes(
         inviteRateMap.set(userId, { count: 1, resetAt: now + 24 * 60 * 60 * 1000 });
       }
 
-      let senderName = "A DailySignal user";
-      if (user.claims?.first_name || user.claims?.last_name) {
-        senderName = [user.claims.first_name, user.claims.last_name].filter(Boolean).join(" ");
-      } else if (user.firstName || user.lastName) {
-        senderName = [user.firstName, user.lastName].filter(Boolean).join(" ");
-      } else {
+      let senderName = "";
+      const claimsFirst = user.claims?.first_name || "";
+      const claimsLast = user.claims?.last_name || "";
+      const userFirst = user.firstName || "";
+      const userLast = user.lastName || "";
+      if (claimsFirst || claimsLast) {
+        senderName = [claimsFirst, claimsLast].filter(Boolean).join(" ");
+      } else if (userFirst || userLast) {
+        senderName = [userFirst, userLast].filter(Boolean).join(" ");
+      }
+      if (!senderName) {
         const profile = await storage.getProfile(userId);
-        if (profile?.contactEmail) {
-          senderName = profile.contactEmail.split("@")[0];
-        } else if (user.email) {
-          senderName = user.email.split("@")[0];
-        }
+        const email = profile?.contactEmail || user.email || "";
+        senderName = email ? email.split("@")[0] : "A DailySignal member";
       }
       try {
         const sent = await sendInviteEmail(parsed.friendName, parsed.friendEmail, senderName);
