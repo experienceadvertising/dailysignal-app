@@ -534,10 +534,10 @@ function buildWelcomeEmailHtml(firstName: string): string {
   const steps = [
     {
       num: "1",
-      title: "Complete Your Profile",
-      desc: "Tell us about your industry, goals, and interests so we can personalize your experience.",
-      cta: "Set Up Profile",
-      url: `${baseUrl}/profile`,
+      title: "Explore Your Dashboard",
+      desc: "Your personalized feed of AI tips, strategies, and tool recommendations is ready — and it evolves as you use it.",
+      cta: "View Dashboard",
+      url: `${baseUrl}/dashboard`,
     },
     {
       num: "2",
@@ -548,10 +548,10 @@ function buildWelcomeEmailHtml(firstName: string): string {
     },
     {
       num: "3",
-      title: "Get Your Daily Feed",
-      desc: "Your personalized feed of tips, strategies, and tool recommendations evolves as you use it.",
-      cta: "View Dashboard",
-      url: `${baseUrl}/`,
+      title: "Stay in the Loop",
+      desc: "Get the latest AI news, strategies, and tool recommendations delivered to your inbox on your schedule.",
+      cta: "Manage Preferences",
+      url: `${baseUrl}/profile`,
     },
   ];
 
@@ -640,8 +640,8 @@ function buildWelcomeEmailHtml(firstName: string): string {
           <!-- Getting started steps -->
           <tr>
             <td style="padding: 8px 40px 4px;">
-              <h2 style="margin: 0 0 4px; font-size: 18px; font-weight: 700; color: #1e293b;">Get started in 3 steps</h2>
-              <p style="margin: 0; font-size: 14px; color: #94a3b8;">Set up your profile to unlock the full experience</p>
+              <h2 style="margin: 0 0 4px; font-size: 18px; font-weight: 700; color: #1e293b;">Here's what's waiting for you</h2>
+              <p style="margin: 0; font-size: 14px; color: #94a3b8;">Everything is set up and ready to go</p>
             </td>
           </tr>
           <tr>
@@ -655,7 +655,7 @@ function buildWelcomeEmailHtml(firstName: string): string {
           <!-- Primary CTA -->
           <tr>
             <td align="center" style="padding: 24px 40px 36px;">
-              <a href="${baseUrl}/" style="display: inline-block; background: linear-gradient(135deg, #4f46e5, #7c3aed); color: white; padding: 14px 40px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 15px; letter-spacing: 0.2px; box-shadow: 0 4px 14px rgba(79,70,229,0.4);">
+              <a href="${baseUrl}/dashboard" style="display: inline-block; background: linear-gradient(135deg, #4f46e5, #7c3aed); color: white; padding: 14px 40px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 15px; letter-spacing: 0.2px; box-shadow: 0 4px 14px rgba(79,70,229,0.4);">
                 Go to My Dashboard
               </a>
             </td>
