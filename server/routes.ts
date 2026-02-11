@@ -5,7 +5,7 @@ import { setupAuth, registerAuthRoutes, isAuthenticated as replitIsAuthenticated
 import { z } from "zod";
 import { syncYCTools } from "./yc-sync";
 import { fetchHNFeed, getAINewsFeed } from "./hn-rss";
-import { sendPersonalizedEmails, sendTestEmail, sendWelcomeEmail, sendInviteEmail } from "./email-service";
+import { sendPersonalizedEmails, sendTestEmail, sendWelcomeEmail, sendInviteEmail, verifyUnsubscribeToken } from "./email-service";
 import { feedItems, type FeedItem } from "./feed-content";
 import bcrypt from "bcryptjs";
 import { db } from "./db";
@@ -635,6 +635,32 @@ export async function registerRoutes(
     }
   });
 
+  app.get("/api/unsubscribe", async (req, res) => {
+    try {
+      const uid = req.query.uid as string;
+      const token = req.query.token as string;
+      if (!uid || !token) {
+        return res.status(400).json({ message: "Invalid unsubscribe link." });
+      }
+      try {
+        if (!verifyUnsubscribeToken(uid, token)) {
+          return res.status(403).json({ message: "Invalid or expired unsubscribe link." });
+        }
+      } catch {
+        return res.status(403).json({ message: "Invalid or expired unsubscribe link." });
+      }
+      const profile = await storage.getProfile(uid);
+      if (!profile) {
+        return res.status(404).json({ message: "User not found." });
+      }
+      await storage.updateProfile(uid, { emailNotifications: "disabled" });
+      res.json({ message: "You have been unsubscribed from all DailySignal emails." });
+    } catch (error) {
+      console.error("Unsubscribe error:", error);
+      res.status(500).json({ message: "Failed to unsubscribe" });
+    }
+  });
+
   const inviteSchema = z.object({
     friendName: z.string().min(1, "Friend's name is required"),
     friendEmail: z.string().email("Valid email required"),
@@ -659,7 +685,19 @@ export async function registerRoutes(
         inviteRateMap.set(userId, { count: 1, resetAt: now + 24 * 60 * 60 * 1000 });
       }
 
-      const senderName = [user.firstName, user.lastName].filter(Boolean).join(" ") || user.email?.split("@")[0] || "A DailySignal user";
+      let senderName = "A DailySignal user";
+      if (user.claims?.first_name || user.claims?.last_name) {
+        senderName = [user.claims.first_name, user.claims.last_name].filter(Boolean).join(" ");
+      } else if (user.firstName || user.lastName) {
+        senderName = [user.firstName, user.lastName].filter(Boolean).join(" ");
+      } else {
+        const profile = await storage.getProfile(userId);
+        if (profile?.contactEmail) {
+          senderName = profile.contactEmail.split("@")[0];
+        } else if (user.email) {
+          senderName = user.email.split("@")[0];
+        }
+      }
       try {
         const sent = await sendInviteEmail(parsed.friendName, parsed.friendEmail, senderName);
         res.json({ sent, message: sent ? "Invitation sent!" : "Email service not configured" });

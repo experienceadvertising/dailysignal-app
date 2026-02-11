@@ -1,8 +1,28 @@
 import { ServerClient } from "postmark";
+import crypto from "crypto";
 import { storage } from "./storage";
 import type { UserProfile, Tool } from "@shared/schema";
 import { getAINewsFeed, type NewsItem } from "./hn-rss";
 import { feedItems, type FeedItem } from "./feed-content";
+
+const UNSUB_SECRET = process.env.SESSION_SECRET;
+if (!UNSUB_SECRET) {
+  console.warn("SESSION_SECRET not set — unsubscribe tokens will not work");
+}
+
+export function generateUnsubscribeToken(userId: string): string {
+  if (!UNSUB_SECRET) throw new Error("SESSION_SECRET not configured");
+  return crypto.createHmac("sha256", UNSUB_SECRET).update(userId).digest("hex");
+}
+
+export function verifyUnsubscribeToken(userId: string, token: string): boolean {
+  if (!UNSUB_SECRET) return false;
+  const expected = generateUnsubscribeToken(userId);
+  const expectedBuf = Buffer.from(expected, "utf8");
+  const tokenBuf = Buffer.from(token, "utf8");
+  if (expectedBuf.length !== tokenBuf.length) return false;
+  return crypto.timingSafeEqual(expectedBuf, tokenBuf);
+}
 
 const interestToCategory: Record<string, string[]> = {
   writing: ["Content", "Prompting"],
@@ -397,12 +417,17 @@ function buildEmailHtml(profile: UserProfile, tools: Tool[], tips: string[], new
               <p style="margin: 0 0 12px; font-size: 12px; color: #94a3b8; line-height: 1.6;">
                 You're receiving this because you signed up for ${frequencyLabel} updates.
               </p>
-              <p style="margin: 0; font-size: 12px; color: #94a3b8;">
+              <p style="margin: 0 0 12px; font-size: 12px; color: #94a3b8;">
                 <a href="${baseUrl}/profile" style="color: #4f46e5; text-decoration: none;">Update preferences</a>
                 &nbsp;&middot;&nbsp;
                 <a href="${baseUrl}/tools" style="color: #4f46e5; text-decoration: none;">Browse tools</a>
                 &nbsp;&middot;&nbsp;
                 <a href="${baseUrl}/" style="color: #4f46e5; text-decoration: none;">Dashboard</a>
+              </p>
+              <p style="margin: 0; font-size: 12px;">
+                <a href="${baseUrl}/unsubscribe?uid=${profile.userId}&token=${generateUnsubscribeToken(profile.userId)}" style="color: #94a3b8; text-decoration: underline;">Unsubscribe from all emails</a>
+                &nbsp;&middot;&nbsp;
+                <a href="${baseUrl}/profile" style="color: #94a3b8; text-decoration: underline;">Change email frequency</a>
               </p>
             </td>
           </tr>

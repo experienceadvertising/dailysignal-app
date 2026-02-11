@@ -16,6 +16,7 @@ import AINewsPage from "@/pages/ai-news";
 import CategoryPage from "@/pages/category";
 import AuthPage from "@/pages/auth";
 import AdminPage from "@/pages/admin";
+import UnsubscribePage from "@/pages/unsubscribe";
 import NotFound from "@/pages/not-found";
 import { Loader2 } from "lucide-react";
 import { useEffect } from "react";
@@ -164,6 +165,7 @@ function AppRouter() {
       <Route path="/admin">
         <ProtectedRoute component={AdminPage} />
       </Route>
+      <Route path="/unsubscribe" component={UnsubscribePage} />
       <Route component={NotFound} />
     </Switch>
   );
