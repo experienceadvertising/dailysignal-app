@@ -2,40 +2,26 @@ import { ServerClient } from "postmark";
 import { storage } from "./storage";
 import type { UserProfile, Tool } from "@shared/schema";
 import { getAINewsFeed, type NewsItem } from "./hn-rss";
+import { feedItems, type FeedItem } from "./feed-content";
 
-const tipsByGoal: Record<string, string[]> = {
-  job_effectiveness: [
-    "Use AI meeting assistants to auto-generate action items and follow-ups after every meeting.",
-    "Set up AI email drafting to respond 3x faster — then personalize before sending.",
-    "Try AI-powered project management tools to auto-prioritize your task list each morning.",
-    "Use AI presentation tools to create polished slide decks in minutes, not hours.",
-    "Automate your weekly reports with AI summarization tools that pull data from your apps.",
-    "Try an AI scheduling assistant to eliminate back-and-forth calendar coordination.",
-  ],
-  business_growth: [
-    "Use AI chatbots to handle customer inquiries 24/7 without hiring extra support staff.",
-    "Try AI-powered ad copy generators to A/B test messaging at scale.",
-    "Automate your social media scheduling with AI that picks the best posting times.",
-    "Use AI analytics to identify which customer segments are most profitable.",
-    "Set up AI lead scoring to focus your sales team on the highest-potential prospects.",
-    "Use AI for automated email sequences that nurture leads while you sleep.",
-  ],
-  learn_ai: [
-    "Start with ChatGPT or Claude to understand conversational AI — try asking it to explain concepts.",
-    "Explore AI image generators like Midjourney or DALL-E to see what creative AI can do.",
-    "Try an AI code assistant even if you're not a developer — it's a great way to learn programming basics.",
-    "Follow AI researchers on social media to stay ahead of the latest breakthroughs.",
-    "Explore open-source AI models on Hugging Face to see what's possible beyond commercial tools.",
-    "Use AI summarization tools to quickly digest long research papers and articles.",
-  ],
-  explore_career: [
-    "Learn prompt engineering — it's one of the most in-demand AI skills right now.",
-    "Try building AI-powered prototypes to showcase in job applications and portfolios.",
-    "Explore AI certifications from Google, Microsoft, or AWS to boost your credentials.",
-    "Use AI resume builders to optimize your CV for applicant tracking systems.",
-    "Practice using multiple AI tools daily to build genuine fluency employers are looking for.",
-    "Follow AI job boards to understand which roles are growing fastest.",
-  ],
+const interestToCategory: Record<string, string[]> = {
+  writing: ["Content", "Prompting"],
+  coding: ["Development"],
+  design: ["Design"],
+  data: ["Analytics", "Finance"],
+  marketing: ["Marketing", "Sales"],
+  productivity: ["Productivity", "Strategy"],
+  customer_support: ["Business", "Sales"],
+  research: ["Learning", "Strategy"],
+  video_audio: ["Content", "Design"],
+  business_ops: ["Business", "HR", "Finance"],
+};
+
+const goalToCategories: Record<string, string[]> = {
+  job_effectiveness: ["Productivity", "Prompting", "Strategy"],
+  business_growth: ["Business", "Marketing", "Sales"],
+  learn_ai: ["Learning", "Prompting", "Strategy"],
+  explore_career: ["Career", "Development", "Learning"],
 };
 
 const generalTips = [
@@ -43,18 +29,96 @@ const generalTips = [
   "Start with free AI tools to understand your needs before investing in premium options.",
   "Set up AI-powered automations for repetitive tasks like email sorting and data entry.",
   "Leverage AI analytics tools to uncover patterns in your data you might miss manually.",
+  "Ask AI to explain its reasoning — adding 'think step by step' to your prompts improves accuracy on complex tasks.",
+  "Save your best-performing prompts in a personal library. Over time, you'll build a toolkit worth more than any course.",
+  "AI works best in iterations — give it your request, evaluate, refine with feedback. Three rounds produce great results.",
+  "Before pasting anything into AI, ask: 'Would I be comfortable if this became public?' Never input passwords or sensitive data.",
+  "Master 3-4 AI tools deeply instead of juggling 15. Depth beats breadth for real productivity gains.",
+  "The 80/20 rule applies to AI: focus on drafting text, summarizing info, analyzing data, and brainstorming ideas first.",
+  "Speaking is 3x faster than typing — use voice-to-text, then have AI clean up and structure your thoughts.",
+  "Don't expect perfect AI output on the first try. The best results come from giving feedback and iterating.",
 ];
 
 function getPersonalizedTips(profile: UserProfile, count: number): string[] {
-  const pool: string[] = [];
-  if (profile.primaryGoal && tipsByGoal[profile.primaryGoal]) {
-    pool.push(...tipsByGoal[profile.primaryGoal]);
+  const hasGoal = !!profile.primaryGoal;
+  const hasInterests = profile.interests && profile.interests.length > 0;
+  const hasIndustry = !!profile.industry;
+  const hasLevel = !!profile.aiExperienceLevel;
+  const hasProfile = hasGoal || hasInterests || hasIndustry;
+
+  if (!hasProfile) {
+    const shuffled = [...generalTips].sort(() => Math.random() - 0.5);
+    return shuffled.slice(0, count);
   }
-  if (pool.length === 0) {
-    pool.push(...generalTips);
+
+  const targetCategories = new Set<string>();
+  if (hasInterests) {
+    for (const interest of profile.interests!) {
+      const cats = interestToCategory[interest];
+      if (cats) cats.forEach((c) => targetCategories.add(c));
+    }
   }
-  const shuffled = pool.sort(() => Math.random() - 0.5);
-  return shuffled.slice(0, count);
+  if (hasGoal) {
+    const cats = goalToCategories[profile.primaryGoal!];
+    if (cats) cats.forEach((c) => targetCategories.add(c));
+  }
+
+  const scored = feedItems.map((item) => {
+    let score = 0;
+
+    if (hasGoal && item.goals.includes(profile.primaryGoal!)) {
+      score += 5;
+    }
+
+    if (hasInterests) {
+      for (const interest of profile.interests!) {
+        if (item.interests.includes(interest)) {
+          score += 3;
+        }
+      }
+    }
+
+    if (hasIndustry && item.industries.length > 0 && item.industries.includes(profile.industry!)) {
+      score += 4;
+    }
+
+    if (targetCategories.has(item.category)) {
+      score += 2;
+    }
+
+    if (hasLevel) {
+      if (item.difficulty === "all" || item.difficulty === profile.aiExperienceLevel) {
+        score += 2;
+      }
+    }
+
+    score += Math.random() * 2;
+
+    return { item, score };
+  });
+
+  scored.sort((a, b) => b.score - a.score);
+
+  const emailTypes = ["tip", "strategy", "insight", "workflow"];
+  const topItems = scored
+    .filter((s) => emailTypes.includes(s.item.type))
+    .slice(0, count * 3);
+
+  if (topItems.length === 0) {
+    const shuffled = [...generalTips].sort(() => Math.random() - 0.5);
+    return shuffled.slice(0, count);
+  }
+
+  const shuffledTop = topItems.sort(() => Math.random() - 0.5).slice(0, count);
+
+  return shuffledTop.map((s) => {
+    const prefix = s.item.type === "strategy" ? `Strategy: ${s.item.title}\n` :
+                   s.item.type === "workflow" ? `Workflow: ${s.item.title}\n` :
+                   s.item.type === "insight" ? `Insight: ${s.item.title}\n` :
+                   `${s.item.title}\n`;
+    const bodyFirstPart = s.item.body.split("\n").slice(0, 3).join(" ").substring(0, 280);
+    return `${prefix}${bodyFirstPart}${s.item.body.length > 280 ? "..." : ""}`;
+  });
 }
 
 const goalLabels: Record<string, string> = {
@@ -115,8 +179,31 @@ function buildNewsHeadlinesHtml(headlines: NewsItem[]): string {
           </tr>`;
 }
 
+function buildPersonalizedIntro(profile: UserProfile, goalLabel: string): string {
+  const parts: string[] = [];
+
+  if (profile.primaryGoal && profile.industry) {
+    parts.push(`Here are today's handpicked AI tips and tools tailored for ${goalLabel.toLowerCase()} in ${profile.industry}.`);
+  } else if (profile.primaryGoal) {
+    parts.push(`Here are today's handpicked AI tips and tools based on your ${goalLabel.toLowerCase()} goals.`);
+  } else if (profile.industry) {
+    parts.push(`Here are today's AI tips and tools curated for professionals in ${profile.industry}.`);
+  } else {
+    parts.push(`Here are today's top AI tips, strategies, and tools to help you be more informed, productive, and efficient.`);
+  }
+
+  if (profile.aiExperienceLevel === "beginner") {
+    parts.push("We've focused on beginner-friendly recommendations to help you get started.");
+  } else if (profile.aiExperienceLevel === "advanced") {
+    parts.push("We've included advanced strategies and power-user techniques.");
+  }
+
+  return parts.join(" ");
+}
+
 function buildEmailHtml(profile: UserProfile, tools: Tool[], tips: string[], newsHeadlines: NewsItem[] = []): string {
   const goalLabel = profile.primaryGoal ? goalLabels[profile.primaryGoal] || "AI" : "AI";
+  const headerTitle = profile.primaryGoal ? `Your ${goalLabel} Update` : "Your AI Productivity Update";
   const baseUrl = getBaseUrl();
   const today = new Date();
   const dateStr = today.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" });
@@ -124,7 +211,11 @@ function buildEmailHtml(profile: UserProfile, tools: Tool[], tips: string[], new
   const tipNumbers = ["01", "02", "03", "04", "05"];
   const tipItems = tips
     .map(
-      (tip, i) => `
+      (tip, i) => {
+        const lines = tip.split("\n");
+        const title = lines[0] || "";
+        const body = lines.slice(1).join(" ").trim();
+        return `
       <tr>
         <td style="padding: 16px 20px; ${i < tips.length - 1 ? "border-bottom: 1px solid #f1f5f9;" : ""}">
           <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
@@ -133,12 +224,14 @@ function buildEmailHtml(profile: UserProfile, tools: Tool[], tips: string[], new
                 <div style="width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, #eef2ff, #e0e7ff); color: #4f46e5; font-size: 13px; font-weight: 700; text-align: center; line-height: 32px;">${tipNumbers[i] || String(i + 1).padStart(2, "0")}</div>
               </td>
               <td valign="top">
-                <p style="margin: 0; color: #334155; font-size: 14px; line-height: 1.65;">${tip}</p>
+                <p style="margin: 0 0 4px; color: #1e293b; font-size: 14px; font-weight: 600; line-height: 1.4;">${escapeHtml(title)}</p>
+                ${body ? `<p style="margin: 0; color: #475569; font-size: 13px; line-height: 1.6;">${escapeHtml(body)}</p>` : ""}
               </td>
             </tr>
           </table>
         </td>
-      </tr>`
+      </tr>`;
+      }
     )
     .join("");
 
@@ -201,7 +294,7 @@ function buildEmailHtml(profile: UserProfile, tools: Tool[], tips: string[], new
                 </tr>
                 <tr>
                   <td style="padding-top: 16px;">
-                    <h1 style="margin: 0 0 4px; color: white; font-size: 22px; font-weight: 800; letter-spacing: -0.5px;">Your ${goalLabel} Update</h1>
+                    <h1 style="margin: 0 0 4px; color: white; font-size: 22px; font-weight: 800; letter-spacing: -0.5px;">${headerTitle}</h1>
                     <p style="margin: 0; color: rgba(255,255,255,0.7); font-size: 13px;">${dateStr}</p>
                   </td>
                 </tr>
@@ -213,7 +306,7 @@ function buildEmailHtml(profile: UserProfile, tools: Tool[], tips: string[], new
           <tr>
             <td style="padding: 32px 40px 16px;">
               <p style="margin: 0; font-size: 15px; color: #475569; line-height: 1.7;">
-                Here are today's handpicked AI tips and tools based on your ${goalLabel.toLowerCase()} goals. Each recommendation is personalized to help you work smarter.
+                ${buildPersonalizedIntro(profile, goalLabel)}
               </p>
             </td>
           </tr>
@@ -387,11 +480,22 @@ export async function sendPersonalizedEmails(frequency: "daily" | "weekly" | "al
       const tools = await storage.getRecommendedTools(profile.userId);
       const html = buildEmailHtml(profile, tools, tips, newsHeadlines);
 
-      const goalLabel = profile.primaryGoal ? goalLabels[profile.primaryGoal] || "AI" : "AI";
-      const subject =
-        frequency === "weekly"
+      const goalLabel = profile.primaryGoal ? goalLabels[profile.primaryGoal] || "AI" : "";
+      const industryLabel = profile.industry || "";
+      let subject: string;
+      if (frequency === "weekly") {
+        subject = goalLabel
           ? `Your Weekly ${goalLabel} Digest — DailySignal.app`
-          : `Today's ${goalLabel} Tips & Tools — DailySignal.app`;
+          : `Your Weekly AI Productivity Digest — DailySignal.app`;
+      } else {
+        if (goalLabel && industryLabel) {
+          subject = `${goalLabel} Tips for ${industryLabel} — DailySignal.app`;
+        } else if (goalLabel) {
+          subject = `Today's ${goalLabel} Tips & Tools — DailySignal.app`;
+        } else {
+          subject = `Today's AI Tips & Strategies — DailySignal.app`;
+        }
+      }
 
       if (client) {
         await client.sendEmail({
