@@ -46,7 +46,7 @@ function HeroSection() {
             Daily AI tips, strategies, and the best tools to make you more productive and efficient. Personalized to your industry, skill level, and goals.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
-            <Link href="/auth">
+            <Link href="/auth?mode=register">
               <Button size="lg" className="bg-white text-indigo-700 border-white/80 font-semibold text-base px-8 min-h-12" data-testid="button-start-learning">
                 Start Learning Free
                 <ArrowRight className="w-4 h-4 ml-2" />
@@ -507,7 +507,7 @@ function Footer() {
           <div>
             <h4 className="font-semibold text-sm mb-3">Platform</h4>
             <ul className="space-y-2 text-sm text-muted-foreground">
-              <li><Link href="/auth" className="transition-colors hover:text-foreground" data-testid="link-footer-signup">Sign Up Free</Link></li>
+              <li><Link href="/auth?mode=register" className="transition-colors hover:text-foreground" data-testid="link-footer-signup">Sign Up Free</Link></li>
               <li><Link href="/auth" className="transition-colors hover:text-foreground" data-testid="link-footer-login">Log In</Link></li>
               <li><Link href="/tools" className="transition-colors hover:text-foreground" data-testid="link-footer-browse">Browse Directory</Link></li>
             </ul>

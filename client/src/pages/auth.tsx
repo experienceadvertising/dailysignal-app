@@ -12,7 +12,8 @@ import { Sparkles, Mail, ArrowLeft, Eye, EyeOff, Loader2 } from "lucide-react";
 type AuthMode = "choose" | "login" | "register";
 
 export default function AuthPage() {
-  const [mode, setMode] = useState<AuthMode>("choose");
+  const initialMode = typeof window !== "undefined" && new URLSearchParams(window.location.search).get("mode") === "register" ? "register" as AuthMode : "choose" as AuthMode;
+  const [mode, setMode] = useState<AuthMode>(initialMode);
   const [, navigate] = useLocation();
 
   return (
