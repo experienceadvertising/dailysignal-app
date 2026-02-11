@@ -802,17 +802,18 @@ export async function sendInviteEmail(
 
   if (client) {
     try {
-      await client.sendEmail({
+      const result = await client.sendEmail({
         From: senderEmail,
         To: friendEmail,
         Subject: `${safeSenderName} invited you to DailySignal — Discover the best AI tools & tips`,
         HtmlBody: html,
         MessageStream: "outbound",
       });
+      console.log(`Invite email sent to ${friendEmail} (MessageID: ${result.MessageID})`);
       return true;
-    } catch (error) {
-      console.error(`Failed to send invite email to ${friendEmail}:`, error);
-      return false;
+    } catch (error: any) {
+      console.error(`Failed to send invite email to ${friendEmail}:`, error?.message || error);
+      throw error;
     }
   }
 

@@ -660,14 +660,22 @@ export async function registerRoutes(
       }
 
       const senderName = [user.firstName, user.lastName].filter(Boolean).join(" ") || user.email?.split("@")[0] || "A DailySignal user";
-      const sent = await sendInviteEmail(parsed.friendName, parsed.friendEmail, senderName);
-      res.json({ sent, message: sent ? "Invitation sent!" : "Email service not configured — invite logged" });
+      try {
+        const sent = await sendInviteEmail(parsed.friendName, parsed.friendEmail, senderName);
+        res.json({ sent, message: sent ? "Invitation sent!" : "Email service not configured" });
+      } catch (emailError: any) {
+        console.error("Postmark send error:", emailError?.message || emailError);
+        const errorMsg = emailError?.message?.includes("InactiveRecipient")
+          ? "This email address has been marked inactive. Please try a different email."
+          : "Failed to deliver the invitation email. Please try again.";
+        res.json({ sent: false, message: errorMsg });
+      }
     } catch (error: any) {
       if (error?.name === "ZodError") {
-        return res.status(400).json({ message: error.errors?.[0]?.message || "Invalid input" });
+        return res.status(400).json({ sent: false, message: error.errors?.[0]?.message || "Invalid input" });
       }
       console.error("Error sending invite:", error);
-      res.status(500).json({ message: "Failed to send invitation" });
+      res.status(500).json({ sent: false, message: "Failed to send invitation" });
     }
   });
 
