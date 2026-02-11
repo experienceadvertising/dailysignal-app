@@ -1,8 +1,18 @@
 import { useAuth } from "@/hooks/use-auth";
 import { Link, useLocation } from "wouter";
-import { useRef, useEffect } from "react";
+import { useRef, useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 import {
   Sidebar,
   SidebarContent,
@@ -16,7 +26,9 @@ import {
   SidebarHeader,
   SidebarFooter,
 } from "@/components/ui/sidebar";
-import { LayoutDashboard, Search, User, Mail, Sparkles, LogOut, Zap, ShieldCheck } from "lucide-react";
+import { LayoutDashboard, Search, User, Mail, Sparkles, LogOut, Zap, ShieldCheck, UserPlus, Send } from "lucide-react";
+import { apiRequest } from "@/lib/queryClient";
+import { useToast } from "@/hooks/use-toast";
 
 const navItems = [
   { title: "Dashboard", url: "/dashboard", icon: LayoutDashboard },
@@ -110,6 +122,89 @@ function AppSidebar() {
   );
 }
 
+function TellAFriendDialog() {
+  const [open, setOpen] = useState(false);
+  const [friendName, setFriendName] = useState("");
+  const [friendEmail, setFriendEmail] = useState("");
+  const [sending, setSending] = useState(false);
+  const { toast } = useToast();
+
+  const handleSend = async () => {
+    if (!friendName.trim() || !friendEmail.trim()) {
+      toast({ title: "Missing info", description: "Please enter your friend's name and email.", variant: "destructive" });
+      return;
+    }
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(friendEmail.trim())) {
+      toast({ title: "Invalid email", description: "Please enter a valid email address.", variant: "destructive" });
+      return;
+    }
+    setSending(true);
+    try {
+      const res = await apiRequest("POST", "/api/invite", { friendName: friendName.trim(), friendEmail: friendEmail.trim() });
+      const data = await res.json();
+      if (data.sent) {
+        toast({ title: "Invitation sent!", description: `We sent a nice invite to ${friendName}.` });
+        setFriendName("");
+        setFriendEmail("");
+        setOpen(false);
+      } else {
+        toast({ title: "Couldn't send", description: data.message || "The invite couldn't be delivered right now. Please try again later.", variant: "destructive" });
+      }
+    } catch (error: any) {
+      toast({ title: "Couldn't send invite", description: error?.message || "Something went wrong. Please try again.", variant: "destructive" });
+    } finally {
+      setSending(false);
+    }
+  };
+
+  return (
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogTrigger asChild>
+        <Button variant="outline" size="sm" data-testid="button-tell-a-friend">
+          <UserPlus className="w-4 h-4 mr-1.5" />
+          Tell a Friend
+        </Button>
+      </DialogTrigger>
+      <DialogContent className="sm:max-w-md">
+        <DialogHeader>
+          <DialogTitle>Tell a Friend About DailySignal</DialogTitle>
+          <DialogDescription>
+            Know someone who'd benefit from personalized AI tips and tool recommendations? Send them an invite!
+          </DialogDescription>
+        </DialogHeader>
+        <div className="flex flex-col gap-4 pt-2">
+          <div className="flex flex-col gap-1.5">
+            <Label htmlFor="invite-name">Friend's Name</Label>
+            <Input
+              id="invite-name"
+              placeholder="Jane Smith"
+              value={friendName}
+              onChange={(e) => setFriendName(e.target.value)}
+              data-testid="input-friend-name"
+            />
+          </div>
+          <div className="flex flex-col gap-1.5">
+            <Label htmlFor="invite-email">Friend's Email</Label>
+            <Input
+              id="invite-email"
+              type="email"
+              placeholder="jane@example.com"
+              value={friendEmail}
+              onChange={(e) => setFriendEmail(e.target.value)}
+              data-testid="input-friend-email"
+            />
+          </div>
+          <Button onClick={handleSend} disabled={sending} data-testid="button-send-invite">
+            <Send className="w-4 h-4 mr-1.5" />
+            {sending ? "Sending..." : "Send Invite"}
+          </Button>
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   const style = {
     "--sidebar-width": "16rem",
@@ -127,8 +222,9 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
       <div className="flex h-screen w-full">
         <AppSidebar />
         <div className="flex flex-col flex-1 min-w-0">
-          <header className="flex items-center gap-2 p-3 border-b sticky top-0 z-40 bg-background/95 backdrop-blur-sm">
+          <header className="flex items-center justify-between gap-2 p-3 border-b sticky top-0 z-40 bg-background/95 backdrop-blur-sm">
             <SidebarTrigger data-testid="button-sidebar-toggle" />
+            <TellAFriendDialog />
           </header>
           <main ref={mainRef} className="flex-1 overflow-y-auto p-4 md:p-6 lg:p-8">
             {children}

@@ -708,6 +708,118 @@ export async function sendWelcomeEmail(email: string, firstName: string): Promis
   return false;
 }
 
+export async function sendInviteEmail(
+  friendName: string,
+  friendEmail: string,
+  senderName: string
+): Promise<boolean> {
+  const client = getPostmarkClient();
+  const senderEmail = process.env.POSTMARK_SENDER_EMAIL || "info@dailysignal.app";
+  const baseUrl = getBaseUrl();
+  const safeFriendName = escapeHtml(friendName || "there");
+  const safeSenderName = escapeHtml(senderName || "A friend");
+
+  const html = `<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body style="margin: 0; padding: 0; background-color: #f1f5f9; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color: #f1f5f9;">
+    <tr>
+      <td align="center" style="padding: 48px 16px;">
+        <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width: 600px; width: 100%; background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 24px rgba(0,0,0,0.08);">
+
+          <tr>
+            <td style="background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #6d28d9 100%); padding: 48px 40px 40px; text-align: center;">
+              <div style="width: 56px; height: 56px; margin: 0 auto 20px; background: rgba(255,255,255,0.2); border-radius: 14px; line-height: 56px; font-size: 24px; font-weight: 800; color: white;">DS</div>
+              <h1 style="margin: 0 0 8px; color: white; font-size: 26px; font-weight: 800; letter-spacing: -0.5px;">You've Been Invited!</h1>
+              <p style="margin: 0; color: rgba(255,255,255,0.85); font-size: 15px; line-height: 1.5;">${safeSenderName} thinks you'd love DailySignal</p>
+            </td>
+          </tr>
+
+          <tr>
+            <td style="padding: 36px 40px 16px;">
+              <p style="margin: 0 0 16px; font-size: 17px; color: #1e293b; line-height: 1.7;">
+                Hi ${safeFriendName},
+              </p>
+              <p style="margin: 0 0 16px; font-size: 15px; color: #475569; line-height: 1.7;">
+                ${safeSenderName} invited you to join <strong>DailySignal</strong> &mdash; a platform that delivers personalized AI tips, strategies, and tool recommendations to help you work smarter and stay ahead.
+              </p>
+              <p style="margin: 0; font-size: 15px; color: #475569; line-height: 1.7;">
+                Whether you're looking to automate workflows, discover the best AI tools for your industry, or simply learn what's new in AI &mdash; DailySignal has you covered.
+              </p>
+            </td>
+          </tr>
+
+          <tr>
+            <td style="padding: 16px 32px 8px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background: #f8fafc; border-radius: 12px; border: 1px solid #e2e8f0;">
+                <tr>
+                  <td width="33%" align="center" style="padding: 20px 8px; border-right: 1px solid #e2e8f0;">
+                    <p style="margin: 0 0 2px; font-size: 18px; font-weight: 700; color: #4f46e5;">1,400+</p>
+                    <p style="margin: 0; font-size: 12px; color: #94a3b8;">AI Tools</p>
+                  </td>
+                  <td width="33%" align="center" style="padding: 20px 8px; border-right: 1px solid #e2e8f0;">
+                    <p style="margin: 0 0 2px; font-size: 18px; font-weight: 700; color: #4f46e5;">Daily</p>
+                    <p style="margin: 0; font-size: 12px; color: #94a3b8;">Personalized Tips</p>
+                  </td>
+                  <td width="33%" align="center" style="padding: 20px 8px;">
+                    <p style="margin: 0 0 2px; font-size: 18px; font-weight: 700; color: #4f46e5;">Free</p>
+                    <p style="margin: 0; font-size: 12px; color: #94a3b8;">To Join</p>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <tr>
+            <td align="center" style="padding: 28px 40px 36px;">
+              <a href="${baseUrl}/auth" style="display: inline-block; background: linear-gradient(135deg, #4f46e5, #7c3aed); color: white; padding: 14px 44px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 16px; letter-spacing: 0.2px; box-shadow: 0 4px 14px rgba(79,70,229,0.4);">
+                Join DailySignal &mdash; It's Free
+              </a>
+            </td>
+          </tr>
+
+          <tr>
+            <td style="padding: 28px 40px; background: #f8fafc; border-top: 1px solid #e2e8f0; text-align: center;">
+              <p style="margin: 0 0 8px; font-size: 13px; color: #64748b; line-height: 1.6;">
+                <strong style="color: #475569;">DailySignal.app</strong> &mdash; AI tips, strategies and tools to make you more productive
+              </p>
+              <p style="margin: 0; font-size: 12px; color: #94a3b8;">
+                <a href="${baseUrl}" style="color: #4f46e5; text-decoration: none;">Visit DailySignal.app</a>
+              </p>
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>`;
+
+  if (client) {
+    try {
+      await client.sendEmail({
+        From: senderEmail,
+        To: friendEmail,
+        Subject: `${safeSenderName} invited you to DailySignal — Discover the best AI tools & tips`,
+        HtmlBody: html,
+        MessageStream: "outbound",
+      });
+      return true;
+    } catch (error) {
+      console.error(`Failed to send invite email to ${friendEmail}:`, error);
+      return false;
+    }
+  }
+
+  console.log(`[Email Preview] Invite email would be sent to ${friendEmail} from ${safeSenderName}`);
+  return false;
+}
+
 export async function sendTestEmail(email: string): Promise<boolean> {
   const client = getPostmarkClient();
   const senderEmail = process.env.POSTMARK_SENDER_EMAIL || "info@dailysignal.app";

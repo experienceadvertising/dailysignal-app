@@ -5,7 +5,7 @@ import { setupAuth, registerAuthRoutes, isAuthenticated as replitIsAuthenticated
 import { z } from "zod";
 import { syncYCTools } from "./yc-sync";
 import { fetchHNFeed, getAINewsFeed } from "./hn-rss";
-import { sendPersonalizedEmails, sendTestEmail, sendWelcomeEmail } from "./email-service";
+import { sendPersonalizedEmails, sendTestEmail, sendWelcomeEmail, sendInviteEmail } from "./email-service";
 import { feedItems, type FeedItem } from "./feed-content";
 import bcrypt from "bcryptjs";
 import { db } from "./db";
@@ -632,6 +632,42 @@ export async function registerRoutes(
     } catch (error) {
       console.error("Error sending welcome email:", error);
       res.status(500).json({ message: "Failed to send welcome email" });
+    }
+  });
+
+  const inviteSchema = z.object({
+    friendName: z.string().min(1, "Friend's name is required"),
+    friendEmail: z.string().email("Valid email required"),
+  });
+
+  const inviteRateMap = new Map<string, { count: number; resetAt: number }>();
+
+  app.post("/api/invite", isAuthenticated, async (req: any, res) => {
+    try {
+      const parsed = inviteSchema.parse(req.body);
+      const user = req.user as any;
+      const userId = user.id || user.email || "unknown";
+
+      const now = Date.now();
+      const entry = inviteRateMap.get(userId);
+      if (entry && now < entry.resetAt) {
+        if (entry.count >= 10) {
+          return res.status(429).json({ sent: false, message: "You've sent the maximum number of invites for today. Try again tomorrow!" });
+        }
+        entry.count++;
+      } else {
+        inviteRateMap.set(userId, { count: 1, resetAt: now + 24 * 60 * 60 * 1000 });
+      }
+
+      const senderName = [user.firstName, user.lastName].filter(Boolean).join(" ") || user.email?.split("@")[0] || "A DailySignal user";
+      const sent = await sendInviteEmail(parsed.friendName, parsed.friendEmail, senderName);
+      res.json({ sent, message: sent ? "Invitation sent!" : "Email service not configured — invite logged" });
+    } catch (error: any) {
+      if (error?.name === "ZodError") {
+        return res.status(400).json({ message: error.errors?.[0]?.message || "Invalid input" });
+      }
+      console.error("Error sending invite:", error);
+      res.status(500).json({ message: "Failed to send invitation" });
     }
   });
 
