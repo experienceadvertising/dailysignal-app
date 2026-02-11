@@ -718,5 +718,18 @@ export async function registerRoutes(
   setTimeout(() => runAutoSync(), 5000);
   setInterval(() => runAutoSync(), 24 * 60 * 60 * 1000);
 
+  (async () => {
+    try {
+      const adminEmail = "evan@experienceadvertising.com";
+      const [user] = await db.select().from(users).where(eq(users.email, adminEmail));
+      if (user && !user.isAdmin) {
+        await db.update(users).set({ isAdmin: true }).where(eq(users.id, user.id));
+        console.log(`Auto-set admin for ${adminEmail}`);
+      }
+    } catch (e) {
+      console.error("Admin bootstrap error:", e);
+    }
+  })();
+
   return httpServer;
 }
