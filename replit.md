@@ -22,6 +22,7 @@ A premium AI tools education platform (DailySignal.app) that constantly gives us
 - `/news` - Breaking AI News page with live multi-source feed (HN, TechCrunch, The Verge, WIRED, Ars Technica), color-coded source badges, time-ago timestamps (auth required)
 - `/profile` - User profile, preferences, notification settings, bookmarked tools (auth required)
 - `/newsletters` - Newsletter archive (auth required)
+- `/admin` - Admin panel with user management, platform stats, user detail view (admin only)
 
 ### Key Components
 - `client/src/components/tool-card.tsx` - Reusable tool card with bookmark support and YC badges
@@ -52,6 +53,11 @@ A premium AI tools education platform (DailySignal.app) that constantly gives us
 - `POST /api/auth/login` - Email/password login (body: `{email, password}`)
 - `POST /api/auth/logout` - Logout (destroys session for both auth types)
 - `POST /api/feed/dismiss` - Dismiss a feed item so it no longer appears (auth required)
+- `GET /api/admin/overview` - Admin dashboard stats (admin only)
+- `GET /api/admin/users` - Paginated user list with search (admin only)
+- `GET /api/admin/users/:userId` - User detail with profile, bookmarks, activity (admin only)
+- `PATCH /api/admin/users/:userId/admin` - Toggle admin status (admin only)
+- `POST /api/admin/bootstrap` - First-time admin setup (one-time, auth required)
 
 ### YC Sync System
 - `server/yc-sync.ts` - Comprehensive YC sync pulling from 10 AI-related tag endpoints + full companies list
@@ -62,7 +68,7 @@ A premium AI tools education platform (DailySignal.app) that constantly gives us
 - `GET /api/sync/status` exposes sync state to frontend
 
 ### Database Tables
-- `users` - Replit Auth users (managed by auth integration)
+- `users` - Replit Auth users with isAdmin flag (managed by auth integration)
 - `sessions` - Session storage (managed by auth integration)
 - `user_profiles` - User preferences (industry, job title, AI level, email frequency, emailNotifications, pushNotifications, lastEmailSentAt)
 - `tools` - AI tool directory (2000+ tools: 20 manual + 2000+ YC-synced with ycBatch, ycUrl, ycTeamSize)
