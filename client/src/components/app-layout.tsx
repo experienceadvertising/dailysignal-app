@@ -16,7 +16,7 @@ import {
   SidebarHeader,
   SidebarFooter,
 } from "@/components/ui/sidebar";
-import { LayoutDashboard, Search, User, Mail, Sparkles, LogOut, Zap } from "lucide-react";
+import { LayoutDashboard, Search, User, Mail, Sparkles, LogOut, Zap, ShieldCheck } from "lucide-react";
 
 const navItems = [
   { title: "Dashboard", url: "/dashboard", icon: LayoutDashboard },
@@ -24,6 +24,10 @@ const navItems = [
   { title: "Tools", url: "/tools", icon: Search },
   { title: "Newsletters", url: "/newsletters", icon: Mail },
   { title: "Profile", url: "/profile", icon: User },
+];
+
+const adminNavItems = [
+  { title: "Admin Panel", url: "/admin", icon: ShieldCheck },
 ];
 
 function AppSidebar() {
@@ -66,6 +70,27 @@ function AppSidebar() {
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
+        {user?.isAdmin && (
+          <SidebarGroup>
+            <SidebarGroupContent>
+              <SidebarMenu>
+                {adminNavItems.map((item) => {
+                  const isActive = location === item.url || location.startsWith(item.url + "/");
+                  return (
+                    <SidebarMenuItem key={item.title}>
+                      <SidebarMenuButton asChild isActive={isActive}>
+                        <Link href={item.url}>
+                          <item.icon className="w-4 h-4" />
+                          <span>{item.title}</span>
+                        </Link>
+                      </SidebarMenuButton>
+                    </SidebarMenuItem>
+                  );
+                })}
+              </SidebarMenu>
+            </SidebarGroupContent>
+          </SidebarGroup>
+        )}
       </SidebarContent>
       <SidebarFooter className="p-4">
         <div className="flex items-center gap-3">

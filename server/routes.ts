@@ -62,6 +62,14 @@ const isAuthenticated: RequestHandler = async (req, res, next) => {
   return replitIsAuthenticated(req, res, next);
 };
 
+const isAdmin: RequestHandler = async (req: any, res, next) => {
+  const userId = req.user?.claims?.sub;
+  if (!userId) return res.status(401).json({ message: "Unauthorized" });
+  const [user] = await db.select().from(users).where(eq(users.id, userId));
+  if (!user?.isAdmin) return res.status(403).json({ message: "Forbidden" });
+  next();
+};
+
 export async function registerRoutes(
   httpServer: Server,
   app: Express
@@ -624,6 +632,68 @@ export async function registerRoutes(
     } catch (error) {
       console.error("Error sending welcome email:", error);
       res.status(500).json({ message: "Failed to send welcome email" });
+    }
+  });
+
+  app.post("/api/admin/bootstrap", isAuthenticated, async (req: any, res) => {
+    try {
+      const [existingAdmin] = await db.select().from(users).where(eq(users.isAdmin, true));
+      if (existingAdmin) {
+        return res.status(403).json({ message: "Admin already exists" });
+      }
+      const userId = req.user.claims.sub;
+      await db.update(users).set({ isAdmin: true }).where(eq(users.id, userId));
+      res.json({ success: true, message: "You are now an admin" });
+    } catch (error) {
+      console.error("Bootstrap error:", error);
+      res.status(500).json({ message: "Failed to bootstrap admin" });
+    }
+  });
+
+  app.get("/api/admin/overview", isAuthenticated, isAdmin, async (_req: any, res) => {
+    try {
+      const overview = await storage.getAdminOverview();
+      res.json(overview);
+    } catch (error) {
+      console.error("Admin overview error:", error);
+      res.status(500).json({ message: "Failed to fetch admin overview" });
+    }
+  });
+
+  app.get("/api/admin/users", isAuthenticated, isAdmin, async (req: any, res) => {
+    try {
+      const search = req.query.search as string | undefined;
+      const page = parseInt(req.query.page as string) || 1;
+      const limit = parseInt(req.query.limit as string) || 25;
+      const offset = (page - 1) * limit;
+      const result = await storage.getAdminUsers({ search, limit, offset });
+      res.json({ ...result, page, hasMore: offset + limit < result.total });
+    } catch (error) {
+      console.error("Admin users error:", error);
+      res.status(500).json({ message: "Failed to fetch users" });
+    }
+  });
+
+  app.get("/api/admin/users/:userId", isAuthenticated, isAdmin, async (req: any, res) => {
+    try {
+      const detail = await storage.getAdminUserDetail(req.params.userId);
+      if (!detail) return res.status(404).json({ message: "User not found" });
+      res.json(detail);
+    } catch (error) {
+      console.error("Admin user detail error:", error);
+      res.status(500).json({ message: "Failed to fetch user detail" });
+    }
+  });
+
+  app.patch("/api/admin/users/:userId/admin", isAuthenticated, isAdmin, async (req: any, res) => {
+    try {
+      const { isAdmin: makeAdmin } = req.body;
+      if (typeof makeAdmin !== "boolean") return res.status(400).json({ message: "isAdmin must be a boolean" });
+      await storage.setUserAdmin(req.params.userId, makeAdmin);
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Admin toggle error:", error);
+      res.status(500).json({ message: "Failed to update admin status" });
     }
   });
 

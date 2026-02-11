@@ -15,6 +15,7 @@ import NewslettersPage from "@/pages/newsletters";
 import AINewsPage from "@/pages/ai-news";
 import CategoryPage from "@/pages/category";
 import AuthPage from "@/pages/auth";
+import AdminPage from "@/pages/admin";
 import NotFound from "@/pages/not-found";
 import { Loader2 } from "lucide-react";
 import { useEffect } from "react";
@@ -159,6 +160,9 @@ function AppRouter() {
       </Route>
       <Route path="/newsletters">
         <ProtectedRoute component={NewslettersPage} />
+      </Route>
+      <Route path="/admin">
+        <ProtectedRoute component={AdminPage} />
       </Route>
       <Route component={NotFound} />
     </Switch>

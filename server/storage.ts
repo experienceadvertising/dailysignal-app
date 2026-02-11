@@ -5,9 +5,9 @@ import {
   type Bookmark, type InsertBookmark,
   type Newsletter, type InsertNewsletter,
 } from "@shared/schema";
-import { users } from "@shared/models/auth";
+import { users, type User } from "@shared/models/auth";
 import { db } from "./db";
-import { eq, and, ilike, inArray, sql, desc, asc, count } from "drizzle-orm";
+import { eq, and, ilike, inArray, sql, desc, asc, count, gte } from "drizzle-orm";
 
 export interface IStorage {
   getProfile(userId: string): Promise<UserProfile | null>;
@@ -50,6 +50,20 @@ export interface IStorage {
 
   getCategoryStats(): Promise<{ category: string; count: number }[]>;
   getToolsByCategory(category: string, limit?: number): Promise<Tool[]>;
+
+  getAdminOverview(): Promise<{
+    totalUsers: number;
+    newUsersThisWeek: number;
+    totalProfiles: number;
+    completedOnboarding: number;
+    totalBookmarks: number;
+    totalTools: number;
+    totalNewsletters: number;
+    authProviderBreakdown: { provider: string; count: number }[];
+  }>;
+  getAdminUsers(params: { search?: string; limit?: number; offset?: number }): Promise<{ users: any[]; total: number }>;
+  getAdminUserDetail(userId: string): Promise<any>;
+  setUserAdmin(userId: string, isAdmin: boolean): Promise<void>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -403,6 +417,134 @@ export class DatabaseStorage implements IStorage {
       .where(eq(tools.category, category))
       .orderBy(desc(tools.featuredDate), asc(tools.name))
       .limit(limit);
+  }
+
+  async getAdminOverview() {
+    const weekAgo = new Date();
+    weekAgo.setDate(weekAgo.getDate() - 7);
+
+    const [totalUsersResult] = await db.select({ count: count() }).from(users);
+    const [newUsersResult] = await db.select({ count: count() }).from(users).where(gte(users.createdAt, weekAgo));
+    const [totalProfilesResult] = await db.select({ count: count() }).from(userProfiles);
+    const [completedOnboardingResult] = await db.select({ count: count() }).from(userProfiles).where(eq(userProfiles.onboardingCompleted, "true"));
+    const [totalBookmarksResult] = await db.select({ count: count() }).from(userBookmarks);
+    const [totalToolsResult] = await db.select({ count: count() }).from(tools);
+    const [totalNewslettersResult] = await db.select({ count: count() }).from(newsletters);
+
+    const authBreakdown = await db
+      .select({ provider: users.authProvider, count: count() })
+      .from(users)
+      .groupBy(users.authProvider);
+
+    return {
+      totalUsers: totalUsersResult.count,
+      newUsersThisWeek: newUsersResult.count,
+      totalProfiles: totalProfilesResult.count,
+      completedOnboarding: completedOnboardingResult.count,
+      totalBookmarks: totalBookmarksResult.count,
+      totalTools: totalToolsResult.count,
+      totalNewsletters: totalNewslettersResult.count,
+      authProviderBreakdown: authBreakdown.map((r) => ({ provider: r.provider || "unknown", count: r.count })),
+    };
+  }
+
+  async getAdminUsers(params: { search?: string; limit?: number; offset?: number }) {
+    const limit = params.limit || 25;
+    const offset = params.offset || 0;
+
+    const conditions: any[] = [];
+    if (params.search) {
+      conditions.push(
+        sql`(${users.email} ILIKE ${"%" + params.search + "%"} OR ${users.firstName} ILIKE ${"%" + params.search + "%"} OR ${users.lastName} ILIKE ${"%" + params.search + "%"})`
+      );
+    }
+
+    const whereClause = conditions.length > 0 ? and(...conditions) : undefined;
+
+    const [totalResult] = await db.select({ count: count() }).from(users).where(whereClause);
+
+    const userRows = await db
+      .select({
+        id: users.id,
+        email: users.email,
+        firstName: users.firstName,
+        lastName: users.lastName,
+        authProvider: users.authProvider,
+        isAdmin: users.isAdmin,
+        createdAt: users.createdAt,
+      })
+      .from(users)
+      .where(whereClause)
+      .orderBy(desc(users.createdAt))
+      .limit(limit)
+      .offset(offset);
+
+    const userIds = userRows.map((u) => u.id);
+
+    let profileMap = new Map<string, UserProfile>();
+    let bookmarkCounts = new Map<string, number>();
+
+    if (userIds.length > 0) {
+      const profiles = await db.select().from(userProfiles).where(inArray(userProfiles.userId, userIds));
+      profiles.forEach((p) => profileMap.set(p.userId, p));
+
+      const bookmarks = await db
+        .select({ userId: userBookmarks.userId, count: count() })
+        .from(userBookmarks)
+        .where(inArray(userBookmarks.userId, userIds))
+        .groupBy(userBookmarks.userId);
+      bookmarks.forEach((b) => bookmarkCounts.set(b.userId, b.count));
+    }
+
+    const enriched = userRows.map((u) => {
+      const profile = profileMap.get(u.id);
+      return {
+        ...u,
+        onboardingCompleted: profile?.onboardingCompleted === "true",
+        primaryGoal: profile?.primaryGoal || null,
+        industry: profile?.industry || null,
+        aiExperienceLevel: profile?.aiExperienceLevel || null,
+        interests: profile?.interests || [],
+        emailFrequency: profile?.emailFrequency || null,
+        emailNotifications: profile?.emailNotifications || null,
+        contactEmail: profile?.contactEmail || null,
+        bookmarkCount: bookmarkCounts.get(u.id) || 0,
+      };
+    });
+
+    return { users: enriched, total: totalResult.count };
+  }
+
+  async getAdminUserDetail(userId: string) {
+    const [user] = await db
+      .select({
+        id: users.id,
+        email: users.email,
+        firstName: users.firstName,
+        lastName: users.lastName,
+        authProvider: users.authProvider,
+        isAdmin: users.isAdmin,
+        createdAt: users.createdAt,
+      })
+      .from(users)
+      .where(eq(users.id, userId));
+
+    if (!user) return null;
+
+    const profile = await this.getProfile(userId);
+    const bookmarks = await this.getBookmarkedTools(userId);
+    const dismissed = await this.getDismissedFeedItemIds(userId);
+
+    return {
+      ...user,
+      profile,
+      bookmarks,
+      dismissedCount: dismissed.length,
+    };
+  }
+
+  async setUserAdmin(userId: string, isAdmin: boolean) {
+    await db.update(users).set({ isAdmin }).where(eq(users.id, userId));
   }
 }
 
