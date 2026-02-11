@@ -5,7 +5,7 @@ import { setupAuth, registerAuthRoutes, isAuthenticated as replitIsAuthenticated
 import { z } from "zod";
 import { syncYCTools } from "./yc-sync";
 import { fetchHNFeed, getAINewsFeed } from "./hn-rss";
-import { sendPersonalizedEmails, sendTestEmail, sendWelcomeEmail, sendInviteEmail, verifyUnsubscribeToken } from "./email-service";
+import { sendPersonalizedEmails, sendTestEmail, sendWelcomeEmail, sendInviteEmail, verifyUnsubscribeToken, sendNewUserNotification } from "./email-service";
 import { feedItems, type FeedItem } from "./feed-content";
 import bcrypt from "bcryptjs";
 import { db } from "./db";
@@ -128,6 +128,9 @@ export async function registerRoutes(
         }
         sendWelcomeEmail(email, firstName).catch((e) =>
           console.error("Welcome email error:", e)
+        );
+        sendNewUserNotification(email, firstName, "Email/Password").catch((e) =>
+          console.error("Admin notification error:", e)
         );
         res.json({ id: newUser.id, email: newUser.email, firstName: newUser.firstName, lastName: newUser.lastName });
       });

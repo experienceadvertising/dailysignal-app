@@ -898,3 +898,53 @@ export async function sendTestEmail(email: string): Promise<boolean> {
   console.log(`[Email Preview] Test email would be sent to ${email}`);
   return false;
 }
+
+export async function sendNewUserNotification(newUserEmail: string, firstName: string, authMethod: string): Promise<boolean> {
+  const client = getPostmarkClient();
+  const senderEmail = process.env.POSTMARK_SENDER_EMAIL || "info@dailysignal.app";
+  const adminEmail = "evan@experienceadvertising.com";
+  const now = new Date();
+  const dateStr = now.toLocaleDateString("en-US", { weekday: "long", year: "numeric", month: "long", day: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" });
+
+  const html = `<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"></head>
+<body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f8fafc; padding: 40px 20px;">
+  <div style="max-width: 500px; margin: 0 auto; background: #ffffff; border-radius: 12px; overflow: hidden; border: 1px solid #e2e8f0;">
+    <div style="background: linear-gradient(135deg, #4f46e5, #7c3aed); padding: 24px; text-align: center;">
+      <h1 style="color: #ffffff; margin: 0; font-size: 20px;">New User Registration</h1>
+    </div>
+    <div style="padding: 24px;">
+      <p style="color: #334155; font-size: 15px; line-height: 1.6; margin: 0 0 16px;">A new user just signed up for DailySignal.app:</p>
+      <table style="width: 100%; border-collapse: collapse; margin-bottom: 16px;">
+        <tr><td style="padding: 8px 12px; color: #64748b; font-size: 14px;">Name</td><td style="padding: 8px 12px; color: #1e293b; font-size: 14px; font-weight: 600;">${firstName}</td></tr>
+        <tr style="background: #f8fafc;"><td style="padding: 8px 12px; color: #64748b; font-size: 14px;">Email</td><td style="padding: 8px 12px; color: #1e293b; font-size: 14px; font-weight: 600;">${newUserEmail}</td></tr>
+        <tr><td style="padding: 8px 12px; color: #64748b; font-size: 14px;">Auth Method</td><td style="padding: 8px 12px; color: #1e293b; font-size: 14px; font-weight: 600;">${authMethod}</td></tr>
+        <tr style="background: #f8fafc;"><td style="padding: 8px 12px; color: #64748b; font-size: 14px;">Registered</td><td style="padding: 8px 12px; color: #1e293b; font-size: 14px; font-weight: 600;">${dateStr}</td></tr>
+      </table>
+      <a href="https://dailysignal.app/admin" style="display: inline-block; background: #4f46e5; color: #ffffff; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-size: 14px; font-weight: 600;">View Admin Panel</a>
+    </div>
+  </div>
+</body>
+</html>`;
+
+  if (client) {
+    try {
+      await client.sendEmail({
+        From: senderEmail,
+        To: adminEmail,
+        Subject: `New User: ${firstName} (${newUserEmail}) just joined DailySignal`,
+        HtmlBody: html,
+        MessageStream: "outbound",
+      });
+      console.log(`[Email] Admin notification sent for new user: ${newUserEmail}`);
+      return true;
+    } catch (err) {
+      console.error("[Email] Failed to send admin notification:", err);
+      return false;
+    }
+  }
+
+  console.log(`[Email Preview] Admin notification for new user: ${newUserEmail}`);
+  return false;
+}

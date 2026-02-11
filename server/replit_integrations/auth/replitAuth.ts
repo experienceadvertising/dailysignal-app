@@ -7,6 +7,7 @@ import type { Express, RequestHandler } from "express";
 import memoize from "memoizee";
 import connectPg from "connect-pg-simple";
 import { authStorage } from "./storage";
+import { sendNewUserNotification } from "../../email-service";
 
 const getOidcConfig = memoize(
   async () => {
@@ -51,6 +52,7 @@ function updateUserSession(
 }
 
 async function upsertUser(claims: any) {
+  const existingUser = await authStorage.getUser(claims["sub"]);
   await authStorage.upsertUser({
     id: claims["sub"],
     email: claims["email"],
@@ -58,6 +60,13 @@ async function upsertUser(claims: any) {
     lastName: claims["last_name"],
     profileImageUrl: claims["profile_image_url"],
   });
+  if (!existingUser) {
+    const name = claims["first_name"] || claims["email"]?.split("@")[0] || "New User";
+    const email = claims["email"] || "unknown";
+    sendNewUserNotification(email, name, "Replit Auth").catch((e) =>
+      console.error("Admin notification error:", e)
+    );
+  }
 }
 
 export async function setupAuth(app: Express) {
