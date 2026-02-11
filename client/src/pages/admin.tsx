@@ -25,8 +25,13 @@ import {
   Search,
   TrendingUp,
   Loader2,
+  Bell,
+  Send,
 } from "lucide-react";
 import { useState } from "react";
+import { useToast } from "@/hooks/use-toast";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
 
 interface AdminOverview {
   totalUsers: number;
@@ -495,11 +500,94 @@ export default function AdminPage() {
         </CardContent>
       </Card>
 
+      <PushNotificationPanel />
+
       <UserDetailDialog
         userId={selectedUserId}
         open={!!selectedUserId}
         onClose={() => setSelectedUserId(null)}
       />
     </div>
+  );
+}
+
+function PushNotificationPanel() {
+  const { toast } = useToast();
+  const [pushTitle, setPushTitle] = useState("");
+  const [pushBody, setPushBody] = useState("");
+  const [pushUrl, setPushUrl] = useState("/dashboard");
+
+  const sendPushMutation = useMutation({
+    mutationFn: async () => {
+      const res = await apiRequest("POST", "/api/push/send-all", {
+        title: pushTitle,
+        body: pushBody,
+        url: pushUrl,
+      });
+      return res.json();
+    },
+    onSuccess: (data) => {
+      toast({
+        title: "Push sent",
+        description: `Sent: ${data.sent}, Failed: ${data.failed}, Rate limited: ${data.rateLimited || 0}`,
+      });
+      setPushTitle("");
+      setPushBody("");
+      setPushUrl("/dashboard");
+    },
+    onError: () => {
+      toast({ title: "Error", description: "Failed to send push notifications.", variant: "destructive" });
+    },
+  });
+
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle className="flex items-center gap-2">
+          <Bell className="w-5 h-5" /> Broadcast Push Notification
+        </CardTitle>
+      </CardHeader>
+      <CardContent className="space-y-4">
+        <p className="text-sm text-muted-foreground">
+          Send a push notification to all subscribed users. Max 3 per user per week.
+        </p>
+        <div className="space-y-2">
+          <Label>Title</Label>
+          <Input
+            value={pushTitle}
+            onChange={(e) => setPushTitle(e.target.value)}
+            placeholder="e.g. New AI Tools This Week"
+            data-testid="input-push-title"
+          />
+        </div>
+        <div className="space-y-2">
+          <Label>Message</Label>
+          <Textarea
+            value={pushBody}
+            onChange={(e) => setPushBody(e.target.value)}
+            placeholder="e.g. 5 new AI tools added to DailySignal. Check them out!"
+            className="resize-none"
+            data-testid="input-push-body"
+          />
+        </div>
+        <div className="space-y-2">
+          <Label>Link (where to open when clicked)</Label>
+          <Input
+            value={pushUrl}
+            onChange={(e) => setPushUrl(e.target.value)}
+            placeholder="/dashboard"
+            data-testid="input-push-url"
+          />
+        </div>
+        <Button
+          onClick={() => sendPushMutation.mutate()}
+          disabled={!pushTitle || !pushBody || sendPushMutation.isPending}
+          data-testid="button-send-push"
+        >
+          <Send className="w-4 h-4 mr-1.5" />
+          {sendPushMutation.isPending ? "Sending..." : "Send to All Subscribers"}
+        </Button>
+      </CardContent>
+    </Card>
   );
 }

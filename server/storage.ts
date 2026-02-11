@@ -1,9 +1,10 @@
 import {
-  userProfiles, tools, userBookmarks, newsletters, feedDismissals,
+  userProfiles, tools, userBookmarks, newsletters, feedDismissals, pushSubscriptions, pushNotificationLog,
   type UserProfile, type InsertUserProfile,
   type Tool, type InsertTool,
   type Bookmark, type InsertBookmark,
   type Newsletter, type InsertNewsletter,
+  type PushSubscription, type InsertPushSubscription,
 } from "@shared/schema";
 import { users, type User } from "@shared/models/auth";
 import { db } from "./db";
@@ -50,6 +51,14 @@ export interface IStorage {
 
   getCategoryStats(): Promise<{ category: string; count: number }[]>;
   getToolsByCategory(category: string, limit?: number): Promise<Tool[]>;
+
+  savePushSubscription(userId: string, sub: InsertPushSubscription): Promise<PushSubscription>;
+  removePushSubscription(endpoint: string): Promise<void>;
+  getPushSubscriptions(userId: string): Promise<PushSubscription[]>;
+  getAllPushSubscriptions(): Promise<PushSubscription[]>;
+  logPushNotification(userId: string, title: string): Promise<void>;
+  getPushCountThisWeek(userId: string): Promise<number>;
+  getEligiblePushUserIds(maxPerWeek: number): Promise<string[]>;
 
   getAdminOverview(): Promise<{
     totalUsers: number;
@@ -545,6 +554,60 @@ export class DatabaseStorage implements IStorage {
 
   async setUserAdmin(userId: string, isAdmin: boolean) {
     await db.update(users).set({ isAdmin }).where(eq(users.id, userId));
+  }
+
+  async savePushSubscription(userId: string, sub: InsertPushSubscription): Promise<PushSubscription> {
+    const existing = await db.select().from(pushSubscriptions).where(eq(pushSubscriptions.endpoint, sub.endpoint));
+    if (existing.length > 0) {
+      const [updated] = await db
+        .update(pushSubscriptions)
+        .set({ userId, p256dh: sub.p256dh, auth: sub.auth })
+        .where(eq(pushSubscriptions.endpoint, sub.endpoint))
+        .returning();
+      return updated;
+    }
+    const [created] = await db.insert(pushSubscriptions).values({ ...sub, userId }).returning();
+    return created;
+  }
+
+  async removePushSubscription(endpoint: string): Promise<void> {
+    await db.delete(pushSubscriptions).where(eq(pushSubscriptions.endpoint, endpoint));
+  }
+
+  async getPushSubscriptions(userId: string): Promise<PushSubscription[]> {
+    return db.select().from(pushSubscriptions).where(eq(pushSubscriptions.userId, userId));
+  }
+
+  async getAllPushSubscriptions(): Promise<PushSubscription[]> {
+    return db.select().from(pushSubscriptions);
+  }
+
+  async logPushNotification(userId: string, title: string): Promise<void> {
+    await db.insert(pushNotificationLog).values({ userId, title });
+  }
+
+  async getPushCountThisWeek(userId: string): Promise<number> {
+    const weekAgo = new Date();
+    weekAgo.setDate(weekAgo.getDate() - 7);
+    const [result] = await db
+      .select({ count: count() })
+      .from(pushNotificationLog)
+      .where(and(eq(pushNotificationLog.userId, userId), gte(pushNotificationLog.sentAt, weekAgo)));
+    return result.count;
+  }
+
+  async getEligiblePushUserIds(maxPerWeek: number): Promise<string[]> {
+    const weekAgo = new Date();
+    weekAgo.setDate(weekAgo.getDate() - 7);
+    const allSubs = await db.select({ userId: pushSubscriptions.userId }).from(pushSubscriptions);
+    const uniqueUserIds = [...new Set(allSubs.map((s) => s.userId))];
+
+    const eligible: string[] = [];
+    for (const userId of uniqueUserIds) {
+      const ct = await this.getPushCountThisWeek(userId);
+      if (ct < maxPerWeek) eligible.push(userId);
+    }
+    return eligible;
   }
 }
 

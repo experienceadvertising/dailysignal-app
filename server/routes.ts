@@ -635,6 +635,70 @@ export async function registerRoutes(
     }
   });
 
+  app.post("/api/push/subscribe", isAuthenticated, async (req: any, res) => {
+    try {
+      const { endpoint, keys } = req.body;
+      if (!endpoint || !keys?.p256dh || !keys?.auth) {
+        return res.status(400).json({ message: "Invalid push subscription data" });
+      }
+      const userId = req.user.claims.sub;
+      await storage.savePushSubscription(userId, {
+        userId,
+        endpoint,
+        p256dh: keys.p256dh,
+        auth: keys.auth,
+      });
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Push subscribe error:", error);
+      res.status(500).json({ message: "Failed to save push subscription" });
+    }
+  });
+
+  app.post("/api/push/unsubscribe", isAuthenticated, async (req: any, res) => {
+    try {
+      const { endpoint } = req.body;
+      if (!endpoint) return res.status(400).json({ message: "Endpoint required" });
+      await storage.removePushSubscription(endpoint);
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Push unsubscribe error:", error);
+      res.status(500).json({ message: "Failed to remove push subscription" });
+    }
+  });
+
+  app.get("/api/push/vapid-key", (_req, res) => {
+    res.json({ publicKey: process.env.VAPID_PUBLIC_KEY || "" });
+  });
+
+  app.post("/api/push/test", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { sendTestPush } = await import("./push-service");
+      const result = await sendTestPush(userId);
+      if (result.sent === 0 && result.failed === 0) {
+        return res.status(400).json({ message: "No push subscriptions found. Enable push notifications in your profile first." });
+      }
+      res.json({ success: true, ...result });
+    } catch (error) {
+      console.error("Push test error:", error);
+      res.status(500).json({ message: "Failed to send test push" });
+    }
+  });
+
+  app.post("/api/push/send-all", isAuthenticated, isAdmin, async (req: any, res) => {
+    try {
+      const { title, body, url } = req.body;
+      if (!title || !body) return res.status(400).json({ message: "Title and body required" });
+      const { sendPushToAll } = await import("./push-service");
+      const result = await sendPushToAll({ title, body, url: url || "/dashboard" });
+      res.json({ success: true, ...result });
+    } catch (error) {
+      console.error("Push send-all error:", error);
+      res.status(500).json({ message: "Failed to send push notifications" });
+    }
+  });
+
   app.post("/api/admin/bootstrap", isAuthenticated, async (req: any, res) => {
     try {
       const [existingAdmin] = await db.select().from(users).where(eq(users.isAdmin, true));
@@ -708,6 +772,15 @@ export async function registerRoutes(
       syncStatus.lastSyncResult = result;
       syncStatus.isSyncing = false;
       console.log(`Auto-sync complete: ${result.added} added, ${result.updated} updated, ${result.total} total`);
+      if (result.added > 0) {
+        try {
+          const { notifyNewTools } = await import("./push-service");
+          await notifyNewTools(result.added);
+          console.log(`Push notifications sent for ${result.added} new tools`);
+        } catch (pushErr) {
+          console.error("Push notification after sync failed:", pushErr);
+        }
+      }
     } catch (error) {
       syncStatus.isSyncing = false;
       syncStatus.error = (error as Error).message;

@@ -142,6 +142,12 @@ A premium AI tools education platform (DailySignal.app) that constantly gives us
 - Scoring-based recommendation engine using interests, goal, industry, and AI experience level
 - 5-step onboarding survey with auto-redirect for new users
 - Added HN feed sidebar to dashboard with live trending AI news
+- Browser push notifications: Web Push API with VAPID keys, service worker, 3x/week rate limit per user
+- Push notification subscription management on profile page with test button
+- Admin panel broadcast push notifications to all subscribers
+- Push notifications auto-trigger on YC sync when new tools are added
+- `push_subscriptions` table stores user browser subscriptions; `push_notification_log` tracks sends for rate limiting
+- Push API routes: POST /api/push/subscribe, POST /api/push/unsubscribe, GET /api/push/vapid-key, POST /api/push/test, POST /api/push/send-all (admin)
 - Added notification preferences (email + push) with toggle switches on profile page
 - YC integration: 2000+ YC-backed AI tools synced with batch badges
 - Multi-source AI news: HN, TechCrunch, The Verge, WIRED, Ars Technica + industry-specific feeds (Healthcare IT News, MarTech, Finextra, EdSurge, Artificial Lawyer)

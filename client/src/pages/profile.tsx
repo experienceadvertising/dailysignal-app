@@ -14,8 +14,19 @@ import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import type { Tool, UserProfile } from "@shared/schema";
 import { Switch } from "@/components/ui/switch";
-import { Save, LogOut, Bookmark, Settings, User as UserIcon, Bell, Mail } from "lucide-react";
-import { useState, useEffect } from "react";
+import { Save, LogOut, Bookmark, Settings, User as UserIcon, Bell, Mail, Send } from "lucide-react";
+import { useState, useEffect, useCallback } from "react";
+
+function urlBase64ToUint8Array(base64String: string): Uint8Array {
+  const padding = "=".repeat((4 - (base64String.length % 4)) % 4);
+  const base64 = (base64String + padding).replace(/-/g, "+").replace(/_/g, "/");
+  const rawData = window.atob(base64);
+  const outputArray = new Uint8Array(rawData.length);
+  for (let i = 0; i < rawData.length; ++i) {
+    outputArray[i] = rawData.charCodeAt(i);
+  }
+  return outputArray;
+}
 
 const industries = [
   "Marketing", "Sales", "Development", "Design", "Product",
@@ -236,23 +247,85 @@ export default function ProfilePage() {
             <Switch
               checked={pushNotifications}
               onCheckedChange={async (checked) => {
-                if (checked && "Notification" in window) {
-                  const permission = await Notification.requestPermission();
-                  if (permission !== "granted") {
-                    toast({
-                      title: "Permission needed",
-                      description: "Please allow notifications in your browser settings.",
-                      variant: "destructive",
-                    });
+                if (checked) {
+                  if (!("serviceWorker" in navigator) || !("PushManager" in window)) {
+                    toast({ title: "Not supported", description: "Your browser doesn't support push notifications.", variant: "destructive" });
                     return;
                   }
+                  const permission = await Notification.requestPermission();
+                  if (permission !== "granted") {
+                    toast({ title: "Permission needed", description: "Please allow notifications in your browser settings.", variant: "destructive" });
+                    return;
+                  }
+                  try {
+                    const reg = await navigator.serviceWorker.register("/sw.js");
+                    await navigator.serviceWorker.ready;
+                    const vapidRes = await fetch("/api/push/vapid-key");
+                    const { publicKey } = await vapidRes.json();
+                    if (!publicKey) {
+                      toast({ title: "Not available", description: "Push notifications are not configured on the server.", variant: "destructive" });
+                      return;
+                    }
+                    const sub = await reg.pushManager.subscribe({
+                      userVisibleOnly: true,
+                      applicationServerKey: urlBase64ToUint8Array(publicKey),
+                    });
+                    const subJson = sub.toJSON();
+                    await apiRequest("POST", "/api/push/subscribe", {
+                      endpoint: subJson.endpoint,
+                      keys: { p256dh: subJson.keys?.p256dh, auth: subJson.keys?.auth },
+                    });
+                    setPushNotifications(true);
+                    updateMutation.mutate({ pushNotifications: "enabled" });
+                    toast({ title: "Notifications enabled", description: "You'll receive browser alerts for new tools and news." });
+                  } catch (err) {
+                    console.error("Push subscribe error:", err);
+                    toast({ title: "Error", description: "Failed to enable push notifications.", variant: "destructive" });
+                    return;
+                  }
+                } else {
+                  try {
+                    const reg = await navigator.serviceWorker.getRegistration();
+                    if (reg) {
+                      const sub = await reg.pushManager.getSubscription();
+                      if (sub) {
+                        const endpoint = sub.endpoint;
+                        await sub.unsubscribe();
+                        await apiRequest("POST", "/api/push/unsubscribe", { endpoint });
+                      }
+                    }
+                  } catch (err) {
+                    console.error("Push unsubscribe error:", err);
+                  }
+                  setPushNotifications(false);
+                  updateMutation.mutate({ pushNotifications: "disabled" });
                 }
-                setPushNotifications(checked);
-                updateMutation.mutate({ pushNotifications: checked ? "enabled" : "disabled" });
               }}
               data-testid="switch-push-notifications"
             />
           </div>
+          {pushNotifications && (
+            <div className="pt-2">
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={async () => {
+                  try {
+                    const res = await apiRequest("POST", "/api/push/test");
+                    const data = await res.json();
+                    toast({ title: "Test sent", description: `Sent ${data.sent} notification${data.sent !== 1 ? "s" : ""}.` });
+                  } catch {
+                    toast({ title: "Error", description: "Failed to send test notification.", variant: "destructive" });
+                  }
+                }}
+                data-testid="button-test-push"
+              >
+                <Send className="w-4 h-4 mr-1.5" />
+                Send Test Notification
+              </Button>
+              <p className="text-xs text-muted-foreground mt-1.5">Max 3 notifications per week</p>
+            </div>
+          )}
         </div>
       </Card>
 
