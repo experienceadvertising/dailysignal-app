@@ -15,6 +15,8 @@ export function SEOHead({ title, description, canonicalPath, ogType = "website",
   const fullTitle = `${title} | ${siteName}`;
   const baseUrl = typeof window !== "undefined" ? window.location.origin : "";
   const absoluteUrl = canonicalPath ? `${baseUrl}${canonicalPath}` : undefined;
+  const defaultOgImage = "https://dailysignal.app/og-image.png";
+  const resolvedOgImage = ogImage || defaultOgImage;
 
   return (
     <Helmet>
@@ -25,14 +27,14 @@ export function SEOHead({ title, description, canonicalPath, ogType = "website",
       <meta property="og:type" content={ogType} />
       <meta property="og:site_name" content={siteName} />
       {absoluteUrl && <meta property="og:url" content={absoluteUrl} />}
-      {ogImage && <meta property="og:image" content={ogImage} />}
+      <meta property="og:image" content={resolvedOgImage} />
       {keywords && <meta name="keywords" content={keywords} />}
       {absoluteUrl && <link rel="canonical" href={absoluteUrl} />}
       <meta name="robots" content="index, follow" />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={fullTitle} />
       <meta name="twitter:description" content={description} />
-      {ogImage && <meta name="twitter:image" content={ogImage} />}
+      <meta name="twitter:image" content={resolvedOgImage} />
       {jsonLd && <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>}
     </Helmet>
   );
