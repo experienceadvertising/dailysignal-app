@@ -19,6 +19,7 @@ import AdminPage from "@/pages/admin";
 import LearningPage from "@/pages/learning";
 import PromptLibraryPage from "@/pages/prompt-library";
 import UnsubscribePage from "@/pages/unsubscribe";
+import ArticlesPage from "@/pages/articles";
 import NotFound from "@/pages/not-found";
 import { Loader2 } from "lucide-react";
 import { useEffect } from "react";
@@ -181,6 +182,12 @@ function AppRouter() {
       </Route>
       <Route path="/admin">
         <ProtectedRoute component={AdminPage} />
+      </Route>
+      <Route path="/articles/:slug">
+        <PublicToolsLayout><ArticlesPage /></PublicToolsLayout>
+      </Route>
+      <Route path="/articles">
+        <PublicToolsLayout><ArticlesPage /></PublicToolsLayout>
       </Route>
       <Route path="/unsubscribe" component={UnsubscribePage} />
       <Route component={NotFound} />

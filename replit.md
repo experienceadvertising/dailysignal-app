@@ -13,7 +13,7 @@ A premium AI tools education platform (DailySignal.app) that constantly gives us
 ## Project Architecture
 
 ### Frontend Pages
-- `/` - Landing page (unauthenticated) with live stats, SEO meta tags, or Dashboard (authenticated)
+- `/` - Landing page (unauthenticated) with live stats, SEO meta tags, full feature showcase (courses, prompts, tools, news, feed, newsletters), or Dashboard (authenticated)
 - `/auth` - Dual login/register page: "Continue with Replit" + email/password forms
 - `/dashboard` - Personalized scrollable feed + New This Week + recommended tools sidebar + HN feed (auth required)
 - `/tools` - Public tool directory with search, filters, sort, pagination, sync status, category browse section, SEO meta tags
@@ -22,6 +22,10 @@ A premium AI tools education platform (DailySignal.app) that constantly gives us
 - `/news` - Breaking AI News page with live multi-source feed (HN, TechCrunch, The Verge, WIRED, Ars Technica), color-coded source badges, time-ago timestamps (auth required)
 - `/profile` - User profile, preferences, notification settings, bookmarked tools (auth required)
 - `/newsletters` - Newsletter archive (auth required)
+- `/learning` - Structured courses with lessons, quizzes, and certificates (auth required)
+- `/prompts` - Public prompt library with search, category/difficulty filters, copy-to-clipboard, favorites
+- `/articles` - Public SEO/LLM-optimized articles page (6 articles from beginner to advanced)
+- `/articles/:slug` - Individual article detail pages with structured data, SEO meta tags
 - `/admin` - Admin panel with user management, platform stats, user detail view (admin only)
 
 ### Key Components
