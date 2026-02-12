@@ -88,6 +88,9 @@ export interface IStorage {
   createCourse(course: InsertCourse): Promise<Course>;
   createLesson(lesson: InsertLesson): Promise<Lesson>;
   createQuiz(quiz: InsertQuiz): Promise<Quiz>;
+  updateLessonContent(lessonId: string, contentHtml: string): Promise<Lesson>;
+  updateCourseDescription(courseId: string, description: string): Promise<Course>;
+  getLessonBySlug(courseId: string, slug: string): Promise<Lesson | null>;
 
   getPrompts(params: { search?: string; category?: string; difficulty?: string; tool?: string; limit?: number; offset?: number }): Promise<{ prompts: Prompt[]; total: number }>;
   getPromptBySlug(slug: string): Promise<Prompt | null>;
@@ -732,6 +735,28 @@ export class DatabaseStorage implements IStorage {
   async createQuiz(quiz: InsertQuiz): Promise<Quiz> {
     const [created] = await db.insert(quizzes).values(quiz).returning();
     return created;
+  }
+
+  async updateLessonContent(lessonId: string, contentHtml: string): Promise<Lesson> {
+    const [updated] = await db.update(lessons)
+      .set({ contentHtml, contentUpdatedAt: new Date() })
+      .where(eq(lessons.id, lessonId))
+      .returning();
+    return updated;
+  }
+
+  async updateCourseDescription(courseId: string, description: string): Promise<Course> {
+    const [updated] = await db.update(courses)
+      .set({ description, contentUpdatedAt: new Date() })
+      .where(eq(courses.id, courseId))
+      .returning();
+    return updated;
+  }
+
+  async getLessonBySlug(courseId: string, slug: string): Promise<Lesson | null> {
+    const [lesson] = await db.select().from(lessons)
+      .where(and(eq(lessons.courseId, courseId), eq(lessons.slug, slug)));
+    return lesson || null;
   }
 
   async getPrompts(params: { search?: string; category?: string; difficulty?: string; tool?: string; limit?: number; offset?: number }): Promise<{ prompts: Prompt[]; total: number }> {

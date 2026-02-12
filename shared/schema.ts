@@ -148,6 +148,7 @@ export const courses = pgTable("courses", {
   published: boolean("published").default(true),
   sortOrder: integer("sort_order").default(0),
   createdAt: timestamp("created_at").defaultNow(),
+  contentUpdatedAt: timestamp("content_updated_at").defaultNow(),
 });
 
 export const lessons = pgTable("lessons", {
@@ -158,6 +159,7 @@ export const lessons = pgTable("lessons", {
   sortOrder: integer("sort_order").notNull().default(0),
   contentHtml: text("content_html").notNull(),
   estimatedMinutes: integer("estimated_minutes").default(5),
+  contentUpdatedAt: timestamp("content_updated_at").defaultNow(),
 });
 
 export const quizzes = pgTable("quizzes", {
@@ -237,8 +239,8 @@ export const promptFavorites = pgTable("prompt_favorites", {
   uniqueIndex("prompt_favorite_unique").on(table.userId, table.promptId),
 ]);
 
-export const insertCourseSchema = createInsertSchema(courses).omit({ id: true, createdAt: true });
-export const insertLessonSchema = createInsertSchema(lessons).omit({ id: true });
+export const insertCourseSchema = createInsertSchema(courses).omit({ id: true, createdAt: true, contentUpdatedAt: true });
+export const insertLessonSchema = createInsertSchema(lessons).omit({ id: true, contentUpdatedAt: true });
 export const insertQuizSchema = createInsertSchema(quizzes).omit({ id: true });
 export const insertCourseEnrollmentSchema = createInsertSchema(courseEnrollments).omit({ id: true, enrolledAt: true, completedAt: true });
 export const insertLessonProgressSchema = createInsertSchema(lessonProgress).omit({ id: true, completedAt: true });

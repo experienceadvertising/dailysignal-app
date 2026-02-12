@@ -5,6 +5,7 @@ import { setupAuth, registerAuthRoutes, isAuthenticated as replitIsAuthenticated
 import { z } from "zod";
 import { syncYCTools } from "./yc-sync";
 import { fetchHNFeed, getAINewsFeed } from "./hn-rss";
+import { refreshCourseContent, getCourseRefreshStatus } from "./course-refresh";
 import { sendPersonalizedEmails, sendTestEmail, sendWelcomeEmail, sendInviteEmail, verifyUnsubscribeToken, sendNewUserNotification } from "./email-service";
 import { feedItems, type FeedItem } from "./feed-content";
 import bcrypt from "bcryptjs";
@@ -449,6 +450,20 @@ export async function registerRoutes(
       console.error("Error fetching AI news feed:", error);
       res.status(500).json({ message: "Failed to fetch AI news feed" });
     }
+  });
+
+  app.post("/api/sync/course-refresh", isAuthenticated, isAdmin, async (_req: any, res) => {
+    try {
+      const result = await refreshCourseContent();
+      res.json(result);
+    } catch (error) {
+      console.error("Error refreshing course content:", error);
+      res.status(500).json({ message: "Failed to refresh course content" });
+    }
+  });
+
+  app.get("/api/sync/course-refresh-status", async (_req, res) => {
+    res.json(getCourseRefreshStatus());
   });
 
   app.post("/api/sync/hn-newsletter", async (_req, res) => {
