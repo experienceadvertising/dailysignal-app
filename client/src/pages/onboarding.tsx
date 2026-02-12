@@ -11,6 +11,7 @@ import { useMutation } from "@tanstack/react-query";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/use-auth";
+import { SEOHead } from "@/components/seo-head";
 import { Sparkles, ArrowLeft, ArrowRight, Check, Target, Briefcase, Brain, Lightbulb, Mail } from "lucide-react";
 
 const industries = [
@@ -133,6 +134,7 @@ export default function OnboardingPage() {
 
   return (
     <div className="min-h-screen bg-background flex items-center justify-center p-4">
+      <SEOHead title="Set Up Your Profile — DailySignal.app" description="Personalize your DailySignal.app experience. Tell us about your goals, industry, and AI experience to get tailored recommendations." canonicalPath="/onboarding" />
       <div className="w-full max-w-lg space-y-6">
         <div className="text-center space-y-2">
           <div className="w-12 h-12 rounded-md bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center mx-auto mb-4">

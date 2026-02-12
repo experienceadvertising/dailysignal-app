@@ -2,10 +2,11 @@ import { useEffect, useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { CheckCircle, XCircle, Loader2, Mail } from "lucide-react";
+import { SEOHead } from "@/components/seo-head";
 
 export default function UnsubscribePage() {
   const [status, setStatus] = useState<"loading" | "success" | "error">("loading");
-  const [message, setMessage] = useState("");
+  const [message, setMessage] = useState(""); 
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -36,6 +37,7 @@ export default function UnsubscribePage() {
 
   return (
     <div className="min-h-screen bg-background flex items-center justify-center p-4">
+      <SEOHead title="Unsubscribe — DailySignal.app" description="Manage your email subscription preferences for DailySignal.app." canonicalPath="/unsubscribe" />
       <div className="w-full max-w-md">
         <div className="text-center mb-6">
           <a href="/" className="inline-flex items-center gap-2">

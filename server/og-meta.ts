@@ -55,6 +55,11 @@ const articleMeta: Record<string, PageMeta> = {
 };
 
 const pageMeta: Record<string, PageMeta> = {
+  "/": {
+    title: "AI Courses, Prompts, Tools & News — Learn and Master AI | DailySignal.app",
+    description: "DailySignal.app is your all-in-one AI learning platform. Take structured courses with certificates, browse 50+ ready-to-use prompts, explore 1,400+ curated AI tools, read breaking AI news, and get personalized tips matched to your industry and skill level.",
+    canonical: "/",
+  },
   "/prompts": {
     title: "50+ Ready-to-Use AI Prompt Templates | DailySignal.app",
     description: "Browse our curated library of 50+ expert-crafted AI prompt templates for writing, marketing, coding, business, and more. Copy any prompt with one click.",
@@ -90,7 +95,36 @@ const pageMeta: Record<string, PageMeta> = {
     description: "Browse past editions of our personalized AI newsletter featuring curated tips, tool recommendations, and industry insights.",
     canonical: "/newsletters",
   },
+  "/dashboard": {
+    title: "Your AI Dashboard — Personalized Tips & Tools | DailySignal.app",
+    description: "Your personalized AI dashboard with daily tips, tool recommendations, and curated strategies matched to your industry, skill level, and goals.",
+    canonical: "/dashboard",
+  },
+  "/profile": {
+    title: "Your Profile — DailySignal.app",
+    description: "Manage your DailySignal.app profile, notification preferences, and bookmarked AI tools.",
+    canonical: "/profile",
+  },
+  "/onboarding": {
+    title: "Set Up Your Profile — DailySignal.app",
+    description: "Personalize your DailySignal.app experience. Tell us about your goals, industry, and AI experience to get tailored recommendations.",
+    canonical: "/onboarding",
+  },
+  "/admin": {
+    title: "Admin Panel — DailySignal.app",
+    description: "Manage users, monitor platform activity, and send notifications.",
+    canonical: "/admin",
+  },
+  "/unsubscribe": {
+    title: "Unsubscribe — DailySignal.app",
+    description: "Manage your email subscription preferences for DailySignal.app.",
+    canonical: "/unsubscribe",
+  },
 };
+
+function formatSlugAsTitle(slug: string): string {
+  return slug.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+}
 
 function getMetaForUrl(url: string): PageMeta | null {
   const path = url.split("?")[0].split("#")[0];
@@ -98,7 +132,52 @@ function getMetaForUrl(url: string): PageMeta | null {
   const articleMatch = path.match(/^\/articles\/(.+)$/);
   if (articleMatch) {
     const slug = articleMatch[1];
-    return articleMeta[slug] || null;
+    return articleMeta[slug] || {
+      title: `${formatSlugAsTitle(slug)} | DailySignal.app`,
+      description: "In-depth AI article covering strategy, tools, and techniques for every skill level.",
+      type: "article",
+      canonical: `/articles/${slug}`,
+    };
+  }
+
+  const toolDetailMatch = path.match(/^\/tools\/category\/(.+)$/);
+  if (toolDetailMatch) {
+    const category = formatSlugAsTitle(toolDetailMatch[1]);
+    return {
+      title: `Best ${category} AI Tools — Compare & Review | DailySignal.app`,
+      description: `Discover the best ${category.toLowerCase()} AI tools. Compare features, pricing, and reviews to find the perfect tool for your workflow.`,
+      canonical: path,
+    };
+  }
+
+  const toolSlugMatch = path.match(/^\/tools\/([^/]+)$/);
+  if (toolSlugMatch) {
+    const name = formatSlugAsTitle(toolSlugMatch[1]);
+    return {
+      title: `${name} — AI Tool Details & Review | DailySignal.app`,
+      description: `Learn about ${name}: features, pricing, difficulty level, and how it compares to similar AI tools. Read reviews and find alternatives.`,
+      canonical: path,
+    };
+  }
+
+  const promptDetailMatch = path.match(/^\/prompts\/(.+)$/);
+  if (promptDetailMatch) {
+    const name = formatSlugAsTitle(promptDetailMatch[1]);
+    return {
+      title: `${name} — AI Prompt Template | DailySignal.app`,
+      description: `Use this expert-crafted AI prompt template for ${name.toLowerCase()}. Copy with one click and get better results from ChatGPT, Claude, and Gemini.`,
+      canonical: path,
+    };
+  }
+
+  const learningMatch = path.match(/^\/learning\/(.+)$/);
+  if (learningMatch) {
+    const courseName = formatSlugAsTitle(learningMatch[1].split("/")[0]);
+    return {
+      title: `${courseName} — Free AI Course | DailySignal.app`,
+      description: `Take the ${courseName} course for free. Structured lessons, quizzes, and a certificate of completion.`,
+      canonical: path,
+    };
   }
 
   return pageMeta[path] || null;

@@ -1,5 +1,6 @@
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { queryClient, apiRequest } from "@/lib/queryClient";
+import { SEOHead } from "@/components/seo-head";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -306,6 +307,7 @@ export default function AdminPage() {
 
   return (
     <div className="space-y-6 max-w-6xl mx-auto" data-testid="admin-page">
+      <SEOHead title="Admin Panel — DailySignal.app" description="Manage users, monitor platform activity, and send notifications." canonicalPath="/admin" />
       <div>
         <h1 className="text-2xl font-bold" data-testid="text-admin-title">Admin Panel</h1>
         <p className="text-muted-foreground text-sm mt-1">Manage users and monitor platform activity</p>
