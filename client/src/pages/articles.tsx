@@ -596,6 +596,8 @@ function ArticleDetailPage({ slug }: { slug: string }) {
         description={article.description}
         keywords={article.keywords}
         canonicalPath={`/articles/${article.slug}`}
+        ogImage={article.ogImage}
+        ogType="article"
       />
       <Helmet>
         <script type="application/ld+json">{JSON.stringify(articleJsonLd)}</script>

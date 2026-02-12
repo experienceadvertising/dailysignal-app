@@ -16,7 +16,8 @@ export function SEOHead({ title, description, canonicalPath, ogType = "website",
   const baseUrl = typeof window !== "undefined" ? window.location.origin : "";
   const absoluteUrl = canonicalPath ? `${baseUrl}${canonicalPath}` : undefined;
   const defaultOgImage = "https://dailysignal.app/og-image.png";
-  const resolvedOgImage = ogImage || defaultOgImage;
+  const rawOgImage = ogImage || defaultOgImage;
+  const resolvedOgImage = rawOgImage.startsWith("http") ? rawOgImage : `${baseUrl || "https://dailysignal.app"}${rawOgImage}`;
 
   return (
     <Helmet>
