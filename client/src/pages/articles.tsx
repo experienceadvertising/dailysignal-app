@@ -21,9 +21,122 @@ interface Article {
   icon: any;
   content: string;
   keywords: string;
+  ogImage?: string;
 }
 
 const articles: Article[] = [
+  {
+    slug: "free-ai-courses-learn-artificial-intelligence-2025",
+    title: "Free AI Courses: Learn Artificial Intelligence from Beginner to Business Pro in 2025",
+    description: "Discover 3 comprehensive, completely free AI courses covering fundamentals, prompt engineering, and business automation. Earn certificates, master tools like ChatGPT, Claude, and Gemini, and start applying AI to your career today.",
+    category: "Featured",
+    level: "beginner",
+    readTime: "12 min read",
+    icon: GraduationCap,
+    keywords: "free AI courses, learn AI free, artificial intelligence courses 2025, free AI training, AI certification free, ChatGPT course free, prompt engineering course, AI for business free, learn machine learning free, AI education platform, free online AI classes, AI skills training, best free AI courses, AI beginner course, DailySignal courses",
+    ogImage: "/images/og-free-ai-courses.png",
+    content: `<h2>Why Learn AI in 2025 — And Why Free Matters</h2>
+<p>Artificial intelligence is no longer a niche skill for engineers and data scientists. In 2025, AI fluency is a career requirement across every industry — from marketing and healthcare to finance, education, and law. According to the World Economic Forum, over 75% of companies plan to adopt AI technologies by 2027, creating massive demand for AI-literate professionals at every level.</p>
+<p>The problem? Most quality AI education costs hundreds or thousands of dollars. Platforms charge $50-200/month for courses that quickly become outdated as the AI landscape shifts every few months. New models like GPT-4o, Claude 4, Gemini 2.5, and DeepSeek R1 arrive constantly, making last year's training materials obsolete.</p>
+<p><strong>DailySignal.app solves both problems.</strong> We offer three structured, comprehensive AI courses — completely free — with content that stays automatically updated to reflect the latest tools, models, and best practices. No credit card. No trial period. No catch.</p>
+
+<h2>What You Get: 3 Complete Courses, 19 Lessons, Certificates</h2>
+<p>Our curriculum is designed as a progressive learning path. You can start from zero knowledge and finish with practical AI automation skills for your business or career. Each course includes interactive quizzes to test your understanding and a certificate of completion you can share on LinkedIn or with your employer.</p>
+
+<h2>Course 1: AI Fundamentals for Everyone (Beginner)</h2>
+<p>This 6-lesson course is your starting point if you have never used AI tools or want to build a solid foundation. No technical background is required — everything is explained in plain language with real-world examples.</p>
+<p><strong>What you will learn:</strong></p>
+<ul>
+<li><strong>What AI actually is</strong> — Understand how large language models (LLMs) like GPT-4o, Claude, and Gemini work under the hood, without needing a computer science degree</li>
+<li><strong>Hands-on tool setup</strong> — Get started with free tiers of ChatGPT (now includes GPT-4o), Claude, Gemini, and Perplexity in under 10 minutes</li>
+<li><strong>Your first AI conversations</strong> — Learn the difference between prompts that get generic responses and prompts that get exactly what you need</li>
+<li><strong>AI ethics and limitations</strong> — Understand hallucinations, bias, privacy considerations, and when AI should (and shouldn't) be trusted</li>
+<li><strong>Real-world applications</strong> — See how people in marketing, healthcare, finance, education, and legal fields use AI daily</li>
+<li><strong>Building an AI habit</strong> — Develop a sustainable practice of integrating AI into your daily workflow</li>
+</ul>
+<p><strong>Time commitment:</strong> About 2 hours total. Most learners complete it in a single sitting.</p>
+
+<h2>Course 2: Prompt Engineering Mastery (Intermediate)</h2>
+<p>This is the course that transforms you from a casual AI user into someone who consistently gets exceptional results. With 7 in-depth lessons, it is the most comprehensive free prompt engineering course available anywhere online.</p>
+<p><strong>What you will learn:</strong></p>
+<ul>
+<li><strong>Prompt anatomy</strong> — Understand the five components of an effective prompt: role, context, task, format, and constraints</li>
+<li><strong>Advanced techniques</strong> — Master zero-shot, few-shot, chain-of-thought, and tree-of-thought prompting strategies with practical examples</li>
+<li><strong>Role-based prompting</strong> — Learn how to assign expert personas (financial analyst, copywriter, software architect) that dramatically improve output quality</li>
+<li><strong>Structured outputs</strong> — Get AI to return JSON, tables, formatted reports, and other structured data consistently</li>
+<li><strong>Model-specific strategies</strong> — Learn what works best with GPT-4o versus Claude 4 versus Gemini 2.5, including when to use reasoning models like o3 and DeepSeek R1</li>
+<li><strong>Debugging prompts</strong> — A systematic framework for diagnosing and fixing prompts that aren't delivering what you need</li>
+<li><strong>Building prompt libraries</strong> — Create reusable prompt templates that save hours of repetitive work</li>
+</ul>
+<p><strong>Time commitment:</strong> About 3.5 hours. Best completed over 2-3 sessions to practice between lessons.</p>
+
+<h2>Course 3: AI-Powered Business Automation (Advanced)</h2>
+<p>This course bridges the gap between knowing how to use AI and actually transforming how your team or organization works. It is designed for managers, entrepreneurs, and professionals who want measurable ROI from AI adoption.</p>
+<p><strong>What you will learn:</strong></p>
+<ul>
+<li><strong>Automation opportunity mapping</strong> — A proven framework for identifying which business processes will benefit most from AI, prioritized by impact and feasibility</li>
+<li><strong>Workflow design</strong> — Build multi-step AI workflows using modern tools like Zapier AI, Make, n8n, and custom API integrations</li>
+<li><strong>AI agents</strong> — Understand autonomous AI agents that can research, plan, and execute multi-step tasks with tools like AutoGPT, CrewAI, and custom agent frameworks</li>
+<li><strong>RAG systems</strong> — Learn Retrieval-Augmented Generation to connect AI to your company's proprietary data, documents, and knowledge bases</li>
+<li><strong>Integration patterns</strong> — Connect AI capabilities to your existing tech stack (CRM, project management, communication tools) through APIs</li>
+<li><strong>Measuring ROI</strong> — Calculate and communicate the business value of AI initiatives with frameworks used by leading consulting firms</li>
+</ul>
+<p><strong>Time commitment:</strong> About 3 hours. Best completed with your specific business use case in mind.</p>
+
+<h2>How Our Courses Stay Current (Automatically)</h2>
+<p>Most AI courses become outdated within months. Ours don't. DailySignal.app uses an AI-powered content refresh system that automatically reviews and updates every lesson weekly. When OpenAI releases a new model, when pricing changes, when new tools emerge — our content updates to reflect reality. You always learn what is current, not what was current six months ago.</p>
+<p>This means if you take our Prompt Engineering course today and revisit it in three months, the model comparisons, pricing references, and technique recommendations will all reflect the latest landscape. No other free AI education platform offers this.</p>
+
+<h2>What Makes DailySignal.app Different from Other Free AI Courses</h2>
+<p>There are many places to learn about AI online. Here is why serious learners choose DailySignal.app:</p>
+<ul>
+<li><strong>Truly free, forever</strong> — No freemium bait-and-switch. All 19 lessons, all quizzes, all certificates. Free.</li>
+<li><strong>Automatically updated content</strong> — AI-powered weekly refresh keeps every lesson current with the latest models and tools</li>
+<li><strong>Practical, not theoretical</strong> — Every lesson includes real prompts, real workflows, and real examples you can use immediately</li>
+<li><strong>Complete learning ecosystem</strong> — Courses are just the beginning. You also get access to 50+ ready-to-use prompt templates, a directory of 1,400+ curated AI tools, personalized daily tips, and breaking AI news from 5+ sources</li>
+<li><strong>Personalized experience</strong> — After onboarding, everything from your dashboard feed to tool recommendations is tailored to your industry, skill level, and goals</li>
+<li><strong>Certificates of completion</strong> — Earn verifiable certificates after passing course quizzes. Share them on LinkedIn or include in your resume</li>
+</ul>
+
+<h2>Beyond Courses: The Full DailySignal.app Platform</h2>
+<p>Completing our courses is just the first step. DailySignal.app is designed to be your daily AI companion:</p>
+<ul>
+<li><strong>AI Tool Directory</strong> — Browse 1,400+ AI tools including Y Combinator-backed startups, searchable by category, pricing, and use case. Updated daily.</li>
+<li><strong>Prompt Library</strong> — 50+ expert-crafted prompt templates organized by category and difficulty. Copy any prompt with one click and adapt it to your needs.</li>
+<li><strong>Personalized Feed</strong> — A scrollable feed of tips, strategies, workflows, and insights scored for relevance to your profile. New content every day.</li>
+<li><strong>AI News Aggregation</strong> — Breaking news from Hacker News, TechCrunch, The Verge, WIRED, Ars Technica, and industry-specific sources, all in one place.</li>
+<li><strong>Email Updates</strong> — Personalized newsletters delivered at your preferred frequency with the latest tools and tips for your industry.</li>
+</ul>
+
+<h2>Who Are These Courses For?</h2>
+<p>Our courses serve learners across every background and industry:</p>
+<ul>
+<li><strong>Career changers</strong> — Build AI skills to stand out in job applications and interviews</li>
+<li><strong>Marketing professionals</strong> — Master AI-powered content creation, audience analysis, and campaign optimization</li>
+<li><strong>Small business owners</strong> — Automate repetitive tasks and compete with larger companies using AI leverage</li>
+<li><strong>Healthcare workers</strong> — Learn to use AI for research summaries, patient communication, and administrative tasks</li>
+<li><strong>Educators and students</strong> — Understand AI tools and their ethical application in learning environments</li>
+<li><strong>Managers and executives</strong> — Build the knowledge to lead AI adoption in your organization with confidence</li>
+<li><strong>Developers</strong> — Level up from basic API calls to sophisticated prompt engineering and agent architectures</li>
+</ul>
+
+<h2>How to Get Started in 60 Seconds</h2>
+<ol>
+<li><strong>Create your free account</strong> — Sign up with your email or continue with Replit. Takes 15 seconds.</li>
+<li><strong>Complete the quick onboarding</strong> — Tell us your industry, experience level, and goals so we can personalize your experience. Takes 45 seconds.</li>
+<li><strong>Start your first course</strong> — Head to the Learning section and begin with AI Fundamentals. Your first lesson takes about 15 minutes.</li>
+<li><strong>Earn your certificate</strong> — Complete all lessons and pass the quizzes. Share your certificate with your network.</li>
+<li><strong>Keep growing</strong> — Use the prompt library, tool directory, and daily feed to continuously build your AI skills.</li>
+</ol>
+
+<h2>Frequently Asked Questions</h2>
+<p><strong>Are these courses really free?</strong><br/>Yes, completely free. All 3 courses, 19 lessons, quizzes, and certificates are available at no cost. We believe AI education should be accessible to everyone.</p>
+<p><strong>Do I need any technical background?</strong><br/>No. The beginner course starts from absolute zero. If you can use email and a web browser, you can learn AI with our courses.</p>
+<p><strong>How long does it take to complete all three courses?</strong><br/>About 8-9 hours total if you complete them back to back. Most learners spread this over 1-2 weeks, practicing between sessions.</p>
+<p><strong>Will I get a certificate?</strong><br/>Yes. Each course has a quiz. Pass it and you receive a certificate of completion with a unique serial number that you can share.</p>
+<p><strong>How often is the content updated?</strong><br/>Our AI-powered refresh system reviews every lesson weekly and updates outdated references automatically. Major rewrites happen quarterly.</p>
+<p><strong>What AI tools will I learn about?</strong><br/>ChatGPT (GPT-4o), Claude 4, Google Gemini 2.5, Perplexity, DeepSeek R1, Midjourney, DALL-E 3, Cursor, Replit Agent, and many more. Our tool directory tracks 1,400+ tools.</p>`,
+  },
   {
     slug: "getting-started-with-ai-complete-beginners-guide",
     title: "Getting Started with AI: A Complete Beginner's Guide",
