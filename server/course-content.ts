@@ -34,12 +34,12 @@ export const courseData: CourseData[] = [
     course: {
       title: "AI Fundamentals for Everyone",
       slug: "ai-fundamentals",
-      description: "A beginner-friendly introduction to artificial intelligence. Learn what AI is, how it works, and how to start using AI tools effectively in your daily work and life.",
+      description: "A beginner-friendly introduction to artificial intelligence in 2025. Learn what AI is, how modern models like GPT-4o, Claude, and Gemini work, and how to start using AI tools effectively in your daily work and life.",
       level: "beginner",
       category: "AI Basics",
       estimatedMinutes: 60,
       totalLessons: 6,
-      tags: ["artificial intelligence", "beginner", "chatgpt", "ai basics", "machine learning"],
+      tags: ["artificial intelligence", "beginner", "chatgpt", "claude", "gemini", "ai basics", "machine learning", "2025"],
       sortOrder: 1,
     },
     lessons: [
@@ -52,23 +52,23 @@ export const courseData: CourseData[] = [
 <p>Artificial Intelligence (AI) refers to computer systems designed to perform tasks that typically require human intelligence. These tasks include understanding language, recognizing patterns, making decisions, and generating creative content. AI is not a single technology but rather a broad field encompassing many different approaches and techniques.</p>
 
 <h3>A Brief History</h3>
-<p>The concept of AI dates back to the 1950s when computer scientist Alan Turing proposed the question, <em>"Can machines think?"</em> Since then, AI has evolved through several waves of progress. Early AI systems followed rigid rules programmed by humans. Modern AI, particularly since 2020, uses <strong>large language models</strong> (LLMs) trained on massive datasets to generate human-like text, images, and code.</p>
+<p>The concept of AI dates back to the 1950s when computer scientist Alan Turing proposed the question, <em>"Can machines think?"</em> Since then, AI has evolved through several waves of progress. Early AI systems followed rigid rules programmed by humans. Modern AI, particularly since 2022, uses <strong>large language models</strong> (LLMs) trained on massive datasets to generate human-like text, images, code, video, and audio. The pace of advancement has been extraordinary: capabilities that seemed years away in 2023 became mainstream by 2025.</p>
 
 <h3>How AI Differs from Traditional Software</h3>
 <p>Traditional software follows explicit instructions: <em>if this happens, do that</em>. AI systems, by contrast, learn patterns from data and make predictions or generate outputs based on those patterns. This fundamental difference is what makes AI both powerful and sometimes unpredictable.</p>
 
 <ul>
 <li><strong>Traditional software:</strong> A spell checker that matches words against a dictionary</li>
-<li><strong>AI-powered software:</strong> A writing assistant that understands context and suggests entire sentences</li>
+<li><strong>AI-powered software:</strong> A writing assistant that understands context, suggests entire paragraphs, and adapts to your writing style</li>
 <li><strong>Traditional software:</strong> A calculator that performs exact mathematical operations</li>
-<li><strong>AI-powered software:</strong> A system that predicts sales trends based on historical data</li>
+<li><strong>AI-powered software:</strong> An AI agent that analyzes your business data, spots trends, and recommends strategic actions</li>
 </ul>
 
 <h3>AI in Everyday Life</h3>
-<p>You already interact with AI more than you might realize. When your email app filters spam, when Netflix recommends a show, when your phone unlocks with your face, or when Google Maps finds the fastest route, AI is working behind the scenes. Understanding these systems empowers you to use them more effectively.</p>
+<p>You already interact with AI more than you might realize. When your email app filters spam, when Netflix recommends a show, when your phone unlocks with your face, when Google Maps finds the fastest route, or when your phone auto-generates a reply to a text message, AI is working behind the scenes. In 2025, AI is also powering real-time language translation, autonomous vehicle features, medical image analysis, and personalized education.</p>
 
 <h3>Why Learn About AI Now?</h3>
-<p>The release of tools like ChatGPT, Claude, and Midjourney has made AI accessible to everyone, not just engineers and data scientists. Professionals across every industry are using AI to write faster, analyze data, automate repetitive tasks, and make better decisions. Learning to work with AI is rapidly becoming as fundamental as learning to use a spreadsheet.</p>
+<p>The release of tools like ChatGPT, Claude, Gemini, and Midjourney has made AI accessible to everyone, not just engineers and data scientists. By 2025, AI is embedded into the tools billions of people use daily: Microsoft 365 Copilot, Google Workspace with Gemini, Adobe Creative Suite with Firefly, and countless specialized applications. Professionals across every industry are using AI to write faster, analyze data, automate repetitive tasks, generate images and video, write and debug code, and make better decisions. Learning to work with AI is now as fundamental as learning to use email or a spreadsheet.</p>
 
 <p>In the coming lessons, you will learn exactly how these AI systems work under the hood, explore the different categories of AI tools available, and begin using them hands-on to accomplish real tasks.</p>`,
       },
@@ -81,22 +81,25 @@ export const courseData: CourseData[] = [
 <p>To use AI effectively, it helps to understand the basics of how AI models work. You do not need a computer science degree, but knowing the core concepts will help you get better results and understand why AI sometimes makes mistakes.</p>
 
 <h3>Training: How AI Learns</h3>
-<p>Modern AI models like GPT-4, Claude, and Gemini are trained on enormous datasets containing text from books, websites, articles, and code repositories. During training, the model learns statistical patterns in language: which words tend to follow other words, how sentences are structured, and how ideas relate to each other. Think of it as the model building an incredibly detailed map of human language and knowledge.</p>
+<p>Modern AI models like GPT-4o, Claude 4, and Gemini 2.5 are trained on enormous datasets containing text from books, websites, articles, and code repositories. During training, the model learns statistical patterns in language: which words tend to follow other words, how sentences are structured, and how ideas relate to each other. Think of it as the model building an incredibly detailed map of human language and knowledge. The latest models are also trained on images, audio, and video, making them truly <strong>multimodal</strong>: they can see, hear, and read.</p>
 
 <h3>Tokens and Predictions</h3>
 <p>AI models process text as <strong>tokens</strong>, which are chunks of words or characters. When you type a prompt, the model breaks your input into tokens and then predicts the most likely next token, one at a time. This is why AI can sometimes produce confident-sounding but incorrect information; it is optimizing for what <em>sounds right</em> based on patterns, not verifying facts against a database.</p>
 
 <ul>
 <li><strong>Temperature:</strong> Controls how creative or predictable the output is. Low temperature produces safe, expected answers; high temperature produces more varied, creative responses.</li>
-<li><strong>Context window:</strong> The amount of text the model can consider at once. Larger context windows allow for longer conversations and documents.</li>
-<li><strong>Parameters:</strong> The billions of learned values inside the model that encode its understanding of language. More parameters generally means more capable models.</li>
+<li><strong>Context window:</strong> The amount of text the model can consider at once. In 2025, leading models support windows of 128K to over 1 million tokens, enabling analysis of entire books, codebases, or lengthy document collections in a single conversation.</li>
+<li><strong>Parameters:</strong> The billions of learned values inside the model that encode its understanding of language. More parameters generally means more capable models, though architecture innovations have made smaller models surprisingly competitive.</li>
 </ul>
+
+<h3>Reasoning Models</h3>
+<p>A major breakthrough in 2024-2025 was the emergence of <strong>reasoning models</strong> like OpenAI's o1 and o3, and DeepSeek R1. These models are trained to "think" through problems step by step before producing an answer, dramatically improving performance on math, science, coding, and complex logic tasks. They take longer to respond but produce significantly more accurate results on difficult problems.</p>
 
 <h3>The Role of Prompts</h3>
 <p>Your prompt is the steering wheel. The model has vast knowledge, but your prompt determines which knowledge gets activated and how the output is shaped. A vague prompt produces vague results. A specific, well-structured prompt produces focused, useful output. This is why <strong>prompt engineering</strong> has become a valuable skill.</p>
 
 <h3>Understanding Limitations</h3>
-<p>AI models do not actually <em>understand</em> information the way humans do. They recognize and reproduce patterns. This means they can occasionally generate plausible-sounding but factually incorrect information, a phenomenon called <strong>hallucination</strong>. Always verify important facts and treat AI output as a starting point, not the final word.</p>
+<p>AI models do not actually <em>understand</em> information the way humans do. They recognize and reproduce patterns. This means they can occasionally generate plausible-sounding but factually incorrect information, a phenomenon called <strong>hallucination</strong>. Always verify important facts and treat AI output as a starting point, not the final word. Grounding techniques like retrieval-augmented generation (RAG) and web search integration are reducing hallucinations, but they have not eliminated the problem entirely.</p>
 
 <p>With this foundational understanding, you are equipped to make smarter decisions about when and how to use AI tools. The next lesson explores the landscape of AI tools available to you today.</p>`,
       },
@@ -105,63 +108,75 @@ export const courseData: CourseData[] = [
         slug: "types-of-ai-tools",
         sortOrder: 3,
         estimatedMinutes: 10,
-        contentHtml: `<h2>The AI Tool Landscape</h2>
+        contentHtml: `<h2>The AI Tool Landscape in 2025</h2>
 <p>The AI ecosystem has exploded with tools designed for specific tasks and workflows. Understanding the categories of AI tools helps you choose the right tool for each job rather than trying to force one tool to do everything.</p>
 
 <h3>Text Generation and Chat</h3>
-<p>These are the most widely used AI tools. They understand natural language prompts and generate text responses. They excel at writing, summarizing, brainstorming, analysis, and conversation.</p>
+<p>These are the most widely used AI tools. They understand natural language prompts and generate text responses. They excel at writing, summarizing, brainstorming, analysis, coding, and conversation.</p>
 <ul>
-<li><strong>ChatGPT (OpenAI):</strong> The most popular general-purpose AI assistant, strong at writing, coding, and analysis</li>
-<li><strong>Claude (Anthropic):</strong> Known for thoughtful, nuanced responses and handling long documents</li>
-<li><strong>Gemini (Google):</strong> Integrated with Google services, strong at research and multimodal tasks</li>
+<li><strong>ChatGPT (OpenAI):</strong> The most popular AI assistant, powered by GPT-4o. Includes web browsing, image generation with DALL-E, code execution, file analysis, and a growing ecosystem of plugins and GPTs.</li>
+<li><strong>Claude (Anthropic):</strong> Known for thoughtful, nuanced responses, exceptional at analyzing long documents (200K+ token context), coding, and careful reasoning. Claude 4 is widely regarded as a top-tier model for professional work.</li>
+<li><strong>Gemini (Google):</strong> Deeply integrated with Google services (Search, Docs, Gmail, YouTube). Strong at research, multimodal tasks, and real-time information.</li>
+<li><strong>Perplexity:</strong> An AI-powered search engine that provides sourced, cited answers by searching the web in real time.</li>
 </ul>
 
-<h3>Image Generation</h3>
-<p>AI image generators create visuals from text descriptions. They are used for marketing materials, concept art, product mockups, and social media content.</p>
+<h3>Image and Video Generation</h3>
+<p>AI generators create visuals and video from text descriptions. They are used for marketing materials, concept art, product mockups, social media content, and filmmaking.</p>
 <ul>
-<li><strong>Midjourney:</strong> Produces highly artistic, stylized images</li>
-<li><strong>DALL-E (OpenAI):</strong> Versatile image generation integrated with ChatGPT</li>
-<li><strong>Stable Diffusion:</strong> Open-source option that can run locally on your own hardware</li>
+<li><strong>Midjourney:</strong> Produces highly artistic, stylized images with exceptional aesthetics (v6 and beyond)</li>
+<li><strong>DALL-E 3 (OpenAI):</strong> Integrated directly into ChatGPT for seamless text-to-image workflows</li>
+<li><strong>Flux (Black Forest Labs):</strong> High-quality open-source image model gaining rapid adoption</li>
+<li><strong>Sora (OpenAI) and Kling (Kuaishou):</strong> AI video generation from text prompts, producing realistic multi-second clips</li>
+<li><strong>Runway Gen-3:</strong> Professional-grade AI video editing and generation for filmmakers and creators</li>
 </ul>
 
-<h3>Code Assistants</h3>
-<p>AI coding tools help developers write, debug, and understand code faster. Even non-developers can use them to build simple applications and automate tasks.</p>
+<h3>Code Assistants and AI Agents</h3>
+<p>AI coding tools help developers write, debug, and understand code faster. In 2025, AI agents can build entire applications from natural language descriptions.</p>
 <ul>
-<li><strong>GitHub Copilot:</strong> Suggests code in real-time as you type in your editor</li>
-<li><strong>Cursor:</strong> An AI-native code editor built around AI assistance</li>
-<li><strong>Replit AI:</strong> Build complete applications through conversation</li>
+<li><strong>GitHub Copilot:</strong> Suggests code in real-time as you type in your editor, now with agent capabilities for multi-file tasks</li>
+<li><strong>Cursor:</strong> An AI-native code editor built around AI assistance, widely adopted by professional developers</li>
+<li><strong>Replit Agent:</strong> Build complete full-stack applications through conversation, with automatic deployment</li>
+<li><strong>Claude Code and Codex CLI:</strong> Terminal-based AI coding agents that can navigate codebases and make changes autonomously</li>
 </ul>
 
 <h3>Specialized AI Tools</h3>
 <p>Beyond the major categories, specialized AI tools target specific workflows:</p>
 <ul>
-<li><strong>Transcription and audio:</strong> Otter.ai, Whisper for converting speech to text</li>
-<li><strong>Video generation:</strong> Runway, Pika Labs for creating and editing video</li>
-<li><strong>Research:</strong> Perplexity, Elicit for finding and synthesizing information</li>
-<li><strong>Design:</strong> Canva AI, Figma AI for graphic design and UI work</li>
+<li><strong>Audio and music:</strong> ElevenLabs for voice cloning and text-to-speech, Suno and Udio for AI music generation, Whisper for transcription</li>
+<li><strong>Research:</strong> Perplexity, Elicit, and Consensus for finding and synthesizing scientific information</li>
+<li><strong>Design:</strong> Canva Magic Studio, Figma AI, and Adobe Firefly for graphic design and UI work</li>
+<li><strong>Productivity:</strong> Notion AI, Otter.ai, and Granola for meeting notes, project management, and knowledge work</li>
+<li><strong>Business:</strong> Microsoft 365 Copilot, Google Workspace Gemini for enterprise productivity</li>
 </ul>
 
 <h3>Choosing the Right Tool</h3>
-<p>The best approach is to have a small toolkit of 3 to 5 tools you know well rather than superficial knowledge of dozens. Start with one general-purpose chat tool, add specialized tools as your needs become clear, and always evaluate whether a tool genuinely saves time versus creating new complexity.</p>`,
+<p>The best approach is to have a small toolkit of 3 to 5 tools you know well rather than superficial knowledge of dozens. Start with one general-purpose chat tool (ChatGPT, Claude, or Gemini), add specialized tools as your needs become clear, and always evaluate whether a tool genuinely saves time versus creating new complexity. Many AI tools now offer free tiers that are remarkably capable.</p>`,
       },
       {
-        title: "Getting Started with ChatGPT",
-        slug: "getting-started-chatgpt",
+        title: "Getting Started with AI Assistants",
+        slug: "getting-started-ai-assistants",
         sortOrder: 4,
         estimatedMinutes: 10,
-        contentHtml: `<h2>Your First Steps with ChatGPT</h2>
-<p>ChatGPT is the most accessible entry point into the world of AI tools. This lesson walks you through setting up your account, understanding the interface, and writing your first effective prompts.</p>
+        contentHtml: `<h2>Your First Steps with AI Assistants</h2>
+<p>AI assistants like ChatGPT, Claude, and Gemini are the most accessible entry point into the world of AI tools. This lesson walks you through setting up, understanding the interface, and writing your first effective prompts.</p>
 
-<h3>Setting Up</h3>
-<p>Visit <strong>chat.openai.com</strong> and create a free account. The free tier gives you access to GPT-3.5, which is capable for most tasks. The paid plan (ChatGPT Plus) unlocks GPT-4, which is significantly more capable for complex reasoning, coding, and creative tasks. For learning purposes, the free tier is a great starting point.</p>
+<h3>Choosing Your Starting Point</h3>
+<p>All three major AI assistants offer generous free access:</p>
+<ul>
+<li><strong>ChatGPT (chat.openai.com):</strong> Free access includes GPT-4o (the flagship model), image generation, web browsing, file uploads, and voice conversations. The paid Plus plan ($20/month) adds higher usage limits, the o3 reasoning model, and early access to new features.</li>
+<li><strong>Claude (claude.ai):</strong> Free access to Claude 4 Sonnet, one of the most capable models available. The Pro plan ($20/month) adds Claude 4 Opus and higher usage limits. Excels at long documents, nuanced analysis, and coding.</li>
+<li><strong>Gemini (gemini.google.com):</strong> Free access to Gemini 2.5, with deep integration into Google services. Particularly strong if you already use Google Workspace.</li>
+</ul>
+<p>For learning purposes, any of these free tiers provides world-class AI capability. Try all three to see which best fits your thinking style and workflow.</p>
 
 <h3>Understanding the Interface</h3>
-<p>The ChatGPT interface is straightforward: a text input at the bottom and a conversation display above. Each conversation maintains context, meaning the AI remembers what you discussed earlier in the same chat. You can start new conversations for unrelated topics to keep context clean.</p>
+<p>Modern AI assistants share a similar interface: a text input at the bottom and a conversation display above. Key features to know:</p>
 <ul>
-<li><strong>System prompt:</strong> Some interfaces let you set instructions that persist throughout the conversation</li>
-<li><strong>Conversation history:</strong> The AI considers all previous messages when generating responses</li>
-<li><strong>Regenerate:</strong> If you do not like a response, you can regenerate it for a different version</li>
-<li><strong>Edit and resubmit:</strong> You can edit previous messages to steer the conversation differently</li>
+<li><strong>Conversation context:</strong> The AI remembers everything discussed in the current conversation. Start new conversations for unrelated topics to keep context clean.</li>
+<li><strong>File uploads:</strong> You can attach documents, images, spreadsheets, and code files for the AI to analyze</li>
+<li><strong>Voice mode:</strong> ChatGPT and Gemini offer real-time voice conversations, letting you talk to AI naturally</li>
+<li><strong>Web browsing:</strong> Most assistants can search the web for current information when needed</li>
+<li><strong>Image generation:</strong> ChatGPT can generate images directly; others integrate with image tools</li>
 </ul>
 
 <h3>Writing Your First Prompts</h3>
@@ -171,17 +186,17 @@ export const courseData: CourseData[] = [
 <p>The strong prompt specifies your context, the number of items you want, constraints, and the format of the response. This dramatically improves the output quality.</p>
 
 <h3>Practical Exercises to Try</h3>
-<p>Here are five practical tasks to complete right now:</p>
+<p>Here are five practical tasks to complete right now with any AI assistant:</p>
 <ul>
-<li>Ask ChatGPT to summarize a long article by pasting the text and saying "Summarize this in 3 bullet points"</li>
+<li>Upload a long article or PDF and ask the AI to summarize it in 3 bullet points</li>
 <li>Request a professional email draft by describing the situation and desired tone</li>
-<li>Have it explain a concept you find confusing, then ask follow-up questions</li>
-<li>Ask it to create a weekly meal plan with your dietary preferences</li>
-<li>Paste a piece of your own writing and ask for constructive feedback</li>
+<li>Have it explain a concept you find confusing, then ask follow-up questions until it clicks</li>
+<li>Paste a piece of your own writing and ask for constructive feedback on clarity and persuasiveness</li>
+<li>Describe a problem you are facing at work and ask for a structured action plan with timeline</li>
 </ul>
 
 <h3>Building Good Habits</h3>
-<p>The most productive AI users develop a habit of asking themselves: <em>"Could AI help me with this task?"</em> Not every task benefits from AI, but with practice you will quickly identify the situations where AI saves significant time and improves quality.</p>`,
+<p>The most productive AI users develop a habit of asking themselves: <em>"Could AI help me with this task?"</em> Not every task benefits from AI, but with practice you will quickly identify the situations where AI saves significant time and improves quality. The key is iteration: if the first response is not quite right, refine your prompt rather than starting over.</p>`,
       },
       {
         title: "AI Ethics & Limitations",
@@ -192,30 +207,38 @@ export const courseData: CourseData[] = [
 <p>As AI becomes more powerful and widespread, understanding its ethical implications and limitations is essential. Being an informed AI user means knowing not just what AI <em>can</em> do, but what it <em>should</em> do and where it falls short.</p>
 
 <h3>Bias in AI Systems</h3>
-<p>AI models learn from human-generated data, which means they can inherit and amplify existing biases. If training data contains gender stereotypes, racial biases, or cultural assumptions, the AI may reproduce them. This is particularly concerning in high-stakes applications like hiring, lending, and criminal justice.</p>
+<p>AI models learn from human-generated data, which means they can inherit and amplify existing biases. If training data contains gender stereotypes, racial biases, or cultural assumptions, the AI may reproduce them. This is particularly concerning in high-stakes applications like hiring, lending, healthcare, and criminal justice.</p>
 <ul>
 <li>Always review AI outputs for potential bias, especially in sensitive contexts</li>
 <li>Use diverse perspectives when evaluating AI-generated content</li>
 <li>Be cautious about using AI for decisions that significantly impact people's lives</li>
+<li>Recognize that AI models trained primarily on English-language data may not represent all cultures equally</li>
 </ul>
 
 <h3>Hallucinations and Misinformation</h3>
-<p>AI models can generate convincing but entirely fabricated information. They might cite nonexistent research papers, invent statistics, or present false information with complete confidence. This is called <strong>hallucination</strong> and it is a fundamental limitation of current AI technology.</p>
-<p><strong>Practical guideline:</strong> Treat AI-generated facts, statistics, and citations as unverified until you confirm them through reliable sources. AI is excellent for generating ideas and drafts, but human verification remains essential for accuracy.</p>
+<p>AI models can generate convincing but entirely fabricated information. They might cite nonexistent research papers, invent statistics, or present false information with complete confidence. This is called <strong>hallucination</strong> and it remains a fundamental limitation of current AI technology, even in the most advanced models of 2025.</p>
+<p><strong>Practical guideline:</strong> Treat AI-generated facts, statistics, and citations as unverified until you confirm them through reliable sources. AI is excellent for generating ideas, drafts, and analysis frameworks, but human verification remains essential for accuracy. Tools like Perplexity that provide source citations help, but even cited sources should be spot-checked.</p>
 
 <h3>Privacy and Data Security</h3>
-<p>When you type information into an AI tool, that data may be used to train future models or stored on the company's servers. Never input confidential business data, personal information about others, trade secrets, or sensitive financial data into public AI tools without understanding the provider's data policies.</p>
+<p>When you type information into an AI tool, that data may be used to train future models or stored on the company's servers. In 2025, most major providers offer data privacy options, but you need to understand the policies:</p>
 <ul>
-<li>Read the privacy policy of any AI tool before entering sensitive information</li>
-<li>Use enterprise versions of AI tools for business-critical data</li>
-<li>Anonymize data before using it in AI prompts when possible</li>
+<li>ChatGPT, Claude, and Gemini all offer settings to opt out of training data usage</li>
+<li>Enterprise versions provide stronger data protections and compliance certifications</li>
+<li>Never input highly confidential business data, personal information about others, trade secrets, or sensitive financial data into public AI tools without understanding the provider's data policies</li>
+<li>Consider using locally-hosted open-source models (like Llama or Mistral) for the most sensitive data</li>
 </ul>
 
-<h3>Intellectual Property Concerns</h3>
-<p>The legal landscape around AI-generated content is evolving rapidly. Questions about who owns AI-generated text, images, and code remain largely unresolved. If you use AI to create content for commercial purposes, understand that copyright protections may not apply to purely AI-generated work, and that AI might generate content similar to copyrighted material it was trained on.</p>
+<h3>Intellectual Property and Copyright</h3>
+<p>The legal landscape around AI-generated content continues to evolve rapidly. Key considerations as of 2025:</p>
+<ul>
+<li>AI-generated content without significant human creative input generally does not receive copyright protection in most jurisdictions</li>
+<li>Multiple lawsuits regarding AI training data are working through courts, with early settlements shaping the landscape</li>
+<li>Best practice: use AI as a co-creator and add substantial human editing, judgment, and creative direction to any commercial content</li>
+<li>Always disclose AI involvement when transparency is expected or required by your organization's policies</li>
+</ul>
 
 <h3>The Human Element</h3>
-<p>AI is a tool that augments human capability, not a replacement for human judgment, creativity, and empathy. The most effective approach is <strong>human-in-the-loop</strong>: let AI handle first drafts, data processing, and repetitive tasks while humans provide direction, quality control, ethical oversight, and the creative vision that makes work meaningful.</p>
+<p>AI is a tool that augments human capability, not a replacement for human judgment, creativity, and empathy. The most effective approach is <strong>human-in-the-loop</strong>: let AI handle first drafts, data processing, and repetitive tasks while humans provide direction, quality control, ethical oversight, and the creative vision that makes work meaningful. The professionals thriving with AI are those who see it as a powerful collaborator, not a replacement.</p>
 
 <p>Being aware of these limitations does not diminish the value of AI. Rather, it helps you use AI tools more wisely, producing better outcomes while avoiding potential pitfalls.</p>`,
       },
@@ -228,7 +251,7 @@ export const courseData: CourseData[] = [
 <p>Now that you understand what AI is, how it works, and its limitations, it is time to build your first end-to-end AI workflow. A workflow is a repeatable sequence of steps that combines AI tools to accomplish a real task more efficiently.</p>
 
 <h3>Step 1: Identify a Repetitive Task</h3>
-<p>Look at your weekly routine and find a task that you perform regularly, takes significant time, and follows a somewhat predictable pattern. Good candidates include writing status reports, researching topics, creating social media content, summarizing meeting notes, or drafting emails.</p>
+<p>Look at your weekly routine and find a task that you perform regularly, takes significant time, and follows a somewhat predictable pattern. Good candidates include writing status reports, researching topics, creating social media content, summarizing meeting notes, drafting emails, analyzing data, or preparing presentations.</p>
 
 <h3>Step 2: Break It Into Steps</h3>
 <p>Decompose the task into discrete steps. For example, if you chose "creating a weekly social media plan":</p>
@@ -236,29 +259,31 @@ export const courseData: CourseData[] = [
 <li><strong>Research:</strong> Find trending topics in your industry</li>
 <li><strong>Ideate:</strong> Generate post ideas for each platform</li>
 <li><strong>Draft:</strong> Write the actual post copy</li>
+<li><strong>Visual:</strong> Create or source accompanying images</li>
 <li><strong>Review:</strong> Edit for tone, accuracy, and brand voice</li>
 <li><strong>Schedule:</strong> Organize posts into a publishing calendar</li>
 </ul>
 
 <h3>Step 3: Assign AI to Each Step</h3>
-<p>Decide which steps benefit from AI assistance and which require human input. Using our example:</p>
+<p>Decide which steps benefit from AI assistance and which require human input:</p>
 <ul>
-<li><strong>Research (AI-assisted):</strong> Ask ChatGPT to identify trending topics and summarize recent industry news</li>
-<li><strong>Ideate (AI-generated):</strong> Prompt AI to generate 10 post ideas with hooks for each platform</li>
+<li><strong>Research (AI-assisted):</strong> Use Perplexity or ChatGPT with web browsing to identify trending topics and summarize recent industry news</li>
+<li><strong>Ideate (AI-generated):</strong> Prompt Claude or ChatGPT to generate 10 post ideas with hooks for each platform</li>
 <li><strong>Draft (AI-generated):</strong> Have AI write first drafts based on your chosen ideas</li>
+<li><strong>Visual (AI-assisted):</strong> Use DALL-E, Midjourney, or Canva AI to create on-brand images</li>
 <li><strong>Review (Human):</strong> Edit each post for accuracy, add personal insights, and ensure brand consistency</li>
 <li><strong>Schedule (Human):</strong> Place posts into your scheduling tool with final approval</li>
 </ul>
 
 <h3>Step 4: Create Reusable Prompt Templates</h3>
-<p>For each AI-assisted step, write a detailed prompt that you can reuse each week. Save these prompts in a document. A good template includes your role context, the specific task, format requirements, and quality criteria. For example:</p>
-<p><code>You are a social media strategist for a [your industry] company. Generate 5 LinkedIn post ideas about [topic]. Each idea should include a hook (first line), 3 key points, and a call to action. Tone: professional but conversational.</code></p>
+<p>For each AI-assisted step, write a detailed prompt that you can reuse each week. Save these prompts in a document or use custom instructions features (ChatGPT Custom GPTs, Claude Projects). A good template includes your role context, the specific task, format requirements, and quality criteria. For example:</p>
+<p><code>You are a social media strategist for a [your industry] company. Generate 5 LinkedIn post ideas about [topic]. Each idea should include a hook (first line), 3 key points, and a call to action. Tone: professional but conversational. Reference current trends where relevant.</code></p>
 
 <h3>Step 5: Iterate and Improve</h3>
-<p>After running your workflow a few times, you will notice which prompts need refinement, which steps could be further automated, and where human input adds the most value. Refine your templates based on what produces the best results. A good workflow improves every time you run it.</p>
+<p>After running your workflow a few times, you will notice which prompts need refinement, which steps could be further automated, and where human input adds the most value. Refine your templates based on what produces the best results. Consider connecting tools through automation platforms like Zapier or Make to reduce manual handoffs between steps.</p>
 
 <h3>Measuring Your Results</h3>
-<p>Track two metrics: <strong>time saved</strong> (how long the task took before versus after AI) and <strong>quality</strong> (is the output as good or better than before?). Most people find they save 40 to 70 percent of the time on tasks suited to AI assistance while maintaining or improving quality.</p>
+<p>Track two metrics: <strong>time saved</strong> (how long the task took before versus after AI) and <strong>quality</strong> (is the output as good or better than before?). Most people find they save 50 to 80 percent of the time on tasks suited to AI assistance while maintaining or improving quality. The key is to reinvest that saved time into higher-value work that requires uniquely human skills: strategy, relationship building, creativity, and judgment.</p>
 
 <p>Congratulations on completing this course. You now have the knowledge and practical skills to start integrating AI into your daily work. The key is to start small, build confidence, and gradually expand your use of AI tools.</p>`,
       },
@@ -300,19 +325,19 @@ export const courseData: CourseData[] = [
             correctIndex: 1,
           },
           {
-            question: "What is the primary difference between traditional software and AI-powered software?",
+            question: "What are 'reasoning models' like OpenAI's o1 and o3 designed to do?",
             options: [
-              "AI software is always more accurate than traditional software",
-              "Traditional software follows explicit rules while AI learns patterns from data",
-              "AI software requires an internet connection while traditional software does not",
-              "Traditional software cannot process text input"
+              "Generate images from text descriptions",
+              "Think through problems step by step before producing an answer, improving accuracy on complex tasks",
+              "Translate between languages faster than standard models",
+              "Search the internet for real-time information"
             ],
             correctIndex: 1,
           },
         ],
       },
       {
-        lessonSlug: "getting-started-chatgpt",
+        lessonSlug: "getting-started-ai-assistants",
         title: "Quiz: Using AI Tools",
         passingScore: 70,
         questions: [
@@ -330,7 +355,7 @@ export const courseData: CourseData[] = [
             question: "What type of AI tool would you use to create a logo concept from a text description?",
             options: [
               "A text generation tool like ChatGPT",
-              "An image generation tool like Midjourney or DALL-E",
+              "An image generation tool like Midjourney, DALL-E, or Flux",
               "A code assistant like GitHub Copilot",
               "A transcription tool like Otter.ai"
             ],
@@ -347,12 +372,12 @@ export const courseData: CourseData[] = [
             correctIndex: 1,
           },
           {
-            question: "What happens when you start a new conversation in ChatGPT?",
+            question: "What feature do modern AI assistants offer for analyzing documents?",
             options: [
-              "The AI retains all context from your previous conversations",
-              "The AI starts fresh with no context from previous conversations",
-              "Your previous conversations are deleted permanently",
-              "The AI automatically upgrades to a more powerful model"
+              "They can only read plain text pasted into the chat",
+              "File upload capabilities allowing analysis of PDFs, spreadsheets, images, and code files",
+              "They require documents to be converted to a special AI format first",
+              "Document analysis is only available on enterprise plans"
             ],
             correctIndex: 1,
           },
@@ -386,7 +411,7 @@ export const courseData: CourseData[] = [
           {
             question: "What is the first step in building an AI workflow?",
             options: [
-              "Purchase the most expensive AI tool available",
+              "Sign up for every AI tool available",
               "Learn a programming language",
               "Identify a repetitive task that follows a predictable pattern",
               "Create an account on every AI platform"
@@ -421,12 +446,12 @@ export const courseData: CourseData[] = [
     course: {
       title: "Prompt Engineering Mastery",
       slug: "prompt-engineering",
-      description: "Master the art and science of crafting effective prompts for AI models. Learn advanced techniques including zero-shot, few-shot, chain-of-thought, and role-based prompting to get consistently superior results.",
+      description: "Master the art and science of crafting effective prompts for AI models. Learn advanced techniques including zero-shot, few-shot, chain-of-thought, and role-based prompting to get consistently superior results from GPT-4o, Claude, Gemini, and other leading models.",
       level: "intermediate",
       category: "Prompt Engineering",
       estimatedMinutes: 90,
       totalLessons: 7,
-      tags: ["prompt engineering", "chatgpt", "llm", "intermediate", "ai techniques"],
+      tags: ["prompt engineering", "chatgpt", "claude", "llm", "intermediate", "ai techniques", "2025"],
       sortOrder: 2,
     },
     lessons: [
@@ -452,11 +477,20 @@ export const courseData: CourseData[] = [
 <p>Prompts exist on a spectrum from vague to highly specific. The more specific your prompt, the more predictable and useful the output. Consider this progression:</p>
 <p><em>Level 1:</em> "Write about productivity."</p>
 <p><em>Level 2:</em> "Write a blog post about productivity tips for remote workers."</p>
-<p><em>Level 3:</em> "Write a 500-word blog post with 5 actionable productivity tips for remote software developers who struggle with focus during afternoon hours. Use a conversational tone and include one specific tool recommendation per tip."</p>
+<p><em>Level 3:</em> "Write a 500-word blog post with 5 actionable productivity tips for remote software developers who struggle with focus during afternoon hours. Use a conversational tone and include one specific tool recommendation per tip. Format as an introduction paragraph followed by numbered tips with bold headings."</p>
 <p>Each level adds context, constraints, and format guidance that dramatically improves the output quality.</p>
 
 <h3>Understanding Model Behavior</h3>
 <p>AI models are trained to be helpful and will try to satisfy your request even when it is ambiguous. This means a vague prompt will produce a generic response, not an error message. The model fills in the gaps with assumptions. Your job as a prompt engineer is to eliminate ambiguity so the model's assumptions align with your intentions.</p>
+
+<h3>Model-Specific Considerations</h3>
+<p>Different models have different strengths. In 2025, adapting your prompting approach to the model you are using produces meaningfully better results:</p>
+<ul>
+<li><strong>GPT-4o:</strong> Responds well to structured prompts, excellent at following complex multi-step instructions, strong at creative writing and coding</li>
+<li><strong>Claude 4:</strong> Excels with detailed context and nuanced instructions, particularly strong at analysis and reasoning, handles very long inputs well</li>
+<li><strong>Gemini 2.5:</strong> Strong at tasks involving real-world knowledge and multimodal inputs, works well with concise instructions</li>
+<li><strong>Reasoning models (o3, DeepSeek R1):</strong> Best for complex logic and math; give them the problem and let them reason rather than prescribing steps</li>
+</ul>
 
 <h3>The Iterative Mindset</h3>
 <p>Expert prompt engineers rarely get perfect results on the first try. Instead, they adopt an iterative approach: write a prompt, evaluate the output, identify gaps, refine the prompt, and repeat. Each iteration teaches you something about how the model interprets your instructions. Over time, you build intuition for what works, but even experts continue to iterate.</p>
@@ -510,7 +544,7 @@ export const courseData: CourseData[] = [
 <p>Chain-of-thought (CoT) prompting is a technique that significantly improves AI performance on complex reasoning tasks by asking the model to show its work. Instead of jumping directly to an answer, the model breaks the problem into intermediate steps, leading to more accurate and transparent results.</p>
 
 <h3>Why Chain-of-Thought Works</h3>
-<p>When you ask a complex question directly, the model must compress all reasoning into generating the final answer token by token. By explicitly requesting step-by-step reasoning, you give the model space to work through the logic, catch potential errors, and build toward a well-reasoned conclusion. Research from Google has shown this technique can improve accuracy by 20 to 40 percent on math and logic problems.</p>
+<p>When you ask a complex question directly, the model must compress all reasoning into generating the final answer token by token. By explicitly requesting step-by-step reasoning, you give the model space to work through the logic, catch potential errors, and build toward a well-reasoned conclusion. Research has shown this technique can improve accuracy by 20 to 40 percent on math and logic problems. This principle is so effective that it inspired the creation of dedicated reasoning models like o1, o3, and DeepSeek R1, which automate chain-of-thought internally.</p>
 
 <h3>Simple Chain-of-Thought</h3>
 <p>The simplest form is to append "Think step by step" or "Explain your reasoning" to your prompt. This alone often improves results dramatically.</p>
@@ -533,7 +567,11 @@ export const courseData: CourseData[] = [
 <li><strong>Decision analysis:</strong> Evaluating options with multiple criteria</li>
 <li><strong>Debugging:</strong> Tracing through code or process flows to find errors</li>
 <li><strong>Complex writing:</strong> Planning structure before generating content</li>
+<li><strong>Research synthesis:</strong> Combining information from multiple sources into a coherent analysis</li>
 </ul>
+
+<h3>CoT vs. Reasoning Models</h3>
+<p>In 2025, you have a choice: use CoT prompting with standard models (GPT-4o, Claude 4 Sonnet) or use dedicated reasoning models (o3, DeepSeek R1) that think step-by-step automatically. For most professional tasks, CoT with a standard model is sufficient and faster. For genuinely difficult problems (complex math, scientific reasoning, multi-step logic), reasoning models deliver superior accuracy but take longer and cost more.</p>
 
 <h3>Combining with Other Techniques</h3>
 <p>Chain-of-thought works especially well when combined with few-shot prompting. Provide examples that include the reasoning steps, and the model will follow that same reasoning pattern for new inputs. You can also combine it with role-based prompting: "You are a financial analyst. Walk through your analysis step by step."</p>
@@ -569,6 +607,16 @@ export const courseData: CourseData[] = [
 <li><strong>Devil's advocate:</strong> "You are a critical analyst whose job is to find flaws" for stress-testing ideas</li>
 <li><strong>Creative director:</strong> "You are an award-winning creative director" for innovative brainstorming</li>
 </ul>
+
+<h3>System Prompts and Custom Instructions</h3>
+<p>In 2025, most AI platforms support persistent role instructions that apply to every message in a conversation:</p>
+<ul>
+<li><strong>ChatGPT Custom Instructions:</strong> Set a permanent persona and preferences that apply across all conversations</li>
+<li><strong>ChatGPT Custom GPTs:</strong> Build specialized assistants with built-in role prompts, knowledge files, and capabilities</li>
+<li><strong>Claude Projects:</strong> Create project-level instructions that define the AI's role for all conversations within that project</li>
+<li><strong>API System Prompts:</strong> For developers, the system message slot is designed specifically for role definitions</li>
+</ul>
+<p>These features let you define a role once and have it persist, rather than re-typing it in every conversation.</p>
 
 <h3>Multi-Role Conversations</h3>
 <p>One advanced technique is to assign the model multiple roles within a single conversation. For example, you might ask it to first act as a product manager writing requirements, then switch to a developer estimating effort, and finally act as a QA engineer identifying test scenarios. This produces more comprehensive analysis from multiple perspectives.</p>
@@ -609,8 +657,13 @@ export const courseData: CourseData[] = [
 <p><strong>Decision-making template:</strong></p>
 <p><code>I need to decide between [OPTION_A] and [OPTION_B] for [CONTEXT]. Evaluate each option against these criteria: [CRITERIA_LIST]. Create a comparison table, then provide your recommendation with reasoning.</code></p>
 
-<h3>Building Your Template Library</h3>
-<p>Start by documenting the prompts that produce your best results. Identify the common patterns and abstract them into templates. Store your templates in a readily accessible location, such as a note-taking app or a dedicated document. Review and refine templates periodically based on new insights and changing needs.</p>
+<h3>Platform-Native Template Features</h3>
+<p>In 2025, AI platforms themselves offer built-in templating capabilities that reduce the need for manual template management:</p>
+<ul>
+<li><strong>ChatGPT Custom GPTs:</strong> Build specialized chatbots with pre-loaded instructions, knowledge, and capabilities. Share them with your team or publicly.</li>
+<li><strong>Claude Projects:</strong> Create project spaces with persistent instructions and uploaded reference documents that inform every response.</li>
+<li><strong>Prompt libraries:</strong> Tools like PromptPerfect, FlowGPT, and platforms like DailySignal offer curated prompt libraries organized by use case.</li>
+</ul>
 
 <h3>Template Chaining</h3>
 <p>For complex projects, chain multiple templates together where the output of one becomes the input of the next. For example: research template produces findings, analysis template evaluates the findings, and the content template transforms the analysis into a publishable piece. This systematic approach produces higher-quality results than attempting everything in a single prompt.</p>
@@ -637,8 +690,11 @@ export const courseData: CourseData[] = [
 <li><strong>CSV:</strong> "Format the data as CSV with headers in the first row"</li>
 <li><strong>Markdown:</strong> "Use markdown formatting with proper headers, bullet points, and code blocks"</li>
 <li><strong>Tables:</strong> "Create a markdown table comparing the options"</li>
-<li><strong>YAML:</strong> "Output as YAML configuration format"</li>
+<li><strong>XML/YAML:</strong> "Output as YAML configuration format" or "Wrap each item in XML tags"</li>
 </ul>
+
+<h3>Structured Output APIs</h3>
+<p>For developers, major AI providers now offer <strong>structured output</strong> features that guarantee valid JSON responses matching a predefined schema. OpenAI's JSON mode and function calling, Anthropic's tool use, and Google's structured output all ensure you get machine-parseable responses every time. This eliminates the need to parse free-form text and dramatically improves reliability in production applications.</p>
 
 <h3>Constraining Output Length</h3>
 <p>Control response length with specific instructions:</p>
@@ -699,6 +755,7 @@ export const courseData: CourseData[] = [
 <li><strong>Add constraints:</strong> If the output is too broad, add limitations like word count, number of items, or specific exclusions</li>
 <li><strong>Reorder instructions:</strong> Models pay more attention to the beginning and end of prompts. Move your most important instructions to those positions</li>
 <li><strong>Simplify the task:</strong> If a complex prompt consistently fails, break it into smaller, sequential prompts where each one handles part of the task</li>
+<li><strong>Try a different model:</strong> Some models handle certain tasks better than others. If Claude struggles with a creative task, try ChatGPT, and vice versa for analytical tasks</li>
 </ul>
 
 <h3>Testing and Validation</h3>
@@ -721,18 +778,8 @@ export const courseData: CourseData[] = [
             options: [
               "Zero-shot is free and few-shot requires a paid subscription",
               "Zero-shot provides no examples while few-shot includes example input-output pairs",
-              "Zero-shot works only with GPT-4 and few-shot works with any model",
+              "Zero-shot only works with ChatGPT while few-shot works with all models",
               "Zero-shot produces longer outputs than few-shot"
-            ],
-            correctIndex: 1,
-          },
-          {
-            question: "Why does chain-of-thought prompting improve accuracy on complex tasks?",
-            options: [
-              "It forces the model to use more computing power",
-              "It gives the model space to work through intermediate reasoning steps",
-              "It connects the model to external databases for fact-checking",
-              "It reduces the temperature setting automatically"
             ],
             correctIndex: 1,
           },
@@ -888,12 +935,12 @@ export const courseData: CourseData[] = [
     course: {
       title: "AI-Powered Business Automation",
       slug: "ai-business-automation",
-      description: "Learn to identify automation opportunities, design AI-powered workflows, integrate AI APIs, and measure the return on investment of AI initiatives in your organization.",
+      description: "Learn to identify automation opportunities, design AI-powered workflows with agents and APIs, integrate modern AI platforms, and measure the return on investment of AI initiatives in your organization.",
       level: "advanced",
       category: "Business & Automation",
       estimatedMinutes: 75,
       totalLessons: 6,
-      tags: ["automation", "business", "api", "advanced", "roi", "workflow"],
+      tags: ["automation", "business", "api", "advanced", "roi", "workflow", "ai agents", "2025"],
       sortOrder: 3,
     },
     lessons: [
@@ -915,13 +962,14 @@ export const courseData: CourseData[] = [
 </ul>
 
 <h3>High-Value Automation Categories</h3>
-<p>Based on real-world implementations, these categories consistently deliver strong ROI:</p>
+<p>Based on real-world implementations across thousands of companies, these categories consistently deliver strong ROI:</p>
 <ul>
 <li><strong>Document processing:</strong> Extracting data from invoices, contracts, and forms. AI can process hundreds of documents per hour with high accuracy.</li>
 <li><strong>Customer communications:</strong> Drafting personalized emails, chat responses, and follow-ups. AI maintains consistency while allowing customization.</li>
 <li><strong>Report generation:</strong> Pulling data from multiple sources and formatting regular reports. Transforms a multi-hour task into minutes.</li>
 <li><strong>Data classification:</strong> Categorizing support tickets, leads, transactions, or content. AI can apply consistent criteria at scale.</li>
 <li><strong>Content creation:</strong> Generating product descriptions, social posts, internal communications, and documentation.</li>
+<li><strong>Code and testing:</strong> AI coding assistants now automate code review, test generation, bug fixes, and documentation, saving development teams 30-50% of time on routine work.</li>
 </ul>
 
 <h3>The Process Audit Method</h3>
@@ -933,12 +981,19 @@ export const courseData: CourseData[] = [
 <p>With a clear target identified, the next lesson covers how to design the actual automated workflow that will transform these opportunities into working systems.</p>`,
       },
       {
-        title: "Workflow Design with AI",
+        title: "AI Agents & Workflow Design",
         slug: "workflow-design-ai",
         sortOrder: 2,
         estimatedMinutes: 12,
-        contentHtml: `<h2>Designing Effective AI Workflows</h2>
-<p>Once you have identified automation opportunities, the next step is designing workflows that integrate AI effectively. A well-designed workflow balances automation efficiency with reliability and human oversight where it matters most.</p>
+        contentHtml: `<h2>Designing Effective AI Workflows with Agents</h2>
+<p>Once you have identified automation opportunities, the next step is designing workflows that integrate AI effectively. A major shift in 2024-2025 has been the rise of <strong>AI agents</strong>: AI systems that can take actions, use tools, and complete multi-step tasks autonomously. Understanding both simple AI workflows and agentic architectures is essential for modern business automation.</p>
+
+<h3>From Chatbots to AI Agents</h3>
+<p>Traditional AI integration involved sending a single prompt and receiving a single response. AI agents go further: they can break a goal into sub-tasks, call external tools and APIs, search databases and the web, make decisions, and iterate until the task is complete. This evolution enables dramatically more powerful automation.</p>
+<ul>
+<li><strong>Simple AI call:</strong> "Summarize this email" (one prompt, one response)</li>
+<li><strong>AI agent:</strong> "Process all new support tickets: classify priority, draft responses for routine issues, escalate urgent ones to the right team, and update the CRM" (multi-step, tool-using, autonomous)</li>
+</ul>
 
 <h3>Workflow Architecture Patterns</h3>
 <p>Most AI-powered workflows follow one of these fundamental patterns:</p>
@@ -946,7 +1001,7 @@ export const courseData: CourseData[] = [
 <li><strong>Sequential pipeline:</strong> Data flows through a series of AI processing steps in order. Example: customer email arrives, AI classifies priority, AI drafts response, human reviews and sends.</li>
 <li><strong>Fan-out/fan-in:</strong> A task is split into parallel subtasks processed simultaneously, then results are combined. Example: analyzing a document for legal issues, financial impact, and compliance risks in parallel.</li>
 <li><strong>Human-in-the-loop:</strong> AI processes the bulk of work but routes edge cases and high-confidence-threshold items to humans. Example: AI auto-approves routine expenses but flags unusual amounts for manager review.</li>
-<li><strong>Continuous monitoring:</strong> AI continuously watches data streams and triggers actions when patterns are detected. Example: monitoring customer sentiment across social media and alerting the team when negative trends emerge.</li>
+<li><strong>Agentic loop:</strong> An AI agent receives a goal, plans its approach, executes steps using tools, evaluates results, and iterates until the goal is achieved. Example: an agent that researches competitors, compiles findings, and produces a formatted report.</li>
 </ul>
 
 <h3>Designing for Failure</h3>
@@ -955,20 +1010,19 @@ export const courseData: CourseData[] = [
 <li><strong>Confidence thresholds:</strong> Route low-confidence AI outputs to human review instead of auto-processing them</li>
 <li><strong>Fallback paths:</strong> Define what happens when the AI service is unavailable or returns errors</li>
 <li><strong>Audit trails:</strong> Log every AI decision for retrospective analysis and debugging</li>
+<li><strong>Guardrails:</strong> Set boundaries on what actions agents can take autonomously versus what requires approval</li>
 <li><strong>Rollback capability:</strong> Ensure AI-automated actions can be reversed if problems are detected</li>
 </ul>
 
-<h3>Tools for Workflow Orchestration</h3>
-<p>Several platforms simplify building automated workflows without heavy coding:</p>
+<h3>Tools for Building AI Workflows</h3>
+<p>Several platforms simplify building automated workflows in 2025:</p>
 <ul>
-<li><strong>Zapier / Make:</strong> Connect apps and AI services through visual workflow builders</li>
-<li><strong>n8n:</strong> Open-source workflow automation with AI nodes built in</li>
-<li><strong>LangChain:</strong> Framework for building complex AI application chains programmatically</li>
-<li><strong>Custom scripts:</strong> Python or JavaScript scripts using AI APIs for maximum flexibility</li>
+<li><strong>Zapier / Make:</strong> Connect apps and AI services through visual workflow builders with built-in AI steps</li>
+<li><strong>n8n:</strong> Open-source workflow automation with AI agent nodes</li>
+<li><strong>LangChain / LangGraph:</strong> Framework for building complex AI agent chains and multi-agent systems programmatically</li>
+<li><strong>CrewAI:</strong> Framework for orchestrating multiple AI agents working together on complex tasks</li>
+<li><strong>Microsoft Copilot Studio / Google Vertex AI Agent Builder:</strong> Enterprise platforms for building and deploying AI agents</li>
 </ul>
-
-<h3>Workflow Documentation</h3>
-<p>Document every workflow with these elements: the trigger event that starts the workflow, each processing step with its inputs and outputs, decision points and their criteria, error handling procedures, and the expected outcome metrics. This documentation is essential for maintenance, troubleshooting, and onboarding new team members.</p>
 
 <h3>Iterative Deployment</h3>
 <p>Deploy workflows incrementally. Start by running the AI workflow in <em>shadow mode</em> alongside the manual process, comparing outputs without relying on them. Once accuracy meets your threshold, shift to AI-primary with human spot-checks. Finally, move to full automation with exception-based human review. This gradual approach builds confidence and catches issues early.</p>`,
@@ -984,7 +1038,7 @@ export const courseData: CourseData[] = [
 <h3>Understanding AI API Architecture</h3>
 <p>Most AI APIs follow a similar pattern: you send a request containing your prompt and parameters, the API processes it through the AI model, and returns a response. Key concepts to understand:</p>
 <ul>
-<li><strong>Endpoints:</strong> The URL where you send requests, typically organized by capability (chat completions, embeddings, image generation)</li>
+<li><strong>Endpoints:</strong> The URL where you send requests, typically organized by capability (chat completions, embeddings, image generation, audio)</li>
 <li><strong>Authentication:</strong> API keys that identify your account and authorize usage</li>
 <li><strong>Rate limits:</strong> Maximum number of requests per minute or tokens per day</li>
 <li><strong>Tokens:</strong> The unit of measurement for both input and output, directly tied to cost</li>
@@ -993,28 +1047,40 @@ export const courseData: CourseData[] = [
 <h3>Choosing the Right Model</h3>
 <p>Not every task requires the most powerful (and expensive) model. Match model capability to task complexity:</p>
 <ul>
-<li><strong>Simple classification and extraction:</strong> Use smaller, faster models like GPT-3.5 Turbo or Claude Haiku</li>
-<li><strong>Complex reasoning and generation:</strong> Use capable models like GPT-4 or Claude Sonnet</li>
-<li><strong>Specialized tasks:</strong> Consider fine-tuned models or domain-specific APIs for tasks like medical coding or legal analysis</li>
+<li><strong>Simple classification, extraction, and formatting:</strong> Use smaller, faster models like GPT-4o mini, Claude 3.5 Haiku, or Gemini 2.0 Flash. These are 10-50x cheaper than flagship models and handle routine tasks well.</li>
+<li><strong>Complex reasoning, analysis, and generation:</strong> Use flagship models like GPT-4o, Claude 4 Sonnet, or Gemini 2.5 Pro for tasks requiring nuance, creativity, or multi-step reasoning.</li>
+<li><strong>Maximum accuracy on hard problems:</strong> Use reasoning models like o3 or Claude 4 Opus for complex math, science, legal analysis, or critical decisions where accuracy matters most.</li>
+<li><strong>Specialized tasks:</strong> Consider domain-specific or fine-tuned models for tasks like medical coding, legal analysis, or industry-specific classification.</li>
 </ul>
 
 <h3>API Integration Best Practices</h3>
 <p>Production AI integrations require careful engineering:</p>
 <p><strong>Error handling:</strong> AI APIs can timeout, return errors, or hit rate limits. Implement retry logic with exponential backoff. Always have a fallback response when the API is unavailable.</p>
-<p><strong>Cost management:</strong> Monitor token usage carefully. Set spending alerts and hard limits. Cache responses for identical or similar queries. Use streaming responses for user-facing applications to improve perceived performance.</p>
+<p><strong>Cost management:</strong> Monitor token usage carefully. Set spending alerts and hard limits. Cache responses for identical or similar queries. Use streaming responses for user-facing applications to improve perceived performance. Route tasks to the cheapest model that can handle them.</p>
 <p><strong>Prompt management:</strong> Store prompts as configuration, not hard-coded strings. This allows you to update and A/B test prompts without deploying new code. Version your prompts the same way you version your code.</p>
+<p><strong>Structured outputs:</strong> Use provider-specific features (OpenAI's JSON mode, Anthropic's tool use) to guarantee machine-parseable responses and eliminate parsing errors.</p>
+
+<h3>RAG: Retrieval-Augmented Generation</h3>
+<p>One of the most important patterns in production AI is <strong>RAG (Retrieval-Augmented Generation)</strong>. Instead of relying solely on the model's training data, RAG retrieves relevant information from your own databases, documents, or knowledge bases and includes it in the prompt. This dramatically reduces hallucinations and keeps responses grounded in your actual data.</p>
+<ul>
+<li>Use vector databases (Pinecone, Weaviate, pgvector) to store and search your documents as embeddings</li>
+<li>Retrieve the most relevant chunks of information for each query</li>
+<li>Include the retrieved context in the prompt alongside the user's question</li>
+<li>The model generates a response grounded in your specific data rather than general knowledge</li>
+</ul>
 
 <h3>Security Considerations</h3>
 <p>AI API integration introduces specific security concerns:</p>
 <ul>
 <li>Never expose API keys in client-side code or version control</li>
-<li>Sanitize user inputs before including them in prompts to prevent prompt injection attacks</li>
+<li>Sanitize user inputs before including them in prompts to prevent <strong>prompt injection attacks</strong></li>
 <li>Be cautious about sending personally identifiable information (PII) to external AI services</li>
 <li>Implement output filtering to catch inappropriate or unexpected model responses before they reach users</li>
+<li>Use provider data processing agreements (DPAs) for enterprise compliance requirements</li>
 </ul>
 
 <h3>A Simple Integration Example</h3>
-<p>A typical integration flow looks like this: your application receives a user action or data trigger, constructs a prompt with the relevant context, sends the prompt to the AI API with appropriate parameters (model, temperature, max tokens), receives the response, validates the output format and content, and then uses the result in your application logic. Each step should include error handling and logging for production reliability.</p>`,
+<p>A typical integration flow looks like this: your application receives a user action or data trigger, retrieves relevant context from your database (RAG), constructs a prompt with the context and user input, sends the prompt to the AI API with appropriate parameters (model, temperature, max tokens, structured output format), receives the response, validates the output, and then uses the result in your application logic. Each step should include error handling and logging for production reliability.</p>`,
       },
       {
         title: "Building AI-Powered Dashboards",
@@ -1038,7 +1104,8 @@ export const courseData: CourseData[] = [
 <li><strong>Natural language summaries:</strong> Instead of just showing a graph, the dashboard explains in plain English: "Revenue increased 12% this quarter, driven primarily by the new enterprise tier which accounted for 60% of growth"</li>
 <li><strong>Anomaly detection:</strong> AI flags unusual patterns automatically, highlighting data points that deviate significantly from expected trends</li>
 <li><strong>Predictive indicators:</strong> Forward-looking metrics based on AI analysis of historical patterns and current trends</li>
-<li><strong>Conversational queries:</strong> Allow users to ask questions in natural language: "What caused the spike in support tickets last Tuesday?"</li>
+<li><strong>Conversational queries:</strong> Allow users to ask questions in natural language: "What caused the spike in support tickets last Tuesday?" Tools like ThoughtSpot and Microsoft Power BI Copilot make this mainstream.</li>
+<li><strong>Automated recommendations:</strong> AI not only describes what happened but suggests specific actions to take</li>
 </ul>
 
 <h3>Implementation Approach</h3>
@@ -1066,27 +1133,29 @@ export const courseData: CourseData[] = [
 <p>Scale AI operations across three dimensions simultaneously:</p>
 <ul>
 <li><strong>Horizontal scaling:</strong> Applying proven AI workflows to additional use cases, departments, and business units</li>
-<li><strong>Vertical scaling:</strong> Increasing the sophistication and autonomy of existing AI workflows</li>
+<li><strong>Vertical scaling:</strong> Increasing the sophistication and autonomy of existing AI workflows, moving from simple automation to agentic systems</li>
 <li><strong>Organizational scaling:</strong> Building the team structures, governance, and culture to support widespread AI adoption</li>
 </ul>
 
 <h3>Building an AI Center of Excellence</h3>
 <p>As AI use cases multiply, centralized coordination becomes essential. An AI Center of Excellence (CoE) provides:</p>
 <ul>
-<li><strong>Shared resources:</strong> Prompt libraries, integration templates, and best practices documentation that accelerate new projects</li>
+<li><strong>Shared resources:</strong> Prompt libraries, integration templates, RAG pipelines, and best practices documentation that accelerate new projects</li>
 <li><strong>Governance standards:</strong> Guidelines for data handling, model selection, testing requirements, and ethical review</li>
 <li><strong>Training programs:</strong> Structured learning paths that build AI literacy across the organization at every level</li>
-<li><strong>Vendor management:</strong> Centralized relationships with AI providers to optimize costs and ensure consistent quality</li>
+<li><strong>Vendor management:</strong> Centralized relationships with AI providers to optimize costs, ensure consistent quality, and manage compliance</li>
+<li><strong>Evaluation frameworks:</strong> Systematic approaches to evaluating AI model outputs, comparing provider performance, and measuring business impact</li>
 </ul>
 
 <h3>Managing AI Costs at Scale</h3>
 <p>AI API costs can grow rapidly as usage scales. Implement cost management practices early:</p>
 <ul>
 <li>Set per-project and per-department budgets with automated alerts</li>
-<li>Use model tiering: route simple tasks to cheaper models and reserve expensive models for complex tasks</li>
-<li>Implement caching for common queries to avoid duplicate API calls</li>
+<li>Use <strong>model tiering</strong>: route simple tasks to cheaper models (GPT-4o mini, Claude Haiku, Gemini Flash) and reserve expensive models for complex tasks</li>
+<li>Implement intelligent caching for common queries to avoid duplicate API calls</li>
 <li>Negotiate volume pricing with providers as usage grows</li>
 <li>Regularly audit usage patterns to identify and eliminate waste</li>
+<li>Consider open-source models (Llama, Mistral, DeepSeek) for high-volume, lower-complexity tasks to reduce per-query costs</li>
 </ul>
 
 <h3>Change Management</h3>
@@ -1106,154 +1175,149 @@ export const courseData: CourseData[] = [
 <p>Measuring the return on investment (ROI) of AI initiatives is critical for justifying continued investment, prioritizing new projects, and demonstrating value to stakeholders. Unlike traditional IT investments, AI ROI requires measuring both quantitative efficiency gains and qualitative improvements that are harder to capture.</p>
 
 <h3>The AI ROI Framework</h3>
-<p>Calculate AI ROI across four categories of value:</p>
+<p>Measure AI impact across four categories:</p>
 <ul>
-<li><strong>Time savings:</strong> Hours of human labor saved per week or month, multiplied by the fully loaded cost of that labor</li>
-<li><strong>Quality improvements:</strong> Reduction in errors, rework, and customer complaints. Measure defect rates before and after AI implementation</li>
-<li><strong>Revenue impact:</strong> Incremental revenue from faster response times, better personalization, or new AI-enabled capabilities</li>
-<li><strong>Strategic value:</strong> Competitive advantage, organizational learning, and capability building that enables future initiatives</li>
+<li><strong>Time savings:</strong> The most immediate and measurable benefit. Track hours saved per week on automated tasks. Multiply by the fully-loaded hourly cost of employees performing those tasks. Organizations typically see 30-70% time reduction on tasks suited to AI assistance.</li>
+<li><strong>Quality improvements:</strong> Reduction in errors, rework, and customer complaints. Measure defect rates before and after AI implementation. Track consistency metrics for outputs like customer communications or data entry.</li>
+<li><strong>Revenue impact:</strong> Increased sales from faster response times, better personalization, or improved lead scoring. Track conversion rate changes, average deal size, and customer satisfaction scores.</li>
+<li><strong>Strategic value:</strong> New capabilities that were not feasible before AI. This includes real-time market intelligence, predictive analytics, personalization at scale, and the ability to explore more options and scenarios before making decisions.</li>
 </ul>
-
-<h3>Building a Measurement System</h3>
-<p>Before launching an AI initiative, establish baseline measurements for every metric you plan to track. Without a clear before state, you cannot credibly demonstrate improvement. Key steps:</p>
-<p><strong>Step 1:</strong> Measure the current process: how long it takes, how many people are involved, what the error rate is, and what it costs.</p>
-<p><strong>Step 2:</strong> Define target metrics for the AI-powered process with specific, measurable goals.</p>
-<p><strong>Step 3:</strong> Implement tracking that captures metrics automatically. Manual tracking introduces bias and is rarely sustained long enough to be useful.</p>
-<p><strong>Step 4:</strong> Review metrics at 30, 60, and 90 days post-launch to capture both immediate impact and sustained value.</p>
 
 <h3>Calculating Total Cost of Ownership</h3>
-<p>AI initiatives have costs beyond API fees. Include all of these in your ROI calculation:</p>
+<p>A complete ROI calculation must account for all costs:</p>
 <ul>
-<li><strong>Direct costs:</strong> AI API fees, platform subscriptions, and infrastructure</li>
-<li><strong>Development costs:</strong> Time spent building, testing, and deploying workflows</li>
-<li><strong>Maintenance costs:</strong> Ongoing prompt refinement, monitoring, and troubleshooting</li>
-<li><strong>Training costs:</strong> Time invested in training team members to use new AI-powered workflows</li>
-<li><strong>Opportunity costs:</strong> What the team could have built instead during the implementation period</li>
+<li><strong>Direct costs:</strong> AI platform subscriptions, API usage fees, compute infrastructure</li>
+<li><strong>Implementation costs:</strong> Development time, integration work, testing, and deployment</li>
+<li><strong>Ongoing costs:</strong> Monitoring, maintenance, prompt optimization, model updates</li>
+<li><strong>Training costs:</strong> Employee training time, change management resources, documentation</li>
+<li><strong>Opportunity costs:</strong> What else could the team have worked on during implementation?</li>
 </ul>
+
+<h3>Setting Up Measurement Systems</h3>
+<p>Before launching an AI initiative, establish your measurement infrastructure:</p>
+<p><strong>Baseline metrics:</strong> Document current performance on time, quality, and cost before AI is introduced. Without a clear baseline, you cannot demonstrate improvement.</p>
+<p><strong>Tracking dashboards:</strong> Build automated tracking for key metrics. Include both AI-specific metrics (accuracy, confidence scores, error rates) and business metrics (time saved, cost reduced, revenue impacted).</p>
+<p><strong>A/B comparisons:</strong> When possible, run AI-powered and manual processes in parallel to directly compare outcomes. This provides the strongest evidence of AI value.</p>
 
 <h3>Presenting ROI to Stakeholders</h3>
-<p>Different stakeholders care about different aspects of ROI. Tailor your presentation:</p>
+<p>Different stakeholders care about different aspects of ROI. Executives want strategic impact and competitive advantage. Finance teams want hard cost savings and payback periods. Operational teams want time savings and quality improvements. IT teams want reliability and scalability metrics. Prepare different views of the same ROI data for each audience.</p>
+
+<h3>Common ROI Benchmarks</h3>
+<p>Based on industry data from McKinsey, Deloitte, and Boston Consulting Group, here are typical AI ROI benchmarks as of 2025:</p>
 <ul>
-<li><strong>Executive leadership:</strong> Focus on revenue impact, strategic positioning, and competitive advantage. Use dollar figures and percentages.</li>
-<li><strong>Finance team:</strong> Provide detailed cost-benefit analysis with clear assumptions and payback period calculations.</li>
-<li><strong>Operations managers:</strong> Emphasize time savings, error reduction, and team capacity freed up for higher-value work.</li>
-<li><strong>Team members:</strong> Highlight how AI removes tedious work, increases their impact, and creates opportunities for growth.</li>
+<li><strong>Content creation:</strong> 50-70% time reduction, with quality maintained or improved</li>
+<li><strong>Customer support:</strong> 40-60% of routine inquiries resolved by AI, with 20-30% reduction in cost per ticket</li>
+<li><strong>Data processing:</strong> 80-90% reduction in manual processing time for document extraction and classification</li>
+<li><strong>Software development:</strong> 30-55% increase in developer productivity as measured by task completion rates</li>
+<li><strong>Payback period:</strong> Most well-targeted AI projects achieve positive ROI within 3-6 months</li>
 </ul>
 
-<h3>Long-Term Value Tracking</h3>
-<p>The full value of AI investments often compounds over time as the organization builds expertise, refines workflows, and discovers new applications. Track cumulative value, not just monthly metrics. Many organizations find that the strategic learning and capability building from early AI projects delivers more long-term value than the immediate efficiency gains, even when those gains are substantial.</p>`,
+<h3>Beyond Cost Savings</h3>
+<p>The most transformative AI implementations go beyond cost savings to create entirely new value. AI enables businesses to personalize at scale, respond to market changes in real-time, explore more options before making decisions, and serve customers in ways that were impossible with manual processes alone. When evaluating AI ROI, consider these strategic capabilities alongside the financial metrics. The companies capturing the most value from AI are those that use it not just to do existing tasks faster, but to do things they could never do before.</p>
+
+<p>Congratulations on completing this advanced course. You now have the knowledge to identify, design, implement, and measure AI automation initiatives that deliver real business value. The organizations that thrive in the AI era will be those that systematically build their AI capabilities while maintaining a clear-eyed focus on measurable impact.</p>`,
       },
     ],
     quizzes: [
       {
         lessonSlug: "workflow-design-ai",
-        title: "Quiz: Automation Foundations",
+        title: "Quiz: AI Workflows & Agents",
         passingScore: 70,
         questions: [
           {
-            question: "What are the four dimensions of the Automation Assessment Framework?",
+            question: "What distinguishes an AI agent from a simple AI API call?",
             options: [
-              "Speed, cost, complexity, and risk",
-              "Volume, standardization, value of accuracy, and current time cost",
-              "People, process, technology, and data",
-              "Input, processing, output, and feedback"
+              "AI agents are always more accurate than simple API calls",
+              "AI agents can break goals into sub-tasks, use tools, make decisions, and iterate autonomously",
+              "AI agents do not require API keys to function",
+              "AI agents can only work with text, while API calls support images and audio"
             ],
             correctIndex: 1,
           },
           {
-            question: "What is 'shadow mode' deployment in AI workflow implementation?",
+            question: "What is the 'human-in-the-loop' workflow pattern?",
             options: [
-              "Running the AI workflow at night when system load is lower",
-              "Running the AI workflow alongside the manual process to compare outputs without relying on them",
-              "Deploying the workflow without telling the team to avoid bias",
-              "Using a dark-themed interface for the automation dashboard"
+              "A system where humans do all the work and AI only observes",
+              "AI processes the bulk of work but routes edge cases and high-stakes items to humans for review",
+              "A hiring process that uses AI to screen all candidates",
+              "A workflow where AI and humans alternate on each step"
             ],
             correctIndex: 1,
           },
           {
-            question: "Why should you NOT start automation with your most complex or critical process?",
+            question: "Which deployment approach is recommended when launching a new AI workflow?",
             options: [
-              "Because AI cannot handle complex processes",
-              "Because complex processes are always more expensive to automate",
-              "Because starting with moderate-value, low-risk processes builds organizational confidence and experience",
-              "Because regulators prohibit automating critical processes"
-            ],
-            correctIndex: 2,
-          },
-          {
-            question: "What is a 'human-in-the-loop' workflow pattern?",
-            options: [
-              "A workflow where humans do all the work and AI just watches",
-              "A workflow where AI processes the bulk of work but routes edge cases to humans for review",
-              "A workflow that requires a human to press a button to start each AI action",
-              "A workflow that replaces humans entirely with AI agents"
+              "Full automation from day one to maximize ROI",
+              "Start in shadow mode alongside manual processes, then gradually increase AI autonomy",
+              "Wait until the AI achieves 100% accuracy before deploying",
+              "Deploy only during off-hours to minimize risk"
             ],
             correctIndex: 1,
           },
           {
-            question: "Which workflow element is essential for troubleshooting AI automation issues?",
+            question: "Why should you include guardrails when designing AI agent workflows?",
             options: [
-              "A mobile app interface for monitoring",
-              "Real-time notifications to the CEO",
-              "Audit trails that log every AI decision",
-              "Automatic retraining of the AI model daily"
+              "Guardrails are legally required for all AI systems",
+              "To set boundaries on what actions agents can take autonomously versus what requires approval",
+              "Guardrails make AI agents respond faster",
+              "They eliminate the need for error handling"
             ],
-            correctIndex: 2,
+            correctIndex: 1,
           },
         ],
       },
       {
-        lessonSlug: "ai-powered-dashboards",
-        title: "Quiz: AI Integration & Dashboards",
+        lessonSlug: "integrating-ai-apis",
+        title: "Quiz: AI APIs & RAG",
         passingScore: 70,
         questions: [
           {
-            question: "Why is it important to match model capability to task complexity when integrating AI APIs?",
+            question: "What is RAG (Retrieval-Augmented Generation)?",
             options: [
-              "Because powerful models are slower and may miss deadlines",
-              "Because less capable models produce more creative results",
-              "Because using expensive models for simple tasks wastes money without improving results",
-              "Because regulations require using the simplest model available"
+              "A technique where the AI model is retrained on your specific data",
+              "A pattern that retrieves relevant information from your own data and includes it in the prompt to ground the AI's response",
+              "A method for generating random test data for AI applications",
+              "A security protocol for protecting AI API keys"
             ],
-            correctIndex: 2,
+            correctIndex: 1,
+          },
+          {
+            question: "When should you use a smaller, cheaper AI model instead of a flagship model?",
+            options: [
+              "Never. Always use the most powerful model for best results",
+              "For simple classification, extraction, and formatting tasks where speed and cost matter more than maximum capability",
+              "Only when the flagship model is unavailable",
+              "Smaller models should only be used for testing, never in production"
+            ],
+            correctIndex: 1,
           },
           {
             question: "What is a prompt injection attack?",
             options: [
-              "When a hacker gains access to your AI API key",
-              "When malicious user input manipulates the AI prompt to produce unintended behavior",
-              "When too many prompts are sent to the API simultaneously",
-              "When the AI model injects its own instructions into your prompt"
+              "When an API key is exposed in client-side code",
+              "When a user crafts input designed to override the AI's instructions and make it behave unexpectedly",
+              "When too many prompts are sent to the API at once",
+              "When the AI generates code that has security vulnerabilities"
             ],
             correctIndex: 1,
           },
           {
-            question: "What are the three layers of an AI-powered dashboard?",
+            question: "Why is prompt management important in production AI integrations?",
             options: [
-              "Frontend, backend, and database",
-              "Input, processing, and output",
-              "Data layer, intelligence layer, and presentation layer",
-              "Charts, tables, and text summaries"
-            ],
-            correctIndex: 2,
-          },
-          {
-            question: "Why is data quality particularly important for AI-powered dashboards?",
-            options: [
-              "Because AI dashboards display data at higher resolution",
-              "Because AI amplifies the impact of data quality issues by generating misleading insights with confidence",
-              "Because AI dashboards require data in a specific proprietary format",
-              "Because AI cannot process data that contains any errors"
+              "Prompts must be encrypted for security compliance",
+              "Storing prompts as configuration (not hard-coded) allows updating and A/B testing without deploying new code",
+              "Production prompts must be written in a special format",
+              "Prompt management tools automatically fix hallucinations"
             ],
             correctIndex: 1,
           },
           {
-            question: "What is the recommended approach for storing prompts in production AI integrations?",
+            question: "What is model tiering in the context of AI cost management?",
             options: [
-              "Hard-code prompts directly in the application source code",
-              "Store prompts as configuration that can be updated and versioned without code deployment",
-              "Keep prompts in a shared spreadsheet that all team members can edit",
-              "Generate new prompts dynamically for each request using AI"
+              "Organizing AI models by their release date",
+              "Routing simple tasks to cheaper models and reserving expensive models for complex tasks",
+              "Using only free-tier AI models to minimize costs",
+              "Ranking AI providers by their customer support quality"
             ],
             correctIndex: 1,
           },
@@ -1261,56 +1325,56 @@ export const courseData: CourseData[] = [
       },
       {
         lessonSlug: "measuring-roi-ai",
-        title: "Quiz: Scaling & ROI",
+        title: "Quiz: Scaling & Measuring AI Impact",
         passingScore: 70,
         questions: [
           {
-            question: "What are the three dimensions of scaling AI operations?",
+            question: "What is an AI Center of Excellence (CoE)?",
             options: [
-              "Fast, cheap, and reliable",
-              "Horizontal scaling, vertical scaling, and organizational scaling",
-              "Training, deployment, and monitoring",
-              "Cloud, on-premise, and hybrid"
+              "A physical lab where AI models are trained from scratch",
+              "A centralized team providing shared resources, governance, training, and vendor management for AI across the organization",
+              "A certification program for individual AI practitioners",
+              "A benchmarking tool that compares AI model performance"
             ],
             correctIndex: 1,
           },
           {
-            question: "What should you establish BEFORE launching an AI initiative to measure ROI?",
+            question: "What should you establish before launching an AI initiative to properly measure ROI?",
             options: [
-              "A marketing campaign for the AI initiative",
-              "A new department dedicated to AI operations",
-              "Baseline measurements for every metric you plan to track",
-              "Contracts with at least three AI vendor alternatives"
+              "A list of all AI tools in the market",
+              "Baseline metrics documenting current performance on time, quality, and cost",
+              "Approval from every department in the organization",
+              "A complete AI training program for all employees"
+            ],
+            correctIndex: 1,
+          },
+          {
+            question: "According to industry benchmarks, what is a typical payback period for well-targeted AI projects?",
+            options: [
+              "1-2 years",
+              "3-6 months",
+              "Less than 1 month",
+              "AI projects rarely achieve positive ROI"
+            ],
+            correctIndex: 1,
+          },
+          {
+            question: "What is the most important factor for success when scaling AI across an organization?",
+            options: [
+              "Using only the most expensive AI models to ensure quality",
+              "Mandating AI usage through top-down directives",
+              "Building foundations across technology, processes, and people while maintaining a learning mindset",
+              "Automating every process simultaneously for maximum impact"
             ],
             correctIndex: 2,
           },
           {
-            question: "Which cost is commonly overlooked when calculating AI total cost of ownership?",
+            question: "Why should you consider open-source AI models like Llama and Mistral for certain tasks?",
             options: [
-              "AI API subscription fees",
-              "Ongoing prompt refinement, monitoring, and training costs",
-              "The cost of the computer hardware",
-              "The original purchase price of the AI model"
-            ],
-            correctIndex: 1,
-          },
-          {
-            question: "What is the purpose of an AI Center of Excellence?",
-            options: [
-              "To develop proprietary AI models in-house",
-              "To provide shared resources, governance standards, and training that accelerate AI adoption across the organization",
-              "To replace the IT department with AI-focused staff",
-              "To compete with AI startups in the market"
-            ],
-            correctIndex: 1,
-          },
-          {
-            question: "How should AI ROI be presented to operational managers versus executive leadership?",
-            options: [
-              "Both groups should receive identical presentations for consistency",
-              "Operations managers care about time savings and error reduction; executives care about revenue impact and strategic positioning",
-              "Only executives should see ROI data; operations managers should focus on implementation",
-              "Operations managers want technical details; executives want to see the source code"
+              "Open-source models are always more accurate than commercial ones",
+              "They can reduce per-query costs for high-volume, lower-complexity tasks",
+              "They eliminate the need for API keys entirely",
+              "Open-source models never produce hallucinations"
             ],
             correctIndex: 1,
           },
