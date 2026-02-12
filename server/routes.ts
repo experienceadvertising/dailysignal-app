@@ -9,7 +9,7 @@ import { sendPersonalizedEmails, sendTestEmail, sendWelcomeEmail, sendInviteEmai
 import { feedItems, type FeedItem } from "./feed-content";
 import bcrypt from "bcryptjs";
 import { db } from "./db";
-import { users } from "@shared/schema";
+import { users, quizzes as quizzesTable } from "@shared/schema";
 import { eq } from "drizzle-orm";
 
 let syncStatus = {
@@ -845,6 +845,203 @@ export async function registerRoutes(
     } catch (error) {
       console.error("Admin toggle error:", error);
       res.status(500).json({ message: "Failed to update admin status" });
+    }
+  });
+
+  // ---- COURSES & LEARNING ----
+
+  app.get("/api/courses", async (_req, res) => {
+    try {
+      const coursesList = await storage.getCourses();
+      res.json(coursesList);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch courses" });
+    }
+  });
+
+  app.get("/api/courses/:slug", async (req, res) => {
+    try {
+      const course = await storage.getCourseBySlug(req.params.slug);
+      if (!course) return res.status(404).json({ message: "Course not found" });
+      const courseLessons = await storage.getCourseLessons(course.id);
+      res.json({ ...course, lessons: courseLessons });
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch course" });
+    }
+  });
+
+  app.get("/api/courses/:slug/lessons/:lessonSlug", isAuthenticated, async (req: any, res) => {
+    try {
+      const course = await storage.getCourseBySlug(req.params.slug);
+      if (!course) return res.status(404).json({ message: "Course not found" });
+      const lesson = await storage.getLessonBySlug(course.id, req.params.lessonSlug);
+      if (!lesson) return res.status(404).json({ message: "Lesson not found" });
+      const quiz = await storage.getQuizForLesson(lesson.id);
+      res.json({ ...lesson, quiz: quiz || null });
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch lesson" });
+    }
+  });
+
+  app.post("/api/courses/:slug/enroll", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user?.claims?.sub;
+      if (!userId) return res.status(401).json({ message: "Not authenticated" });
+      const course = await storage.getCourseBySlug(req.params.slug);
+      if (!course) return res.status(404).json({ message: "Course not found" });
+      const enrollment = await storage.enrollInCourse(userId, course.id);
+      res.json(enrollment);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to enroll" });
+    }
+  });
+
+  app.get("/api/courses/:slug/progress", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user?.claims?.sub;
+      if (!userId) return res.status(401).json({ message: "Not authenticated" });
+      const course = await storage.getCourseBySlug(req.params.slug);
+      if (!course) return res.status(404).json({ message: "Course not found" });
+      const enrollment = await storage.getEnrollment(userId, course.id);
+      const progress = await storage.getLessonProgressForCourse(userId, course.id);
+      const certificate = await storage.getCertificate(userId, course.id);
+      const completedLessonIds = progress.map(p => p.lessonId);
+      res.json({ enrollment, completedLessons: completedLessonIds, certificate });
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch progress" });
+    }
+  });
+
+  app.post("/api/lessons/:lessonId/complete", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user?.claims?.sub;
+      if (!userId) return res.status(401).json({ message: "Not authenticated" });
+      const { courseId } = req.body;
+      if (!courseId) return res.status(400).json({ message: "courseId required" });
+      const lp = await storage.markLessonComplete(userId, req.params.lessonId, courseId);
+      res.json(lp);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to mark lesson complete" });
+    }
+  });
+
+  app.post("/api/quizzes/:quizId/submit", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user?.claims?.sub;
+      if (!userId) return res.status(401).json({ message: "Not authenticated" });
+      const { courseId, answers } = req.body;
+      if (!courseId || !answers) return res.status(400).json({ message: "courseId and answers required" });
+      const [quiz] = await db.select().from(quizzesTable).where(eq(quizzesTable.id, req.params.quizId));
+      if (!quiz) return res.status(404).json({ message: "Quiz not found" });
+      const questions = quiz.questions as any[];
+      let correct = 0;
+      for (let i = 0; i < questions.length; i++) {
+        if (answers[i] === questions[i].correctIndex) correct++;
+      }
+      const score = Math.round((correct / questions.length) * 100);
+      const passed = score >= (quiz.passingScore || 70);
+      const attempt = await storage.submitQuizAttempt(userId, req.params.quizId, courseId, score, passed, answers);
+      res.json({ ...attempt, totalQuestions: questions.length, correctAnswers: correct });
+    } catch (error) {
+      res.status(500).json({ message: "Failed to submit quiz" });
+    }
+  });
+
+  app.post("/api/courses/:slug/complete", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user?.claims?.sub;
+      if (!userId) return res.status(401).json({ message: "Not authenticated" });
+      const course = await storage.getCourseBySlug(req.params.slug);
+      if (!course) return res.status(404).json({ message: "Course not found" });
+      const existing = await storage.getCertificate(userId, course.id);
+      if (existing) return res.json(existing);
+      const serialNumber = `DS-${Date.now().toString(36).toUpperCase()}-${Math.random().toString(36).substring(2, 6).toUpperCase()}`;
+      const certificate = await storage.completeCourse(userId, course.id, serialNumber);
+      res.json(certificate);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to complete course" });
+    }
+  });
+
+  app.get("/api/certificates", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user?.claims?.sub;
+      if (!userId) return res.status(401).json({ message: "Not authenticated" });
+      const certs = await storage.getUserCertificates(userId);
+      res.json(certs);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch certificates" });
+    }
+  });
+
+  app.get("/api/enrollments", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user?.claims?.sub;
+      if (!userId) return res.status(401).json({ message: "Not authenticated" });
+      const enrollments = await storage.getUserEnrollments(userId);
+      res.json(enrollments);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch enrollments" });
+    }
+  });
+
+  // ---- PROMPT LIBRARY ----
+
+  app.get("/api/prompts", async (req, res) => {
+    try {
+      const { search, category, difficulty, tool, limit, offset } = req.query;
+      const result = await storage.getPrompts({
+        search: search as string,
+        category: category as string,
+        difficulty: difficulty as string,
+        tool: tool as string,
+        limit: limit ? parseInt(limit as string) : undefined,
+        offset: offset ? parseInt(offset as string) : undefined,
+      });
+      res.json(result);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch prompts" });
+    }
+  });
+
+  app.get("/api/prompts/categories", async (_req, res) => {
+    try {
+      const categories = await storage.getPromptCategories();
+      res.json(categories);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch categories" });
+    }
+  });
+
+  app.get("/api/prompts/:slug", async (req, res) => {
+    try {
+      const prompt = await storage.getPromptBySlug(req.params.slug);
+      if (!prompt) return res.status(404).json({ message: "Prompt not found" });
+      res.json(prompt);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch prompt" });
+    }
+  });
+
+  app.post("/api/prompts/:promptId/favorite", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user?.claims?.sub;
+      if (!userId) return res.status(401).json({ message: "Not authenticated" });
+      const favorited = await storage.togglePromptFavorite(userId, req.params.promptId);
+      res.json({ favorited });
+    } catch (error) {
+      res.status(500).json({ message: "Failed to toggle favorite" });
+    }
+  });
+
+  app.get("/api/prompt-favorites", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user?.claims?.sub;
+      if (!userId) return res.status(401).json({ message: "Not authenticated" });
+      const ids = await storage.getPromptFavoriteIds(userId);
+      res.json(ids);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch favorites" });
     }
   });
 

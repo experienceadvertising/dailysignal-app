@@ -1,10 +1,20 @@
 import {
   userProfiles, tools, userBookmarks, newsletters, feedDismissals, pushSubscriptions, pushNotificationLog,
+  courses, lessons, quizzes, courseEnrollments, lessonProgress, quizAttempts, certificates, prompts, promptFavorites,
   type UserProfile, type InsertUserProfile,
   type Tool, type InsertTool,
   type Bookmark, type InsertBookmark,
   type Newsletter, type InsertNewsletter,
   type PushSubscription, type InsertPushSubscription,
+  type Course, type InsertCourse,
+  type Lesson, type InsertLesson,
+  type Quiz, type InsertQuiz,
+  type CourseEnrollment,
+  type LessonProgress,
+  type QuizAttempt,
+  type Certificate,
+  type Prompt, type InsertPrompt,
+  type PromptFavorite,
 } from "@shared/schema";
 import { users, type User } from "@shared/models/auth";
 import { db } from "./db";
@@ -59,6 +69,33 @@ export interface IStorage {
   logPushNotification(userId: string, title: string): Promise<void>;
   getPushCountThisWeek(userId: string): Promise<number>;
   getEligiblePushUserIds(maxPerWeek: number): Promise<string[]>;
+
+  getCourses(): Promise<Course[]>;
+  getCourseBySlug(slug: string): Promise<Course | null>;
+  getCourseLessons(courseId: string): Promise<Lesson[]>;
+  getLessonBySlug(courseId: string, lessonSlug: string): Promise<Lesson | null>;
+  getQuizForLesson(lessonId: string): Promise<Quiz | null>;
+  enrollInCourse(userId: string, courseId: string): Promise<CourseEnrollment>;
+  getEnrollment(userId: string, courseId: string): Promise<CourseEnrollment | null>;
+  getUserEnrollments(userId: string): Promise<CourseEnrollment[]>;
+  markLessonComplete(userId: string, lessonId: string, courseId: string): Promise<LessonProgress>;
+  getLessonProgressForCourse(userId: string, courseId: string): Promise<LessonProgress[]>;
+  submitQuizAttempt(userId: string, quizId: string, courseId: string, score: number, passed: boolean, answers: any): Promise<QuizAttempt>;
+  getQuizAttempts(userId: string, quizId: string): Promise<QuizAttempt[]>;
+  completeCourse(userId: string, courseId: string, serialNumber: string): Promise<Certificate>;
+  getCertificate(userId: string, courseId: string): Promise<Certificate | null>;
+  getUserCertificates(userId: string): Promise<Certificate[]>;
+  createCourse(course: InsertCourse): Promise<Course>;
+  createLesson(lesson: InsertLesson): Promise<Lesson>;
+  createQuiz(quiz: InsertQuiz): Promise<Quiz>;
+
+  getPrompts(params: { search?: string; category?: string; difficulty?: string; tool?: string; limit?: number; offset?: number }): Promise<{ prompts: Prompt[]; total: number }>;
+  getPromptBySlug(slug: string): Promise<Prompt | null>;
+  getPromptCategories(): Promise<{ category: string; count: number }[]>;
+  createPrompt(prompt: InsertPrompt): Promise<Prompt>;
+  togglePromptFavorite(userId: string, promptId: string): Promise<boolean>;
+  getPromptFavoriteIds(userId: string): Promise<string[]>;
+  getPromptCount(): Promise<number>;
 
   getAdminOverview(): Promise<{
     totalUsers: number;
@@ -608,6 +645,175 @@ export class DatabaseStorage implements IStorage {
       if (ct < maxPerWeek) eligible.push(userId);
     }
     return eligible;
+  }
+
+  async getCourses(): Promise<Course[]> {
+    return db.select().from(courses).where(eq(courses.published, true)).orderBy(asc(courses.sortOrder));
+  }
+
+  async getCourseBySlug(slug: string): Promise<Course | null> {
+    const [course] = await db.select().from(courses).where(eq(courses.slug, slug));
+    return course || null;
+  }
+
+  async getCourseLessons(courseId: string): Promise<Lesson[]> {
+    return db.select().from(lessons).where(eq(lessons.courseId, courseId)).orderBy(asc(lessons.sortOrder));
+  }
+
+  async getLessonBySlug(courseId: string, lessonSlug: string): Promise<Lesson | null> {
+    const [lesson] = await db.select().from(lessons).where(and(eq(lessons.courseId, courseId), eq(lessons.slug, lessonSlug)));
+    return lesson || null;
+  }
+
+  async getQuizForLesson(lessonId: string): Promise<Quiz | null> {
+    const [quiz] = await db.select().from(quizzes).where(eq(quizzes.lessonId, lessonId));
+    return quiz || null;
+  }
+
+  async enrollInCourse(userId: string, courseId: string): Promise<CourseEnrollment> {
+    await db.insert(courseEnrollments).values({ userId, courseId }).onConflictDoNothing();
+    const [enrollment] = await db.select().from(courseEnrollments).where(and(eq(courseEnrollments.userId, userId), eq(courseEnrollments.courseId, courseId)));
+    return enrollment;
+  }
+
+  async getEnrollment(userId: string, courseId: string): Promise<CourseEnrollment | null> {
+    const [enrollment] = await db.select().from(courseEnrollments).where(and(eq(courseEnrollments.userId, userId), eq(courseEnrollments.courseId, courseId)));
+    return enrollment || null;
+  }
+
+  async getUserEnrollments(userId: string): Promise<CourseEnrollment[]> {
+    return db.select().from(courseEnrollments).where(eq(courseEnrollments.userId, userId));
+  }
+
+  async markLessonComplete(userId: string, lessonId: string, courseId: string): Promise<LessonProgress> {
+    await db.insert(lessonProgress).values({ userId, lessonId, courseId }).onConflictDoNothing();
+    const [progress] = await db.select().from(lessonProgress).where(and(eq(lessonProgress.userId, userId), eq(lessonProgress.lessonId, lessonId)));
+    return progress;
+  }
+
+  async getLessonProgressForCourse(userId: string, courseId: string): Promise<LessonProgress[]> {
+    return db.select().from(lessonProgress).where(and(eq(lessonProgress.userId, userId), eq(lessonProgress.courseId, courseId)));
+  }
+
+  async submitQuizAttempt(userId: string, quizId: string, courseId: string, score: number, passed: boolean, answers: any): Promise<QuizAttempt> {
+    const [attempt] = await db.insert(quizAttempts).values({ userId, quizId, courseId, score, passed, answers }).returning();
+    return attempt;
+  }
+
+  async getQuizAttempts(userId: string, quizId: string): Promise<QuizAttempt[]> {
+    return db.select().from(quizAttempts).where(and(eq(quizAttempts.userId, userId), eq(quizAttempts.quizId, quizId)));
+  }
+
+  async completeCourse(userId: string, courseId: string, serialNumber: string): Promise<Certificate> {
+    const [cert] = await db.insert(certificates).values({ userId, courseId, serialNumber }).returning();
+    await db.update(courseEnrollments).set({ status: "completed", completedAt: new Date() }).where(and(eq(courseEnrollments.userId, userId), eq(courseEnrollments.courseId, courseId)));
+    return cert;
+  }
+
+  async getCertificate(userId: string, courseId: string): Promise<Certificate | null> {
+    const [cert] = await db.select().from(certificates).where(and(eq(certificates.userId, userId), eq(certificates.courseId, courseId)));
+    return cert || null;
+  }
+
+  async getUserCertificates(userId: string): Promise<Certificate[]> {
+    return db.select().from(certificates).where(eq(certificates.userId, userId));
+  }
+
+  async createCourse(course: InsertCourse): Promise<Course> {
+    const [created] = await db.insert(courses).values(course).returning();
+    return created;
+  }
+
+  async createLesson(lesson: InsertLesson): Promise<Lesson> {
+    const [created] = await db.insert(lessons).values(lesson).returning();
+    return created;
+  }
+
+  async createQuiz(quiz: InsertQuiz): Promise<Quiz> {
+    const [created] = await db.insert(quizzes).values(quiz).returning();
+    return created;
+  }
+
+  async getPrompts(params: { search?: string; category?: string; difficulty?: string; tool?: string; limit?: number; offset?: number }): Promise<{ prompts: Prompt[]; total: number }> {
+    const conditions: any[] = [];
+
+    if (params.search) {
+      conditions.push(
+        sql`(${prompts.title} ILIKE ${'%' + params.search + '%'} OR ${prompts.content} ILIKE ${'%' + params.search + '%'})`
+      );
+    }
+    if (params.category) {
+      conditions.push(eq(prompts.category, params.category));
+    }
+    if (params.difficulty) {
+      conditions.push(eq(prompts.difficulty, params.difficulty));
+    }
+    if (params.tool) {
+      conditions.push(eq(prompts.tool, params.tool));
+    }
+
+    const whereClause = conditions.length > 0 ? and(...conditions) : undefined;
+    const limit = params.limit || 12;
+    const offset = params.offset || 0;
+
+    const [totalResult] = await db.select({ count: count() }).from(prompts).where(whereClause);
+
+    const promptsList = await db
+      .select()
+      .from(prompts)
+      .where(whereClause)
+      .orderBy(asc(prompts.sortOrder), asc(prompts.title))
+      .limit(limit)
+      .offset(offset);
+
+    return { prompts: promptsList, total: totalResult.count };
+  }
+
+  async getPromptBySlug(slug: string): Promise<Prompt | null> {
+    const [prompt] = await db.select().from(prompts).where(eq(prompts.slug, slug));
+    return prompt || null;
+  }
+
+  async getPromptCategories(): Promise<{ category: string; count: number }[]> {
+    const results = await db
+      .select({ category: prompts.category, count: count() })
+      .from(prompts)
+      .groupBy(prompts.category)
+      .orderBy(desc(count()));
+    return results.map((r) => ({ category: r.category, count: r.count }));
+  }
+
+  async createPrompt(prompt: InsertPrompt): Promise<Prompt> {
+    const [created] = await db.insert(prompts).values(prompt).returning();
+    return created;
+  }
+
+  async togglePromptFavorite(userId: string, promptId: string): Promise<boolean> {
+    const [existing] = await db
+      .select()
+      .from(promptFavorites)
+      .where(and(eq(promptFavorites.userId, userId), eq(promptFavorites.promptId, promptId)));
+
+    if (existing) {
+      await db.delete(promptFavorites).where(eq(promptFavorites.id, existing.id));
+      return false;
+    }
+
+    await db.insert(promptFavorites).values({ userId, promptId });
+    return true;
+  }
+
+  async getPromptFavoriteIds(userId: string): Promise<string[]> {
+    const favorites = await db
+      .select({ promptId: promptFavorites.promptId })
+      .from(promptFavorites)
+      .where(eq(promptFavorites.userId, userId));
+    return favorites.map((f) => f.promptId);
+  }
+
+  async getPromptCount(): Promise<number> {
+    const result = await db.select({ count: sql<number>`count(*)` }).from(prompts);
+    return Number(result[0].count);
   }
 }
 

@@ -315,21 +315,68 @@ export async function seedDatabase() {
     const toolCount = await storage.getToolCount();
     if (toolCount > 0) {
       console.log(`Database already has ${toolCount} tools, skipping seed`);
-      return;
+    } else {
+      console.log("Seeding database with tools...");
+      for (const tool of toolsSeedData) {
+        await storage.createTool(tool);
+      }
+      console.log(`Seeded ${toolsSeedData.length} tools`);
+
+      console.log("Seeding newsletters...");
+      for (const nl of newslettersSeedData) {
+        await storage.createNewsletter(nl);
+      }
+      console.log(`Seeded ${newslettersSeedData.length} newsletters`);
     }
 
-    console.log("Seeding database with tools...");
-    for (const tool of toolsSeedData) {
-      await storage.createTool(tool);
-    }
-    console.log(`Seeded ${toolsSeedData.length} tools`);
-
-    console.log("Seeding newsletters...");
-    for (const nl of newslettersSeedData) {
-      await storage.createNewsletter(nl);
-    }
-    console.log(`Seeded ${newslettersSeedData.length} newsletters`);
+    await seedCoursesAndPrompts();
   } catch (error) {
     console.error("Error seeding database:", error);
+  }
+}
+
+async function seedCoursesAndPrompts() {
+  const { courseData } = await import("./course-content");
+  const { promptData } = await import("./prompt-content");
+
+  const existingCourses = await storage.getCourses();
+  if (existingCourses.length === 0) {
+    console.log("Seeding courses...");
+    for (const data of courseData) {
+      const course = await storage.createCourse({
+        ...data.course,
+        totalLessons: data.lessons.length,
+      });
+      for (const lesson of data.lessons) {
+        const createdLesson = await storage.createLesson({
+          ...lesson,
+          courseId: course.id,
+        });
+        const quiz = data.quizzes.find((q) => q.lessonSlug === lesson.slug);
+        if (quiz) {
+          await storage.createQuiz({
+            lessonId: createdLesson.id,
+            courseId: course.id,
+            title: quiz.title,
+            questions: quiz.questions,
+            passingScore: quiz.passingScore,
+          });
+        }
+      }
+    }
+    console.log(`Seeded ${courseData.length} courses with lessons and quizzes`);
+  } else {
+    console.log(`Database already has ${existingCourses.length} courses, skipping course seed`);
+  }
+
+  const promptCount = await storage.getPromptCount();
+  if (promptCount === 0) {
+    console.log("Seeding prompts...");
+    for (const prompt of promptData) {
+      await storage.createPrompt(prompt);
+    }
+    console.log(`Seeded ${promptData.length} prompts`);
+  } else {
+    console.log(`Database already has ${promptCount} prompts, skipping prompt seed`);
   }
 }

@@ -16,6 +16,8 @@ import AINewsPage from "@/pages/ai-news";
 import CategoryPage from "@/pages/category";
 import AuthPage from "@/pages/auth";
 import AdminPage from "@/pages/admin";
+import LearningPage from "@/pages/learning";
+import PromptLibraryPage from "@/pages/prompt-library";
 import UnsubscribePage from "@/pages/unsubscribe";
 import NotFound from "@/pages/not-found";
 import { Loader2 } from "lucide-react";
@@ -161,6 +163,21 @@ function AppRouter() {
       </Route>
       <Route path="/newsletters">
         <ProtectedRoute component={NewslettersPage} />
+      </Route>
+      <Route path="/prompts/:slug">
+        <PublicToolsLayout><PromptLibraryPage /></PublicToolsLayout>
+      </Route>
+      <Route path="/prompts">
+        <PublicToolsLayout><PromptLibraryPage /></PublicToolsLayout>
+      </Route>
+      <Route path="/learning/:courseSlug/:lessonSlug">
+        <ProtectedRoute component={LearningPage} />
+      </Route>
+      <Route path="/learning/:courseSlug">
+        <ProtectedRoute component={LearningPage} />
+      </Route>
+      <Route path="/learning">
+        <ProtectedRoute component={LearningPage} />
       </Route>
       <Route path="/admin">
         <ProtectedRoute component={AdminPage} />
