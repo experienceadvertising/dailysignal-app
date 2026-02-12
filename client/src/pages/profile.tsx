@@ -1,4 +1,5 @@
 import { useAuth } from "@/hooks/use-auth";
+import { SEOHead } from "@/components/seo-head";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -98,6 +99,7 @@ export default function ProfilePage() {
 
   return (
     <div className="space-y-8 max-w-3xl mx-auto">
+      <SEOHead title="Your Profile — DailySignal.app" description="Manage your DailySignal.app profile, notification preferences, and bookmarked AI tools." canonicalPath="/profile" />
       <h1 className="text-3xl font-bold">Profile</h1>
 
       <Card className="p-6">

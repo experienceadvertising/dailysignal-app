@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useAuth } from "@/hooks/use-auth";
+import { SEOHead } from "@/components/seo-head";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useRoute, useLocation } from "wouter";
 import { Card } from "@/components/ui/card";
@@ -94,6 +95,7 @@ function PromptListing() {
 
   return (
     <div className="max-w-5xl mx-auto">
+      <SEOHead title="50+ Ready-to-Use AI Prompt Templates" description="Browse our curated library of 50+ expert-crafted AI prompt templates for writing, marketing, coding, business, and more. Copy any prompt with one click and get better results from ChatGPT, Claude, and Gemini." keywords="AI prompts, ChatGPT prompts, prompt templates, AI prompt library, prompt engineering templates, Claude prompts, Gemini prompts, free AI prompts" canonicalPath="/prompts" />
       <div className="mb-8">
         <div className="flex items-center gap-3 mb-2">
           <BookOpen className="w-7 h-7 text-primary" />
@@ -346,6 +348,14 @@ function PromptDetail() {
 
   return (
     <div className="max-w-3xl mx-auto">
+      {prompt && (
+        <SEOHead
+          title={prompt.title}
+          description={prompt.description}
+          canonicalPath={`/prompts/${prompt.slug}`}
+          keywords={prompt.tags?.join(", ")}
+        />
+      )}
       <Button
         variant="ghost"
         size="sm"

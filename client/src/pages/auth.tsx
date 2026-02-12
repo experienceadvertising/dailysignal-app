@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useLocation } from "wouter";
+import { SEOHead } from "@/components/seo-head";
 import { useMutation } from "@tanstack/react-query";
 import { queryClient } from "@/lib/queryClient";
 import { Button } from "@/components/ui/button";
@@ -18,6 +19,7 @@ export default function AuthPage() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-background to-purple-50 dark:from-indigo-950/20 dark:via-background dark:to-purple-950/20 flex items-center justify-center p-4">
+      <SEOHead title="Sign Up or Log In — DailySignal.app" description="Create your free account to access AI courses with certificates, 50+ prompt templates, 1,400+ curated AI tools, personalized recommendations, and daily AI tips." keywords="DailySignal login, DailySignal sign up, AI platform login, free AI account" canonicalPath="/auth" />
       <div className="w-full max-w-md space-y-6">
         <div className="text-center space-y-2">
           <button onClick={() => navigate("/")} className="inline-flex items-center gap-2 mx-auto" data-testid="link-auth-logo">

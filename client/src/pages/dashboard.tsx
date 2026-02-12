@@ -1,5 +1,6 @@
 import { useState, useCallback, useEffect } from "react";
 import { useAuth } from "@/hooks/use-auth";
+import { SEOHead } from "@/components/seo-head";
 import { useQuery, useMutation, useQueryClient, useInfiniteQuery } from "@tanstack/react-query";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -677,6 +678,7 @@ export default function DashboardPage() {
 
   return (
     <div className="space-y-6">
+      <SEOHead title="Your AI Dashboard — Personalized Tips & Tools" description="Your personalized AI dashboard with daily tips, tool recommendations, and curated strategies matched to your industry, skill level, and goals." canonicalPath="/dashboard" />
       <InstallPrompt />
       <NotificationPrompt />
       <div>

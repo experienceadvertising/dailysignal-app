@@ -1,4 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
+import { SEOHead } from "@/components/seo-head";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -36,6 +37,7 @@ export default function NewslettersPage() {
 
   return (
     <div className="space-y-8 max-w-4xl mx-auto">
+      <SEOHead title="AI Newsletter Archive — DailySignal.app" description="Browse past editions of our personalized AI newsletter featuring curated tips, tool recommendations, and industry insights delivered to your inbox." canonicalPath="/newsletters" />
       <div>
         <h1 className="text-3xl font-bold" data-testid="text-newsletters-title">Newsletter Archive</h1>
         <p className="text-muted-foreground mt-1">Browse past editions and the latest AI news from around the web.</p>

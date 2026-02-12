@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useAuth } from "@/hooks/use-auth";
+import { SEOHead } from "@/components/seo-head";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useRoute, useLocation, useParams } from "wouter";
 import { Card } from "@/components/ui/card";
@@ -89,6 +90,7 @@ function CourseListing() {
 
   return (
     <div className="max-w-5xl mx-auto">
+      <SEOHead title="Free AI Courses with Certificates — Beginner to Advanced" description="Take 3 comprehensive, free AI courses covering fundamentals, prompt engineering, and business automation. Earn certificates and master tools like ChatGPT, Claude, and Gemini." keywords="free AI courses, AI certification, learn AI, prompt engineering course, AI for business, AI training free, online AI classes" canonicalPath="/learning" />
       <div className="mb-8">
         <div className="flex items-center gap-3 mb-2">
           <GraduationCap className="w-7 h-7 text-primary" />

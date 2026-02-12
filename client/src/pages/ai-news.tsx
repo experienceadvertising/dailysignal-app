@@ -1,4 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
+import { SEOHead } from "@/components/seo-head";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -35,6 +36,7 @@ export default function AINewsPage() {
 
   return (
     <div className="space-y-6 max-w-4xl mx-auto">
+      <SEOHead title="Breaking AI News — Latest from Top Tech Sources" description="Stay updated with the latest AI news aggregated from Hacker News, TechCrunch, The Verge, WIRED, and Ars Technica. Real-time updates on AI breakthroughs, product launches, and industry trends." keywords="AI news, artificial intelligence news, AI updates, tech news AI, ChatGPT news, AI industry news, machine learning news" canonicalPath="/news" />
       <div className="flex items-start justify-between gap-4 flex-wrap">
         <div>
           <div className="flex items-center gap-2.5 mb-1">
