@@ -78,10 +78,15 @@ function PublicToolsLayout({ children }: { children: React.ReactNode }) {
             </div>
             <span className="font-bold text-lg hidden sm:block">DailySignal.app</span>
           </a>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2">
             <a href="/auth">
-              <button className="inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 bg-primary text-primary-foreground min-h-9 px-4 py-2" data-testid="button-login">
+              <button className="inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 border border-input bg-background min-h-9 px-4 py-2 hover-elevate" data-testid="button-login">
                 Log In
+              </button>
+            </a>
+            <a href="/auth?mode=register">
+              <button className="inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 bg-primary text-primary-foreground min-h-9 px-4 py-2" data-testid="button-signup-free">
+                Sign Up Free
               </button>
             </a>
           </div>
