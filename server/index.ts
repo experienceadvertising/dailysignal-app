@@ -4,6 +4,7 @@ import { serveStatic } from "./static";
 import { createServer } from "http";
 import { seedDatabase } from "./seed";
 import { startCourseRefreshScheduler } from "./course-refresh";
+import { startEmailScheduler } from "./email-service";
 
 const app = express();
 const httpServer = createServer(app);
@@ -102,6 +103,7 @@ app.use((req, res, next) => {
     () => {
       log(`serving on port ${port}`);
       startCourseRefreshScheduler();
+      startEmailScheduler();
     },
   );
 })();

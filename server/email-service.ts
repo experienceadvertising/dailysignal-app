@@ -899,6 +899,52 @@ export async function sendTestEmail(email: string): Promise<boolean> {
   return false;
 }
 
+let emailSchedulerInterval: NodeJS.Timeout | null = null;
+
+export function startEmailScheduler() {
+  const client = getPostmarkClient();
+  if (!client) {
+    console.log("Email scheduler: Postmark not configured, skipping automatic emails");
+    return;
+  }
+
+  console.log("Email scheduler started — daily emails at ~9 AM UTC, weekly digest on Mondays");
+
+  const checkAndSend = async () => {
+    const now = new Date();
+    const hour = now.getUTCHours();
+    const dayOfWeek = now.getUTCDay();
+
+    if (hour === 9) {
+      try {
+        if (dayOfWeek === 1) {
+          const weeklyResult = await sendPersonalizedEmails("weekly");
+          console.log(`[Email Scheduler] Weekly digest sent: ${weeklyResult.sent} sent, ${weeklyResult.skipped} skipped, ${weeklyResult.errors} errors`);
+        }
+
+        const dailyResult = await sendPersonalizedEmails("daily");
+        console.log(`[Email Scheduler] Daily emails sent: ${dailyResult.sent} sent, ${dailyResult.skipped} skipped, ${dailyResult.errors} errors`);
+      } catch (err) {
+        console.error("[Email Scheduler] Failed to send scheduled emails:", err);
+      }
+    }
+  };
+
+  emailSchedulerInterval = setInterval(checkAndSend, 60 * 60 * 1000);
+
+  const now = new Date();
+  if (now.getUTCHours() === 9) {
+    checkAndSend();
+  }
+}
+
+export function stopEmailScheduler() {
+  if (emailSchedulerInterval) {
+    clearInterval(emailSchedulerInterval);
+    emailSchedulerInterval = null;
+  }
+}
+
 export async function sendNewUserNotification(newUserEmail: string, firstName: string, authMethod: string): Promise<boolean> {
   const client = getPostmarkClient();
   const senderEmail = process.env.POSTMARK_SENDER_EMAIL || "info@dailysignal.app";
