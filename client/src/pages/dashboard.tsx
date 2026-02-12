@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { Link } from "wouter";
 import { ToolCard } from "@/components/tool-card";
+import { InstallPrompt } from "@/components/install-prompt";
 import { apiRequest } from "@/lib/queryClient";
 
 interface FeedItemData {
@@ -676,6 +677,7 @@ export default function DashboardPage() {
 
   return (
     <div className="space-y-6">
+      <InstallPrompt />
       <NotificationPrompt />
       <div>
         <div className="flex items-center justify-between gap-4 flex-wrap">
