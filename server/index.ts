@@ -85,6 +85,31 @@ app.use((req, res, next) => {
   if (process.env.NODE_ENV === "production") {
     serveStatic(app);
   } else {
+    const { injectOgMeta } = await import("./og-meta");
+    const fs = await import("fs");
+    const path = await import("path");
+
+    app.use((req, res, next) => {
+      const ua = (req.headers["user-agent"] || "").toLowerCase();
+      const isCrawler = /facebookexternalhit|twitterbot|linkedinbot|slackbot|telegrambot|whatsapp|discordbot|googlebot|bingbot|applebot|iframely|embedly/i.test(ua);
+      if (!isCrawler) return next();
+      if (req.path.startsWith("/api") || req.path.includes(".")) return next();
+
+      const clientTemplate = path.resolve(
+        import.meta.dirname,
+        "..",
+        "client",
+        "index.html",
+      );
+      try {
+        const html = fs.readFileSync(clientTemplate, "utf-8");
+        const injected = injectOgMeta(html, req.originalUrl);
+        res.status(200).set({ "Content-Type": "text/html" }).end(injected);
+      } catch {
+        next();
+      }
+    });
+
     const { setupVite } = await import("./vite");
     await setupVite(httpServer, app);
   }
