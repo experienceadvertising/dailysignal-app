@@ -194,7 +194,7 @@ function FeaturesSection() {
         <FeatureCard
           icon={Mail}
           title="Email Newsletters"
-          description="Choose daily or weekly email digests packed with personalized AI tips, new tool spotlights, and curated strategies. Every email is tailored to your industry and goals — plus browse the full newsletter archive anytime."
+          description="Choose daily or weekly email digests packed with personalized AI tips, new tool spotlights, and curated strategies. Every email is tailored to your industry and goals."
           testId="card-feature-email"
         />
         <FeatureCard
@@ -542,7 +542,7 @@ function FAQSection() {
     },
     {
       question: "Can I get AI updates by email?",
-      answer: "Yes. Choose between daily or weekly email digests. Each email includes personalized AI tips, new tool spotlights, and actionable strategies tailored to your industry and goals. You can also browse the full newsletter archive on the platform. Change your email frequency or unsubscribe at any time from your profile settings.",
+      answer: "Yes. Choose between daily or weekly email digests. Each email includes personalized AI tips, new tool spotlights, and actionable strategies tailored to your industry and goals. Change your email frequency or unsubscribe at any time from your profile settings.",
     },
     {
       question: "What is the best AI tool for beginners?",

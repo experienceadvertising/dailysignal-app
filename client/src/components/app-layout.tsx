@@ -26,7 +26,7 @@ import {
   SidebarHeader,
   SidebarFooter,
 } from "@/components/ui/sidebar";
-import { LayoutDashboard, Search, User, Mail, Sparkles, LogOut, Zap, ShieldCheck, UserPlus, Send, GraduationCap, BookOpen } from "lucide-react";
+import { LayoutDashboard, Search, User, Sparkles, LogOut, Zap, ShieldCheck, UserPlus, Send, GraduationCap, BookOpen } from "lucide-react";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 
@@ -36,7 +36,6 @@ const navItems = [
   { title: "Tools", url: "/tools", icon: Search },
   { title: "Learning", url: "/learning", icon: GraduationCap },
   { title: "Prompts", url: "/prompts", icon: BookOpen },
-  { title: "Newsletters", url: "/newsletters", icon: Mail },
   { title: "Profile", url: "/profile", icon: User },
 ];
 
