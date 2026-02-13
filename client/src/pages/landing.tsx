@@ -622,21 +622,23 @@ export default function LandingPage() {
               <span className="font-bold text-lg hidden sm:block">DailySignal.app</span>
             </div>
           </Link>
-          <div className="flex items-center gap-3 flex-wrap">
-            <Link href="/tools">
-              <Button variant="ghost" data-testid="link-browse-tools">Tools</Button>
-            </Link>
-            <Link href="/prompts">
-              <Button variant="ghost" data-testid="link-browse-prompts">Prompts</Button>
-            </Link>
-            <Link href="/articles">
-              <Button variant="ghost" data-testid="link-browse-articles">Articles</Button>
-            </Link>
+          <div className="flex items-center gap-2">
+            <div className="hidden md:flex items-center gap-1">
+              <Link href="/tools">
+                <Button variant="ghost" size="sm" data-testid="link-browse-tools">Tools</Button>
+              </Link>
+              <Link href="/prompts">
+                <Button variant="ghost" size="sm" data-testid="link-browse-prompts">Prompts</Button>
+              </Link>
+              <Link href="/articles">
+                <Button variant="ghost" size="sm" data-testid="link-browse-articles">Articles</Button>
+              </Link>
+            </div>
             <Link href="/auth">
-              <Button variant="outline" data-testid="button-login">Log In</Button>
+              <Button variant="outline" size="sm" data-testid="button-login">Log In</Button>
             </Link>
             <Link href="/auth?mode=register">
-              <Button data-testid="button-signup-free">Sign Up Free</Button>
+              <Button size="sm" data-testid="button-signup-free">Sign Up Free</Button>
             </Link>
           </div>
         </div>
