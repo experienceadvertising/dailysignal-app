@@ -707,6 +707,7 @@ function SavedItemsSection({ savedIds, allItems, onToggleSave, onDismiss }: {
 
 export default function DashboardPage() {
   const { user } = useAuth();
+  const { toast } = useToast();
   const qc = useQueryClient();
   const [activeFilter, setActiveFilter] = useState<string>("all");
   const filterScrollRef = useRef<HTMLDivElement>(null);
@@ -722,6 +723,7 @@ export default function DashboardPage() {
   const {
     data: feedData,
     isLoading: feedLoading,
+    isFetching: feedRefreshing,
     fetchNextPage,
     hasNextPage,
     isFetchingNextPage,
@@ -860,11 +862,14 @@ export default function DashboardPage() {
             <Button
               variant="ghost"
               size="icon"
-              onClick={() => qc.invalidateQueries({ queryKey: ["/api/feed"] })}
-              disabled={feedLoading}
+              onClick={() => {
+                qc.resetQueries({ queryKey: ["/api/feed"] });
+                toast({ title: "Feed refreshed", description: "Your feed has been updated." });
+              }}
+              disabled={feedRefreshing}
               data-testid="button-refresh-feed"
             >
-              <RefreshCw className={`w-4 h-4 ${feedLoading ? "animate-spin" : ""}`} />
+              <RefreshCw className={`w-4 h-4 ${feedRefreshing ? "animate-spin" : ""}`} />
             </Button>
           </div>
 
