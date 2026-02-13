@@ -265,8 +265,18 @@ export class DatabaseStorage implements IStorage {
 
     const allTools = await db.select().from(tools);
 
+    const userCurrentTools = new Set(
+      (profile.currentTools || []).map((t) => t.toLowerCase())
+    );
+
     const scored = allTools.map((tool) => {
       let score = 0;
+
+      if (userCurrentTools.size > 0 && userCurrentTools.has(tool.name.toLowerCase())) {
+        score = -100;
+        return { tool, score };
+      }
+
       if (targetCategories.size > 0 && targetCategories.has(tool.category)) {
         score += 3;
       }

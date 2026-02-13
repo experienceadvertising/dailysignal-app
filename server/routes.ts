@@ -28,6 +28,9 @@ const profileSchema = z.object({
   jobTitle: z.string().nullable().optional(),
   aiExperienceLevel: z.enum(["beginner", "intermediate", "advanced"]).nullable().optional(),
   interests: z.array(z.string()).nullable().optional(),
+  teamSize: z.string().nullable().optional(),
+  currentTools: z.array(z.string()).nullable().optional(),
+  biggestPainPoint: z.string().nullable().optional(),
   emailFrequency: z.enum(["daily", "weekly", "important_only"]).optional().default("daily"),
   emailNotifications: z.string().optional(),
   pushNotifications: z.string().optional(),
@@ -526,6 +529,19 @@ export async function registerRoutes(
         if (cats) cats.forEach((c) => targetCategories.add(c));
       }
 
+      const painPointToInterests: Record<string, string[]> = {
+        content_creation: ["writing", "design", "video_audio", "marketing"],
+        data_entry: ["productivity", "data", "business_ops"],
+        research: ["research", "data", "coding"],
+        communication: ["writing", "customer_support", "productivity"],
+        project_management: ["productivity", "business_ops"],
+        customer_engagement: ["customer_support", "marketing", "business_ops"],
+      };
+
+      const painPointInterests = profile?.biggestPainPoint
+        ? new Set(painPointToInterests[profile.biggestPainPoint] || [])
+        : new Set<string>();
+
       const scored = feedItems
         .filter((item) => !dismissed.includes(item.id))
         .map((item) => {
@@ -559,6 +575,15 @@ export async function registerRoutes(
 
           if (item.industries.length === 0 && item.interests.length === 0) {
             score += 1;
+          }
+
+          if (painPointInterests.size > 0) {
+            for (const interest of item.interests) {
+              if (painPointInterests.has(interest)) {
+                score += 2;
+                break;
+              }
+            }
           }
 
           return { ...item, score };

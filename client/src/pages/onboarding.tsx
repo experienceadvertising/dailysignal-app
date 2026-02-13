@@ -12,7 +12,7 @@ import { apiRequest, queryClient } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/use-auth";
 import { SEOHead } from "@/components/seo-head";
-import { Sparkles, ArrowLeft, ArrowRight, Check, Target, Briefcase, Brain, Lightbulb, Mail } from "lucide-react";
+import { Sparkles, ArrowLeft, ArrowRight, Check, Target, Briefcase, Brain, Lightbulb, Mail, Zap, Users } from "lucide-react";
 
 const industries = [
   "Marketing", "Sales", "Software Development", "Design", "Product Management",
@@ -33,7 +33,29 @@ const interestOptions = [
   { value: "business_ops", label: "Business Operations" },
 ];
 
-const TOTAL_STEPS = 5;
+const popularToolOptions = [
+  { value: "chatgpt", label: "ChatGPT" },
+  { value: "claude", label: "Claude" },
+  { value: "gemini", label: "Gemini" },
+  { value: "midjourney", label: "Midjourney" },
+  { value: "copilot", label: "GitHub Copilot" },
+  { value: "canva_ai", label: "Canva AI" },
+  { value: "notion_ai", label: "Notion AI" },
+  { value: "grammarly", label: "Grammarly" },
+  { value: "perplexity", label: "Perplexity" },
+  { value: "cursor", label: "Cursor" },
+];
+
+const painPointOptions = [
+  { value: "content_creation", label: "Creating content", desc: "Writing, editing, or producing media takes too long" },
+  { value: "data_entry", label: "Repetitive data work", desc: "Manual data entry, formatting, or cleanup tasks" },
+  { value: "research", label: "Research & analysis", desc: "Finding, synthesizing, and making sense of information" },
+  { value: "communication", label: "Communication overload", desc: "Too many emails, messages, or meetings to keep up with" },
+  { value: "project_management", label: "Staying organized", desc: "Managing tasks, deadlines, and workflows across projects" },
+  { value: "customer_engagement", label: "Customer engagement", desc: "Handling support requests, follow-ups, or outreach at scale" },
+];
+
+const TOTAL_STEPS = 7;
 
 const steps = [
   {
@@ -52,9 +74,19 @@ const steps = [
     subtitle: "We'll match recommendations to your comfort level.",
   },
   {
+    icon: Zap,
+    title: "What takes up too much of your time?",
+    subtitle: "We'll focus your tips on the tasks that slow you down most.",
+  },
+  {
     icon: Lightbulb,
     title: "What areas interest you most?",
     subtitle: "Pick as many as you like — we'll prioritize these topics.",
+  },
+  {
+    icon: Users,
+    title: "Almost done — a couple quick details",
+    subtitle: "This helps us fine-tune recommendations for your situation.",
   },
   {
     icon: Mail,
@@ -74,6 +106,9 @@ export default function OnboardingPage() {
   const [industry, setIndustry] = useState("");
   const [jobTitle, setJobTitle] = useState("");
   const [aiExperience, setAiExperience] = useState("");
+  const [currentTools, setCurrentTools] = useState<string[]>([]);
+  const [biggestPainPoint, setBiggestPainPoint] = useState("");
+  const [teamSize, setTeamSize] = useState("");
   const [interests, setInterests] = useState<string[]>([]);
   const [contactEmail, setContactEmail] = useState(user?.email || "");
   const [emailFrequency, setEmailFrequency] = useState("daily");
@@ -88,6 +123,9 @@ export default function OnboardingPage() {
         jobTitle: jobTitle || null,
         aiExperienceLevel: aiExperience || null,
         interests: interests.length > 0 ? interests : null,
+        teamSize: teamSize || null,
+        currentTools: currentTools.length > 0 ? currentTools : null,
+        biggestPainPoint: biggestPainPoint || null,
         emailFrequency,
         onboardingCompleted: "true",
       });
@@ -110,6 +148,12 @@ export default function OnboardingPage() {
     );
   };
 
+  const toggleTool = (value: string) => {
+    setCurrentTools((prev) =>
+      prev.includes(value) ? prev.filter((v) => v !== value) : [...prev, value]
+    );
+  };
+
   const isValidEmail = (email: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
   const handleNext = () => {
@@ -125,7 +169,7 @@ export default function OnboardingPage() {
     if (step === 0) return !!primaryGoal;
     if (step === 1) return !!employmentStatus;
     if (step === 2) return !!aiExperience;
-    if (step === 4) return isValidEmail(contactEmail);
+    if (step === 6) return isValidEmail(contactEmail);
     return true;
   };
 
@@ -252,28 +296,74 @@ export default function OnboardingPage() {
           )}
 
           {step === 2 && (
-            <RadioGroup value={aiExperience} onValueChange={setAiExperience} className="space-y-3">
-              {[
-                {
-                  value: "beginner",
-                  label: "Just getting started",
-                  desc: "I've heard about AI tools but haven't used many yet",
-                },
-                {
-                  value: "intermediate",
-                  label: "I use a few AI tools",
-                  desc: "I'm comfortable with ChatGPT, Canva AI, or similar tools",
-                },
-                {
-                  value: "advanced",
-                  label: "I'm an AI power user",
-                  desc: "I use multiple AI tools daily and love exploring new ones",
-                },
-              ].map((opt) => (
+            <div className="space-y-6">
+              <RadioGroup value={aiExperience} onValueChange={setAiExperience} className="space-y-3">
+                {[
+                  {
+                    value: "beginner",
+                    label: "Just getting started",
+                    desc: "I've heard about AI tools but haven't used many yet",
+                  },
+                  {
+                    value: "intermediate",
+                    label: "I use a few AI tools",
+                    desc: "I'm comfortable with ChatGPT, Canva AI, or similar tools",
+                  },
+                  {
+                    value: "advanced",
+                    label: "I'm an AI power user",
+                    desc: "I use multiple AI tools daily and love exploring new ones",
+                  },
+                ].map((opt) => (
+                  <label
+                    key={opt.value}
+                    className={`flex items-start gap-3 p-4 rounded-md border cursor-pointer transition-colors ${aiExperience === opt.value ? "border-primary bg-primary/5" : ""}`}
+                    data-testid={`radio-experience-${opt.value}`}
+                  >
+                    <RadioGroupItem value={opt.value} className="mt-0.5" />
+                    <div>
+                      <p className="font-medium">{opt.label}</p>
+                      <p className="text-sm text-muted-foreground">{opt.desc}</p>
+                    </div>
+                  </label>
+                ))}
+              </RadioGroup>
+
+              {(aiExperience === "intermediate" || aiExperience === "advanced") && (
+                <div className="space-y-3 pt-1">
+                  <p className="text-sm font-medium">Which tools do you already use?</p>
+                  <p className="text-xs text-muted-foreground">We'll recommend complementary tools instead of ones you already have.</p>
+                  <div className="flex flex-wrap gap-2">
+                    {popularToolOptions.map((opt) => {
+                      const isSelected = currentTools.includes(opt.value);
+                      return (
+                        <Badge
+                          key={opt.value}
+                          variant={isSelected ? "default" : "outline"}
+                          className={`cursor-pointer px-3 py-2 text-sm toggle-elevate ${isSelected ? "toggle-elevated" : ""}`}
+                          onClick={() => toggleTool(opt.value)}
+                          data-testid={`badge-tool-${opt.value}`}
+                        >
+                          {opt.label}
+                        </Badge>
+                      );
+                    })}
+                  </div>
+                  {currentTools.length > 0 && (
+                    <p className="text-xs text-muted-foreground">{currentTools.length} selected</p>
+                  )}
+                </div>
+              )}
+            </div>
+          )}
+
+          {step === 3 && (
+            <RadioGroup value={biggestPainPoint} onValueChange={setBiggestPainPoint} className="space-y-3">
+              {painPointOptions.map((opt) => (
                 <label
                   key={opt.value}
-                  className={`flex items-start gap-3 p-4 rounded-md border cursor-pointer transition-colors ${aiExperience === opt.value ? "border-primary bg-primary/5" : ""}`}
-                  data-testid={`radio-experience-${opt.value}`}
+                  className={`flex items-start gap-3 p-4 rounded-md border cursor-pointer transition-colors ${biggestPainPoint === opt.value ? "border-primary bg-primary/5" : ""}`}
+                  data-testid={`radio-pain-${opt.value}`}
                 >
                   <RadioGroupItem value={opt.value} className="mt-0.5" />
                   <div>
@@ -285,7 +375,7 @@ export default function OnboardingPage() {
             </RadioGroup>
           )}
 
-          {step === 3 && (
+          {step === 4 && (
             <div className="space-y-3">
               <p className="text-sm text-muted-foreground">Select all that apply:</p>
               <div className="flex flex-wrap gap-2">
@@ -312,7 +402,35 @@ export default function OnboardingPage() {
             </div>
           )}
 
-          {step === 4 && (
+          {step === 5 && (
+            <div className="space-y-5">
+              <div className="space-y-3">
+                <p className="text-sm font-medium">How big is your team?</p>
+                <RadioGroup value={teamSize} onValueChange={setTeamSize} className="space-y-3">
+                  {[
+                    { value: "solo", label: "Just me", desc: "I work independently" },
+                    { value: "small", label: "2 – 10 people", desc: "Small team or startup" },
+                    { value: "medium", label: "11 – 50 people", desc: "Growing team or department" },
+                    { value: "large", label: "50+ people", desc: "Large organization or enterprise" },
+                  ].map((opt) => (
+                    <label
+                      key={opt.value}
+                      className={`flex items-start gap-3 p-4 rounded-md border cursor-pointer transition-colors ${teamSize === opt.value ? "border-primary bg-primary/5" : ""}`}
+                      data-testid={`radio-team-${opt.value}`}
+                    >
+                      <RadioGroupItem value={opt.value} className="mt-0.5" />
+                      <div>
+                        <p className="font-medium">{opt.label}</p>
+                        <p className="text-sm text-muted-foreground">{opt.desc}</p>
+                      </div>
+                    </label>
+                  ))}
+                </RadioGroup>
+              </div>
+            </div>
+          )}
+
+          {step === 6 && (
             <div className="space-y-5">
               <div className="space-y-2">
                 <label className="text-sm font-medium">Your email address</label>
