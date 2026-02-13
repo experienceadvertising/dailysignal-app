@@ -328,6 +328,17 @@ export async function registerRoutes(
     }
   });
 
+  app.get("/api/tools/newest-yc", async (req, res) => {
+    try {
+      const limit = req.query.limit ? parseInt(req.query.limit as string) : 6;
+      const tools = await storage.getNewestYCTools(limit);
+      res.json(tools);
+    } catch (error) {
+      console.error("Error fetching newest YC tools:", error);
+      res.status(500).json({ message: "Failed to fetch newest YC tools" });
+    }
+  });
+
   app.get("/api/tools/:slug/similar", async (req, res) => {
     try {
       const tool = await storage.getToolBySlug(req.params.slug);

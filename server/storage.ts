@@ -43,6 +43,7 @@ export interface IStorage {
   createTool(tool: InsertTool): Promise<Tool>;
   getToolCount(): Promise<number>;
   getNewToolsThisWeek(): Promise<Tool[]>;
+  getNewestYCTools(limit?: number): Promise<Tool[]>;
 
   getBookmarkedToolIds(userId: string): Promise<string[]>;
   toggleBookmark(userId: string, toolId: string): Promise<boolean>;
@@ -346,6 +347,13 @@ export class DatabaseStorage implements IStorage {
       .where(sql`${tools.createdAt} >= ${weekAgo}`)
       .orderBy(sql`${tools.createdAt} DESC`)
       .limit(20);
+  }
+
+  async getNewestYCTools(limit = 6): Promise<Tool[]> {
+    return db.select().from(tools)
+      .where(eq(tools.source, "yc"))
+      .orderBy(sql`${tools.createdAt} DESC`)
+      .limit(limit);
   }
 
   async getBookmarkedToolIds(userId: string): Promise<string[]> {

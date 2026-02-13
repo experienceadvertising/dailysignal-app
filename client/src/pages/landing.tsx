@@ -409,6 +409,62 @@ function PopularToolsSection() {
   );
 }
 
+function NewestYCToolsSection() {
+  const { data: ycTools, isLoading } = useQuery<Tool[]>({
+    queryKey: ["/api/tools/newest-yc"],
+  });
+
+  return (
+    <section className="border-t bg-muted/30" data-testid="section-newest-yc">
+      <div className="max-w-6xl mx-auto px-4 py-20">
+        <div className="text-center space-y-4 mb-14">
+          <div className="flex items-center justify-center gap-2">
+            <Badge variant="secondary" className="text-xs font-medium px-2.5 py-0.5">
+              <Rocket className="w-3 h-3 mr-1" />
+              Y Combinator
+            </Badge>
+          </div>
+          <h2 className="text-3xl font-bold">Newest from Y Combinator</h2>
+          <p className="text-muted-foreground text-lg max-w-xl mx-auto">
+            The latest AI startups backed by Y Combinator, synced daily to keep you ahead of the curve.
+          </p>
+        </div>
+        {isLoading ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {[1, 2, 3, 4, 5, 6].map((i) => (
+              <Card key={i} className="p-5 space-y-3 animate-pulse">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-md bg-muted" />
+                  <div className="space-y-2 flex-1">
+                    <div className="h-4 bg-muted rounded w-24" />
+                    <div className="h-3 bg-muted rounded w-16" />
+                  </div>
+                </div>
+                <div className="h-3 bg-muted rounded w-full" />
+                <div className="h-3 bg-muted rounded w-3/4" />
+              </Card>
+            ))}
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {ycTools?.map((tool) => (
+              <ToolPreviewCard key={tool.id} tool={tool} />
+            ))}
+          </div>
+        )}
+        <div className="text-center mt-10">
+          <Link href="/tools?source=yc">
+            <Button variant="outline" size="lg" className="font-semibold" data-testid="button-browse-yc-tools">
+              Browse All YC Tools
+              <ArrowRight className="w-4 h-4 ml-2" />
+            </Button>
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function PlatformHighlightSection() {
   return (
     <section className="border-t bg-muted/30" data-testid="section-platform-highlights">
@@ -660,6 +716,7 @@ export default function LandingPage() {
         <UseCaseSection />
         <HowItWorksSection />
         <PopularToolsSection />
+        <NewestYCToolsSection />
         <PlatformHighlightSection />
         <FAQSection />
         <Footer />
