@@ -11,7 +11,7 @@ import type { Tool, UserProfile } from "@shared/schema";
 import {
   Bookmark, BookmarkCheck, CalendarDays, Compass, Lightbulb, ArrowRight,
   Sparkles, ExternalLink, MessageSquare, Target, X, Copy, Check,
-  Zap, BookOpen, Workflow, Trophy, Eye, Wrench, Star,
+  Zap, BookOpen, Workflow, Trophy, Eye, Wrench, Star, RefreshCw,
   ChevronDown, ArrowUpRight, Bell, ChevronLeft, ChevronRight,
 } from "lucide-react";
 import { Link } from "wouter";
@@ -857,6 +857,15 @@ export default function DashboardPage() {
                 </span>
               )}
             </div>
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={() => qc.invalidateQueries({ queryKey: ["/api/feed"] })}
+              disabled={feedLoading}
+              data-testid="button-refresh-feed"
+            >
+              <RefreshCw className={`w-4 h-4 ${feedLoading ? "animate-spin" : ""}`} />
+            </Button>
           </div>
 
           <div className="relative">
