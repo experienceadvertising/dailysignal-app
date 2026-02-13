@@ -1,5 +1,5 @@
 import {
-  userProfiles, tools, userBookmarks, newsletters, feedDismissals, pushSubscriptions, pushNotificationLog,
+  userProfiles, tools, userBookmarks, newsletters, feedDismissals, feedSaves, pushSubscriptions, pushNotificationLog,
   courses, lessons, quizzes, courseEnrollments, lessonProgress, quizAttempts, certificates, prompts, promptFavorites,
   type UserProfile, type InsertUserProfile,
   type Tool, type InsertTool,
@@ -56,6 +56,9 @@ export interface IStorage {
 
   getDismissedFeedItemIds(userId: string): Promise<string[]>;
   dismissFeedItem(userId: string, feedItemId: string): Promise<void>;
+  getSavedFeedItemIds(userId: string): Promise<string[]>;
+  saveFeedItem(userId: string, feedItemId: string): Promise<void>;
+  unsaveFeedItem(userId: string, feedItemId: string): Promise<void>;
 
   getNewsletters(): Promise<Newsletter[]>;
   createNewsletter(newsletter: InsertNewsletter): Promise<Newsletter>;
@@ -456,6 +459,27 @@ export class DatabaseStorage implements IStorage {
       .insert(feedDismissals)
       .values({ userId, feedItemId })
       .onConflictDoNothing();
+  }
+
+  async getSavedFeedItemIds(userId: string): Promise<string[]> {
+    const saved = await db
+      .select({ feedItemId: feedSaves.feedItemId })
+      .from(feedSaves)
+      .where(eq(feedSaves.userId, userId));
+    return saved.map((s) => s.feedItemId);
+  }
+
+  async saveFeedItem(userId: string, feedItemId: string): Promise<void> {
+    await db
+      .insert(feedSaves)
+      .values({ userId, feedItemId })
+      .onConflictDoNothing();
+  }
+
+  async unsaveFeedItem(userId: string, feedItemId: string): Promise<void> {
+    await db
+      .delete(feedSaves)
+      .where(and(eq(feedSaves.userId, userId), eq(feedSaves.feedItemId, feedItemId)));
   }
 
   async getCategoryStats(): Promise<{ category: string; count: number }[]> {

@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect } from "react";
+import { useState, useCallback, useEffect, useRef } from "react";
 import { useAuth } from "@/hooks/use-auth";
 import { SEOHead } from "@/components/seo-head";
 import { useQuery, useMutation, useQueryClient, useInfiniteQuery } from "@tanstack/react-query";
@@ -6,17 +6,18 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
+import { useToast } from "@/hooks/use-toast";
 import type { Tool, UserProfile } from "@shared/schema";
 import {
-  Bookmark, CalendarDays, Compass, Lightbulb, ArrowRight,
-  Sparkles, ExternalLink, MessageSquare, Target, X,
-  Zap, BookOpen, Workflow, Trophy, Eye, Wrench,
-  ChevronDown, ArrowUpRight, Bell,
+  Bookmark, BookmarkCheck, CalendarDays, Compass, Lightbulb, ArrowRight,
+  Sparkles, ExternalLink, MessageSquare, Target, X, Copy, Check,
+  Zap, BookOpen, Workflow, Trophy, Eye, Wrench, Star,
+  ChevronDown, ArrowUpRight, Bell, ChevronLeft, ChevronRight,
 } from "lucide-react";
 import { Link } from "wouter";
 import { ToolCard } from "@/components/tool-card";
 import { InstallPrompt } from "@/components/install-prompt";
-import { apiRequest } from "@/lib/queryClient";
+import { apiRequest, queryClient } from "@/lib/queryClient";
 
 interface FeedItemData {
   id: string;
@@ -39,6 +40,7 @@ interface FeedResponse {
   total: number;
   page: number;
   hasMore: boolean;
+  savedIds: string[];
 }
 
 const goalLabels: Record<string, string> = {
@@ -235,13 +237,62 @@ function formatFeedBody(body: string) {
   return <p>{body}</p>;
 }
 
-function FeedCard({ item, onDismiss }: { item: FeedItemData; onDismiss: (id: string) => void }) {
+function getRelevanceLabel(score: number): { label: string; color: string } | null {
+  if (score >= 10) return { label: "Top match", color: "text-emerald-600 dark:text-emerald-400" };
+  if (score >= 6) return { label: "Good match", color: "text-sky-600 dark:text-sky-400" };
+  return null;
+}
+
+function FeedCard({ item, onDismiss, isSaved, onToggleSave, isDailyPick }: {
+  item: FeedItemData;
+  onDismiss: (id: string) => void;
+  isSaved: boolean;
+  onToggleSave: (id: string, saved: boolean) => void;
+  isDailyPick?: boolean;
+}) {
   const config = feedTypeConfig[item.type] || feedTypeConfig.tip;
   const Icon = config.icon;
+  const [copied, setCopied] = useState(false);
+  const { toast } = useToast();
+  const relevance = getRelevanceLabel(item.score);
+
+  const handleCopy = useCallback(() => {
+    navigator.clipboard.writeText(`${item.title}\n\n${item.body}`).then(() => {
+      setCopied(true);
+      toast({ title: "Copied to clipboard" });
+      setTimeout(() => setCopied(false), 2000);
+    });
+  }, [item.title, item.body, toast]);
 
   return (
-    <Card className="p-5 relative group" data-testid={`feed-item-${item.id}`}>
-      <div className="absolute top-3 right-3 invisible group-hover:visible">
+    <Card
+      className={`p-5 relative group ${isDailyPick ? "border-primary/40 bg-primary/[0.03]" : ""}`}
+      data-testid={`feed-item-${item.id}`}
+    >
+      {isDailyPick && (
+        <div className="flex items-center gap-1.5 mb-3">
+          <Star className="w-4 h-4 text-amber-500 fill-amber-500" />
+          <span className="text-xs font-semibold text-amber-600 dark:text-amber-400">Today's Pick</span>
+        </div>
+      )}
+
+      <div className="absolute top-3 right-3 flex items-center gap-0.5 invisible group-hover:visible">
+        <Button
+          size="icon"
+          variant="ghost"
+          onClick={handleCopy}
+          data-testid={`button-copy-${item.id}`}
+        >
+          {copied ? <Check className="w-4 h-4 text-emerald-500" /> : <Copy className="w-4 h-4" />}
+        </Button>
+        <Button
+          size="icon"
+          variant="ghost"
+          onClick={() => onToggleSave(item.id, isSaved)}
+          data-testid={`button-save-${item.id}`}
+        >
+          {isSaved ? <BookmarkCheck className="w-4 h-4 text-primary" /> : <Bookmark className="w-4 h-4" />}
+        </Button>
         <Button
           size="icon"
           variant="ghost"
@@ -267,6 +318,11 @@ function FeedCard({ item, onDismiss }: { item: FeedItemData; onDismiss: (id: str
             {item.difficulty !== "all" && (
               <span className="text-xs text-muted-foreground">
                 {difficultyLabels[item.difficulty]}
+              </span>
+            )}
+            {relevance && (
+              <span className={`text-xs font-medium ${relevance.color}`}>
+                {relevance.label}
               </span>
             )}
           </div>
@@ -602,10 +658,58 @@ function NotificationPrompt() {
   );
 }
 
+function SavedItemsSection({ savedIds, allItems, onToggleSave, onDismiss }: {
+  savedIds: string[];
+  allItems: FeedItemData[];
+  onToggleSave: (id: string, saved: boolean) => void;
+  onDismiss: (id: string) => void;
+}) {
+  const savedItems = allItems.filter((item) => savedIds.includes(item.id));
+  if (savedItems.length === 0) return null;
+
+  return (
+    <div className="space-y-3">
+      <div className="flex items-center gap-2">
+        <BookmarkCheck className="w-4 h-4 text-primary" />
+        <h3 className="font-semibold text-sm" data-testid="text-saved-header">Saved Tips ({savedItems.length})</h3>
+      </div>
+      {savedItems.slice(0, 3).map((item) => {
+        const config = feedTypeConfig[item.type] || feedTypeConfig.tip;
+        const Icon = config.icon;
+        return (
+          <Card key={item.id} className="p-3" data-testid={`saved-item-${item.id}`}>
+            <div className="flex items-start gap-3">
+              <div className={`w-8 h-8 rounded-md ${config.bgColor} flex items-center justify-center flex-shrink-0`}>
+                <Icon className={`w-4 h-4 ${config.color}`} />
+              </div>
+              <div className="min-w-0 flex-1">
+                <p className="text-sm font-medium truncate">{item.title}</p>
+                <p className="text-xs text-muted-foreground truncate mt-0.5">{item.body.slice(0, 80)}...</p>
+              </div>
+              <Button
+                size="icon"
+                variant="ghost"
+                onClick={() => onToggleSave(item.id, true)}
+                data-testid={`button-unsave-sidebar-${item.id}`}
+              >
+                <BookmarkCheck className="w-3.5 h-3.5 text-primary" />
+              </Button>
+            </div>
+          </Card>
+        );
+      })}
+      {savedItems.length > 3 && (
+        <p className="text-xs text-muted-foreground text-center">+ {savedItems.length - 3} more saved</p>
+      )}
+    </div>
+  );
+}
+
 export default function DashboardPage() {
   const { user } = useAuth();
-  const queryClient = useQueryClient();
+  const qc = useQueryClient();
   const [activeFilter, setActiveFilter] = useState<string>("all");
+  const filterScrollRef = useRef<HTMLDivElement>(null);
 
   const { data: stats, isLoading: statsLoading } = useQuery<{ bookmarked: number; daysActive: number; toolsExplored: number }>({
     queryKey: ["/api/dashboard/stats"],
@@ -637,13 +741,26 @@ export default function DashboardPage() {
       await apiRequest("POST", "/api/feed/dismiss", { feedItemId });
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/feed"] });
+      qc.invalidateQueries({ queryKey: ["/api/feed"] });
+    },
+  });
+
+  const saveMutation = useMutation({
+    mutationFn: async ({ feedItemId, unsave }: { feedItemId: string; unsave: boolean }) => {
+      await apiRequest("POST", unsave ? "/api/feed/unsave" : "/api/feed/save", { feedItemId });
+    },
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["/api/feed"] });
     },
   });
 
   const handleDismiss = useCallback((id: string) => {
     dismissMutation.mutate(id);
   }, [dismissMutation]);
+
+  const handleToggleSave = useCallback((id: string, currentlySaved: boolean) => {
+    saveMutation.mutate({ feedItemId: id, unsave: currentlySaved });
+  }, [saveMutation]);
 
   const displayName = user?.firstName || user?.email?.split("@")[0] || "there";
 
@@ -661,20 +778,34 @@ export default function DashboardPage() {
 
   const allFeedItems = feedData?.pages.flatMap((p) => p.items) ?? [];
   const totalItems = feedData?.pages[0]?.total ?? 0;
+  const savedIds = feedData?.pages[0]?.savedIds ?? [];
 
-  const filteredItems = activeFilter === "all"
-    ? allFeedItems
+  const dailyPick = activeFilter === "all" && allFeedItems.length > 0 ? allFeedItems[0] : null;
+  const remainingItems = activeFilter === "all"
+    ? allFeedItems.slice(1)
     : allFeedItems.filter((item) => item.type === activeFilter);
 
+  const typeCounts: Record<string, number> = {};
+  for (const item of allFeedItems) {
+    typeCounts[item.type] = (typeCounts[item.type] || 0) + 1;
+  }
+
   const filterOptions = [
-    { value: "all", label: "All", icon: Sparkles },
-    { value: "tip", label: "Tips", icon: Lightbulb },
-    { value: "strategy", label: "Strategies", icon: Target },
-    { value: "workflow", label: "Workflows", icon: Workflow },
-    { value: "challenge", label: "Challenges", icon: Trophy },
-    { value: "insight", label: "Insights", icon: Eye },
-    { value: "tool_spotlight", label: "Spotlights", icon: Wrench },
+    { value: "all", label: "All", icon: Sparkles, count: totalItems },
+    { value: "tip", label: "Tips", icon: Lightbulb, count: typeCounts.tip || 0 },
+    { value: "strategy", label: "Strategies", icon: Target, count: typeCounts.strategy || 0 },
+    { value: "workflow", label: "Workflows", icon: Workflow, count: typeCounts.workflow || 0 },
+    { value: "challenge", label: "Challenges", icon: Trophy, count: typeCounts.challenge || 0 },
+    { value: "insight", label: "Insights", icon: Eye, count: typeCounts.insight || 0 },
+    { value: "tool_spotlight", label: "Spotlights", icon: Wrench, count: typeCounts.tool_spotlight || 0 },
+    { value: "saved", label: "Saved", icon: BookmarkCheck, count: savedIds.length },
   ];
+
+  const savedFeedItems = activeFilter === "saved"
+    ? allFeedItems.filter((item) => savedIds.includes(item.id))
+    : [];
+
+  const displayItems = activeFilter === "saved" ? savedFeedItems : remainingItems;
 
   return (
     <div className="space-y-6">
@@ -728,20 +859,29 @@ export default function DashboardPage() {
             </div>
           </div>
 
-          <div className="flex items-center gap-1.5 flex-wrap">
-            {filterOptions.map((opt) => (
-              <Button
-                key={opt.value}
-                variant={activeFilter === opt.value ? "default" : "outline"}
-                size="sm"
-                onClick={() => setActiveFilter(opt.value)}
-                className="flex-shrink-0"
-                data-testid={`button-filter-${opt.value}`}
-              >
-                <opt.icon className="w-3.5 h-3.5 mr-1" />
-                {opt.label}
-              </Button>
-            ))}
+          <div className="relative">
+            <div
+              ref={filterScrollRef}
+              className="flex items-center gap-1.5 overflow-x-auto scrollbar-hide pb-1"
+              style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
+            >
+              {filterOptions.map((opt) => (
+                <Button
+                  key={opt.value}
+                  variant={activeFilter === opt.value ? "default" : "outline"}
+                  size="sm"
+                  onClick={() => setActiveFilter(opt.value)}
+                  className="flex-shrink-0"
+                  data-testid={`button-filter-${opt.value}`}
+                >
+                  <opt.icon className="w-3.5 h-3.5 mr-1" />
+                  {opt.label}
+                  {opt.count > 0 && (
+                    <span className="ml-1 text-[10px] opacity-70">{opt.count}</span>
+                  )}
+                </Button>
+              ))}
+            </div>
           </div>
 
           {feedLoading ? (
@@ -763,21 +903,43 @@ export default function DashboardPage() {
                 </Card>
               ))}
             </div>
-          ) : filteredItems.length === 0 ? (
-            <Card className="p-8 text-center">
-              <Sparkles className="w-10 h-10 text-muted-foreground mx-auto mb-3" />
-              <p className="text-muted-foreground">
-                {activeFilter !== "all"
-                  ? `No ${activeFilter.replace("_", " ")} items available. Try a different filter.`
-                  : "You've seen all the tips! Check back later for new content."}
-              </p>
-            </Card>
           ) : (
-            <div className="space-y-3">
-              {filteredItems.map((item) => (
-                <FeedCard key={item.id} item={item} onDismiss={handleDismiss} />
-              ))}
-            </div>
+            <>
+              {dailyPick && activeFilter === "all" && (
+                <FeedCard
+                  item={dailyPick}
+                  onDismiss={handleDismiss}
+                  isSaved={savedIds.includes(dailyPick.id)}
+                  onToggleSave={handleToggleSave}
+                  isDailyPick
+                />
+              )}
+
+              {displayItems.length === 0 ? (
+                <Card className="p-8 text-center">
+                  <Sparkles className="w-10 h-10 text-muted-foreground mx-auto mb-3" />
+                  <p className="text-muted-foreground">
+                    {activeFilter === "saved"
+                      ? "No saved items yet. Save tips you find useful by hovering over a card and clicking the bookmark icon."
+                      : activeFilter !== "all"
+                        ? `No ${activeFilter.replace("_", " ")} items available. Try a different filter.`
+                        : "You've seen all the tips! Check back later for new content."}
+                  </p>
+                </Card>
+              ) : (
+                <div className="space-y-3">
+                  {displayItems.map((item) => (
+                    <FeedCard
+                      key={item.id}
+                      item={item}
+                      onDismiss={handleDismiss}
+                      isSaved={savedIds.includes(item.id)}
+                      onToggleSave={handleToggleSave}
+                    />
+                  ))}
+                </div>
+              )}
+            </>
           )}
 
           {hasNextPage && activeFilter === "all" && (
@@ -801,6 +963,12 @@ export default function DashboardPage() {
         </div>
 
         <div className="space-y-6">
+          <SavedItemsSection
+            savedIds={savedIds}
+            allItems={allFeedItems}
+            onToggleSave={handleToggleSave}
+            onDismiss={handleDismiss}
+          />
           <NewThisWeekSection />
           <RecommendedToolsSection />
           <HNFeedSection />

@@ -492,6 +492,7 @@ export async function registerRoutes(
       const userId = req.user.claims.sub;
       const profile = await storage.getProfile(userId);
       const dismissed = await storage.getDismissedFeedItemIds(userId);
+      const savedIds = await storage.getSavedFeedItemIds(userId);
 
       const interestToCategory: Record<string, string[]> = {
         writing: ["Content", "Prompting"],
@@ -590,6 +591,7 @@ export async function registerRoutes(
         total: scored.length,
         page,
         hasMore: offset + limit < scored.length,
+        savedIds,
       });
     } catch (error) {
       console.error("Error fetching feed:", error);
@@ -597,14 +599,44 @@ export async function registerRoutes(
     }
   });
 
-  const dismissSchema = z.object({
+  const feedItemSchema = z.object({
     feedItemId: z.string().min(1, "feedItemId is required"),
+  });
+
+  app.post("/api/feed/save", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const parsed = feedItemSchema.safeParse(req.body);
+      if (!parsed.success) {
+        return res.status(400).json({ message: "feedItemId is required" });
+      }
+      await storage.saveFeedItem(userId, parsed.data.feedItemId);
+      res.json({ saved: true });
+    } catch (error) {
+      console.error("Error saving feed item:", error);
+      res.status(500).json({ message: "Failed to save feed item" });
+    }
+  });
+
+  app.post("/api/feed/unsave", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const parsed = feedItemSchema.safeParse(req.body);
+      if (!parsed.success) {
+        return res.status(400).json({ message: "feedItemId is required" });
+      }
+      await storage.unsaveFeedItem(userId, parsed.data.feedItemId);
+      res.json({ saved: false });
+    } catch (error) {
+      console.error("Error unsaving feed item:", error);
+      res.status(500).json({ message: "Failed to unsave feed item" });
+    }
   });
 
   app.post("/api/feed/dismiss", isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
-      const parsed = dismissSchema.safeParse(req.body);
+      const parsed = feedItemSchema.safeParse(req.body);
       if (!parsed.success) {
         return res.status(400).json({ message: "feedItemId is required", errors: parsed.error.flatten() });
       }

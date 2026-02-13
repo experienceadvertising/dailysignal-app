@@ -98,6 +98,23 @@ export const insertFeedDismissalSchema = createInsertSchema(feedDismissals).omit
 export type FeedDismissal = typeof feedDismissals.$inferSelect;
 export type InsertFeedDismissal = z.infer<typeof insertFeedDismissalSchema>;
 
+export const feedSaves = pgTable("feed_saves", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").notNull(),
+  feedItemId: varchar("feed_item_id").notNull(),
+  createdAt: timestamp("created_at").defaultNow(),
+}, (table) => [
+  uniqueIndex("user_feed_save_unique").on(table.userId, table.feedItemId),
+]);
+
+export const insertFeedSaveSchema = createInsertSchema(feedSaves).omit({
+  id: true,
+  createdAt: true,
+});
+
+export type FeedSave = typeof feedSaves.$inferSelect;
+export type InsertFeedSave = z.infer<typeof insertFeedSaveSchema>;
+
 export const insertUserProfileSchema = createInsertSchema(userProfiles).omit({
   id: true,
   updatedAt: true,
