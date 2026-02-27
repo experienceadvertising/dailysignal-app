@@ -23,7 +23,10 @@ The platform is built with a React + Vite + TypeScript frontend, utilizing Tailw
 - **Course Content Auto-Update System:** AI-powered content refresh for courses using OpenAI (gpt-4o-mini) to ensure up-to-date information, preserving curated quality while updating outdated references.
 - **Personalization Engine:** Scores and recommends tools, feed items, and dashboard tips based on user's primary goal, industry, interests, and AI experience level.
 - **Personalized Feed System:** Generates a scrollable feed with over 50 types of content (tips, strategies, workflows) scored for relevance and allows users to dismiss items.
-- **SEO System:** Comprehensive SEO implementation across all public pages using `react-helmet-async`, JSON-LD structured data, dynamic meta tags, and internal linking to maximize visibility and user acquisition.
+- **SEO System:** Comprehensive SEO implementation across all public pages using `react-helmet-async`, JSON-LD structured data, dynamic meta tags, and internal linking to maximize visibility and user acquisition. SEOHead component auto-deduplicates brand name in titles.
+- **Landing Page Conversion Optimizations:** Hero leads with personalization angle ("Your AI dashboard, personalized to..."), simplified subtitle, "Get Your Free Dashboard" CTA, social proof bar with user count and freshness signals, How It Works moved above features, features collapsed from 9 to 3 grouped cards (Learn/Build/Stay Current) with mid-page CTAs, "Always Free" pricing card, newsletter email capture, and consistent nav across all public pages (Tools, Prompts, Articles, Courses).
+- **Auth Page:** Email-first authentication — "Continue with Email" is primary CTA, Replit Auth is secondary.
+- **Public API:** `/api/public/stats` endpoint exposes user count and tool count for landing page social proof.
 
 ## External Dependencies
 - **Y Combinator API:** Used for daily synchronization of AI-related company data and tools.

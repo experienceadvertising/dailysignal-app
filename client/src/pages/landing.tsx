@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useMutation } from "@tanstack/react-query";
 import type { Tool } from "@shared/schema";
 import { useState, useEffect, useRef } from "react";
 import {
@@ -9,6 +9,7 @@ import {
   CalendarDays, Users, Database, UserCheck, Lightbulb, Rocket, Target,
   Mail, GraduationCap, Copy, Newspaper, FileText, Bookmark,
   ChevronDown, Play, Check, Globe, Brain, Cpu, Layers, MousePointerClick,
+  Loader2, Clock,
 } from "lucide-react";
 import { Link } from "wouter";
 import { SEOHead } from "@/components/seo-head";
@@ -17,6 +18,11 @@ import { Helmet } from "react-helmet-async";
 interface SyncStatus {
   toolCount: number;
   lastSyncAt: string | null;
+}
+
+interface PublicStats {
+  userCount: number;
+  toolCount: number;
 }
 
 function useCountUp(target: number, duration = 2000, startOnView = true) {
@@ -69,8 +75,13 @@ function HeroSection() {
     },
   });
 
+  const { data: publicStats } = useQuery<PublicStats>({
+    queryKey: ["/api/public/stats"],
+  });
+
   const toolCount = syncStatus?.toolCount ?? 0;
-  const displayCount = toolCount > 0 ? toolCount : 70;
+  const displayCount = toolCount > 0 ? toolCount.toLocaleString() : "2,000";
+  const userCount = publicStats?.userCount ?? 0;
 
   const phrases = [
     "your industry",
@@ -121,9 +132,9 @@ function HeroSection() {
             </div>
 
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-[1.1] tracking-tight">
-              Master AI tools
+              Your AI dashboard,
               <br />
-              matched to{" "}
+              personalized to{" "}
               <span className="relative">
                 <span className="bg-gradient-to-r from-cyan-300 via-emerald-300 to-cyan-300 bg-clip-text text-transparent">
                   {displayed}
@@ -132,20 +143,20 @@ function HeroSection() {
               </span>
             </h1>
 
-            <p className="text-lg md:text-xl text-indigo-100/90 max-w-xl leading-relaxed">
-              Courses with certificates. 50+ ready-to-use prompts. 1,400+ curated tools. Breaking AI news. Personalized daily tips. All free.
+            <p className="text-lg md:text-xl text-indigo-100/90 max-w-xl leading-relaxed" data-testid="text-hero-subtitle">
+              Get daily AI tips, tool recommendations, and strategies — all matched to your industry and skill level. Free forever.
             </p>
 
             <div className="flex flex-col sm:flex-row items-start gap-4">
               <Link href="/auth?mode=register">
                 <Button size="lg" className="bg-white text-indigo-700 hover:bg-white/90 font-semibold text-base px-8 h-12 shadow-lg shadow-indigo-900/30 group" data-testid="button-start-learning">
-                  Start Learning Free
+                  Get Your Free Dashboard
                   <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" />
                 </Button>
               </Link>
               <Link href="/tools">
                 <Button size="lg" variant="outline" className="text-white border-white/30 hover:bg-white/10 backdrop-blur-sm font-semibold text-base px-8 h-12" data-testid="button-browse-tools-hero">
-                  Explore Platform
+                  Browse Tools
                 </Button>
               </Link>
             </div>
@@ -160,6 +171,11 @@ function HeroSection() {
               <span className="flex items-center gap-1.5">
                 <Check className="w-4 h-4 text-emerald-400" /> Updated daily
               </span>
+              {userCount > 0 && (
+                <span className="flex items-center gap-1.5">
+                  <Users className="w-4 h-4 text-emerald-400" /> {userCount.toLocaleString()}+ users
+                </span>
+              )}
             </div>
           </div>
 
@@ -206,7 +222,8 @@ function StatsBar() {
   });
 
   const toolCount = syncStatus?.toolCount ?? 0;
-  const tools = useCountUp(toolCount > 0 ? toolCount : 1400, 2500);
+  const toolTarget = toolCount > 0 ? toolCount : 2000;
+  const tools = useCountUp(toolTarget, 2500);
   const courses = useCountUp(3, 1000);
   const prompts = useCountUp(54, 2000);
   const sources = useCountUp(10, 1500);
@@ -223,7 +240,9 @@ function StatsBar() {
           ].map((stat) => (
             <div key={stat.label} ref={stat.ref} className="flex flex-col items-center gap-1.5 py-8 px-4" data-testid={`stat-${stat.label.toLowerCase().replace(/\s/g, "-")}`}>
               <stat.icon className={`w-5 h-5 ${stat.color}`} />
-              <span className="text-3xl font-bold tabular-nums">{stat.count.toLocaleString()}{stat.suffix}</span>
+              <span className="text-3xl font-bold tabular-nums">
+                {stat.count > 0 ? stat.count.toLocaleString() : "—"}{stat.count > 0 ? stat.suffix : ""}
+              </span>
               <span className="text-xs text-muted-foreground text-center">{stat.label}</span>
             </div>
           ))}
@@ -233,108 +252,137 @@ function StatsBar() {
   );
 }
 
-function FeatureCard({ icon: Icon, title, description, linkText, linkHref, testId, accent }: { icon: any; title: string; description: string; linkText?: string; linkHref?: string; testId: string; accent: string }) {
+function HowItWorksSection() {
+  const steps = [
+    { number: 1, icon: UserCheck, title: "Tell us about you", description: "Quick 2-minute survey about your industry, goals, and AI experience level.", color: "from-indigo-500 to-purple-600" },
+    { number: 2, icon: Sparkles, title: "Get your personalized dashboard", description: "Receive daily tips, tool recommendations, courses, and prompts matched to your profile.", color: "from-purple-500 to-pink-600" },
+    { number: 3, icon: Rocket, title: "Learn, build, and grow", description: "Take courses, use prompts, discover tools, track news, and earn certificates as you progress.", color: "from-pink-500 to-rose-600" },
+  ];
+
   return (
-    <Card className="group p-6 space-y-4 hover-elevate border-transparent hover:border-primary/20 transition-all duration-300" data-testid={testId}>
-      <div className={`w-12 h-12 rounded-xl ${accent} flex items-center justify-center transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3`}>
-        <Icon className="w-6 h-6 text-white" />
+    <section className="max-w-6xl mx-auto px-4 py-20" data-testid="section-how-it-works">
+      <div className="text-center space-y-4 mb-16">
+        <Badge variant="secondary" className="text-xs px-3 py-1">
+          <MousePointerClick className="w-3 h-3 mr-1.5" />
+          Quick Start
+        </Badge>
+        <h2 className="text-3xl md:text-4xl font-bold" data-testid="heading-how-it-works">Up and Running in 60 Seconds</h2>
+        <p className="text-muted-foreground text-lg max-w-xl mx-auto">
+          Three simple steps to unlock everything the platform offers.
+        </p>
       </div>
-      <h3 className="text-lg font-semibold" data-testid={`${testId}-title`}>{title}</h3>
-      <p className="text-muted-foreground text-sm leading-relaxed">{description}</p>
-      {linkText && linkHref && (
-        <Link href={linkHref}>
-          <span className="text-sm font-medium text-primary inline-flex items-center gap-1 cursor-pointer group-hover:gap-2 transition-all" data-testid={`${testId}-link`}>
-            {linkText} <ArrowRight className="w-3.5 h-3.5" />
-          </span>
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+        <div className="hidden md:block absolute top-12 left-[20%] right-[20%] h-0.5 bg-gradient-to-r from-indigo-200 via-purple-200 to-pink-200 dark:from-indigo-800 dark:via-purple-800 dark:to-pink-800" />
+        {steps.map((step) => (
+          <div key={step.number} className="relative text-center space-y-5" data-testid={`step-${step.number}`}>
+            <div className="relative mx-auto w-20 h-20">
+              <div className={`absolute inset-0 rounded-2xl bg-gradient-to-br ${step.color} opacity-20 blur-xl`} />
+              <div className={`relative w-20 h-20 rounded-2xl bg-gradient-to-br ${step.color} flex items-center justify-center shadow-lg`}>
+                <step.icon className="w-8 h-8 text-white" />
+              </div>
+              <span className="absolute -top-2 -right-2 w-7 h-7 rounded-full bg-background border-2 border-primary flex items-center justify-center text-xs font-bold text-primary shadow-sm">
+                {step.number}
+              </span>
+            </div>
+            <h3 className="text-lg font-semibold">{step.title}</h3>
+            <p className="text-muted-foreground leading-relaxed max-w-xs mx-auto text-sm">{step.description}</p>
+          </div>
+        ))}
+      </div>
+      <div className="text-center mt-14">
+        <Link href="/auth?mode=register">
+          <Button size="lg" className="font-semibold group" data-testid="button-cta-how-it-works">
+            Get Your Free Dashboard
+            <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" />
+          </Button>
         </Link>
-      )}
-    </Card>
+      </div>
+    </section>
   );
 }
 
 function FeaturesSection() {
+  const features = [
+    {
+      icon: BookOpen,
+      title: "Learn",
+      subtitle: "Courses, Articles & Certificates",
+      description: "Structured AI courses with quizzes, certificates on completion, and in-depth articles. From fundamentals to advanced prompt engineering — grow at your pace.",
+      items: ["3 structured courses with certificates", "In-depth AI learning articles", "Beginner to advanced tracks"],
+      accent: "from-purple-500 to-indigo-600",
+      link: "/articles",
+      linkText: "Read Articles",
+    },
+    {
+      icon: Zap,
+      title: "Build",
+      subtitle: "Prompts, Tools & Recommendations",
+      description: "50+ ready-to-use prompt templates plus a curated directory of AI tools filtered by category, pricing, and difficulty. Smart recommendations matched to your profile.",
+      items: ["50+ copy-paste prompt templates", `${2000}+ curated AI tools`, "Personalized recommendations"],
+      accent: "from-emerald-500 to-teal-600",
+      link: "/tools",
+      linkText: "Browse Tools",
+    },
+    {
+      icon: TrendingUp,
+      title: "Stay Current",
+      subtitle: "News, Feed & Newsletters",
+      description: "Breaking AI news from 10+ sources, a personalized daily feed of tips and strategies, and email digests — so you never fall behind.",
+      items: ["10+ live news sources", "Daily personalized tips & strategies", "Email digests (daily or weekly)"],
+      accent: "from-amber-500 to-orange-600",
+      link: "/prompts",
+      linkText: "Browse Prompts",
+    },
+  ];
+
   return (
-    <section className="max-w-6xl mx-auto px-4 pt-24 pb-20">
+    <section className="max-w-6xl mx-auto px-4 pt-24 pb-20" data-testid="section-features">
       <div className="text-center space-y-4 mb-16">
         <Badge variant="secondary" className="text-xs px-3 py-1">
           <Layers className="w-3 h-3 mr-1.5" />
           Platform Features
         </Badge>
-        <h2 className="text-3xl md:text-4xl font-bold">Everything You Need to Master AI</h2>
+        <h2 className="text-3xl md:text-4xl font-bold" data-testid="heading-features">Everything You Need to Master AI</h2>
         <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
           From structured courses to a curated tool directory and breaking news — DailySignal covers every angle of your AI journey.
         </p>
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <FeatureCard
-          icon={GraduationCap}
-          title="Structured AI Courses"
-          description="Learn from the ground up with structured lessons, quizzes, and certificates. Beginner to advanced — master fundamentals, prompt engineering, and real-world workflows."
-          accent="bg-gradient-to-br from-purple-500 to-purple-600"
-          testId="card-feature-courses"
-        />
-        <FeatureCard
-          icon={Copy}
-          title="Prompt Library"
-          description="50+ ready-to-use prompts for writing, dev, marketing, data, and more. Copy, paste, and get professional results from any AI tool instantly."
-          linkText="Browse Prompts"
-          linkHref="/prompts"
-          accent="bg-gradient-to-br from-emerald-500 to-emerald-600"
-          testId="card-feature-prompts"
-        />
-        <FeatureCard
-          icon={Database}
-          title="1,400+ Curated AI Tools"
-          description="Comprehensive directory of verified AI tools — hand-curated picks plus hundreds from Y Combinator, updated daily. Filter by category, pricing, and difficulty."
-          linkText="Browse Tools"
-          linkHref="/tools"
-          accent="bg-gradient-to-br from-indigo-500 to-indigo-600"
-          testId="card-feature-directory"
-        />
-        <FeatureCard
-          icon={Newspaper}
-          title="Breaking AI News"
-          description="Live news from Hacker News, TechCrunch, The Verge, WIRED, Ars Technica, and 5+ industry feeds. Color-coded sources with real-time timestamps."
-          accent="bg-gradient-to-br from-amber-500 to-orange-500"
-          testId="card-feature-news"
-        />
-        <FeatureCard
-          icon={Lightbulb}
-          title="Personalized Daily Feed"
-          description="A scrollable feed of tips, strategies, workflows, and insights matched to your profile. Bookmark favorites, dismiss what's not relevant."
-          accent="bg-gradient-to-br from-cyan-500 to-cyan-600"
-          testId="card-feature-feed"
-        />
-        <FeatureCard
-          icon={Target}
-          title="Smart Recommendations"
-          description="Our engine scores and ranks tools, courses, and content based on your industry, goals, experience, and interests. Gets smarter as you use it."
-          accent="bg-gradient-to-br from-rose-500 to-pink-600"
-          testId="card-feature-matching"
-        />
-        <FeatureCard
-          icon={Mail}
-          title="Email Newsletters"
-          description="Daily or weekly email digests packed with personalized AI tips, new tool spotlights, and curated strategies tailored to your industry."
-          accent="bg-gradient-to-br from-blue-500 to-blue-600"
-          testId="card-feature-email"
-        />
-        <FeatureCard
-          icon={Bookmark}
-          title="Bookmarks & Progress"
-          description="Save tools, track course progress, favorite prompts, and monitor your learning journey. Stats on tools explored, days active, and courses completed."
-          accent="bg-gradient-to-br from-violet-500 to-violet-600"
-          testId="card-feature-bookmarks"
-        />
-        <FeatureCard
-          icon={FileText}
-          title="AI Learning Articles"
-          description="In-depth guides on AI strategy, prompt engineering, industry applications, and advanced techniques. Written for every skill level."
-          linkText="Read Articles"
-          linkHref="/articles"
-          accent="bg-gradient-to-br from-teal-500 to-teal-600"
-          testId="card-feature-articles"
-        />
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        {features.map((feature) => (
+          <Card key={feature.title} className="group p-8 space-y-5 hover-elevate border-transparent hover:border-primary/20 transition-all duration-300" data-testid={`card-feature-${feature.title.toLowerCase()}`}>
+            <div className={`w-14 h-14 rounded-xl bg-gradient-to-br ${feature.accent} flex items-center justify-center transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3`}>
+              <feature.icon className="w-7 h-7 text-white" />
+            </div>
+            <div>
+              <h3 className="text-xl font-bold">{feature.title}</h3>
+              <p className="text-sm text-muted-foreground mt-1">{feature.subtitle}</p>
+            </div>
+            <p className="text-muted-foreground text-sm leading-relaxed">{feature.description}</p>
+            <ul className="space-y-2">
+              {feature.items.map((item) => (
+                <li key={item} className="flex items-center gap-2 text-sm">
+                  <Check className="w-4 h-4 text-primary flex-shrink-0" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+            {feature.link && (
+              <Link href={feature.link}>
+                <span className="text-sm font-medium text-primary inline-flex items-center gap-1 cursor-pointer group-hover:gap-2 transition-all" data-testid={`link-feature-${feature.title.toLowerCase()}`}>
+                  {feature.linkText} <ArrowRight className="w-3.5 h-3.5" />
+                </span>
+              </Link>
+            )}
+          </Card>
+        ))}
+      </div>
+      <div className="text-center mt-14">
+        <Link href="/auth?mode=register">
+          <Button size="lg" variant="outline" className="font-semibold group" data-testid="button-cta-features">
+            Start Free — No Credit Card
+            <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" />
+          </Button>
+        </Link>
       </div>
     </section>
   );
@@ -358,7 +406,7 @@ function UseCaseSection() {
             <Globe className="w-3 h-3 mr-1.5" />
             Industry Impact
           </Badge>
-          <h2 className="text-3xl md:text-4xl font-bold">AI Tools for Every Industry</h2>
+          <h2 className="text-3xl md:text-4xl font-bold" data-testid="heading-use-cases">AI Tools for Every Industry</h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
             Discover how professionals are using AI to work smarter, move faster, and achieve measurably better results.
           </p>
@@ -383,47 +431,6 @@ function UseCaseSection() {
             </Card>
           ))}
         </div>
-      </div>
-    </section>
-  );
-}
-
-function HowItWorksSection() {
-  const steps = [
-    { number: 1, icon: UserCheck, title: "Tell us about you", description: "Complete a quick survey about your industry, goals, and AI experience level.", color: "from-indigo-500 to-purple-600" },
-    { number: 2, icon: Sparkles, title: "Get your personalized dashboard", description: "Receive daily tips, tool recommendations, courses, and prompts matched to your profile.", color: "from-purple-500 to-pink-600" },
-    { number: 3, icon: Rocket, title: "Learn, build, and grow", description: "Take courses, use prompts, discover tools, track news, and earn certificates as you progress.", color: "from-pink-500 to-rose-600" },
-  ];
-
-  return (
-    <section className="max-w-6xl mx-auto px-4 py-20" data-testid="section-how-it-works">
-      <div className="text-center space-y-4 mb-16">
-        <Badge variant="secondary" className="text-xs px-3 py-1">
-          <MousePointerClick className="w-3 h-3 mr-1.5" />
-          Quick Start
-        </Badge>
-        <h2 className="text-3xl md:text-4xl font-bold">Up and Running in 60 Seconds</h2>
-        <p className="text-muted-foreground text-lg max-w-xl mx-auto">
-          Three simple steps to unlock everything the platform offers.
-        </p>
-      </div>
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
-        <div className="hidden md:block absolute top-12 left-[20%] right-[20%] h-0.5 bg-gradient-to-r from-indigo-200 via-purple-200 to-pink-200 dark:from-indigo-800 dark:via-purple-800 dark:to-pink-800" />
-        {steps.map((step) => (
-          <div key={step.number} className="relative text-center space-y-5" data-testid={`step-${step.number}`}>
-            <div className="relative mx-auto w-20 h-20">
-              <div className={`absolute inset-0 rounded-2xl bg-gradient-to-br ${step.color} opacity-20 blur-xl`} />
-              <div className={`relative w-20 h-20 rounded-2xl bg-gradient-to-br ${step.color} flex items-center justify-center shadow-lg`}>
-                <step.icon className="w-8 h-8 text-white" />
-              </div>
-              <span className="absolute -top-2 -right-2 w-7 h-7 rounded-full bg-background border-2 border-primary flex items-center justify-center text-xs font-bold text-primary shadow-sm">
-                {step.number}
-              </span>
-            </div>
-            <h3 className="text-lg font-semibold">{step.title}</h3>
-            <p className="text-muted-foreground leading-relaxed max-w-xs mx-auto text-sm">{step.description}</p>
-          </div>
-        ))}
       </div>
     </section>
   );
@@ -482,7 +489,7 @@ function PopularToolsSection() {
             <Star className="w-3 h-3 mr-1.5" />
             Featured
           </Badge>
-          <h2 className="text-3xl md:text-4xl font-bold">Popular AI Tools</h2>
+          <h2 className="text-3xl md:text-4xl font-bold" data-testid="heading-popular-tools">Popular AI Tools</h2>
           <p className="text-muted-foreground text-lg max-w-xl mx-auto">
             Explore the most popular tools trusted by professionals worldwide.
           </p>
@@ -535,7 +542,7 @@ function NewestYCToolsSection() {
           <Rocket className="w-3 h-3 mr-1.5" />
           Y Combinator
         </Badge>
-        <h2 className="text-3xl md:text-4xl font-bold">Newest from Y Combinator</h2>
+        <h2 className="text-3xl md:text-4xl font-bold" data-testid="heading-yc-tools">Newest from Y Combinator</h2>
         <p className="text-muted-foreground text-lg max-w-xl mx-auto">
           The latest AI startups backed by YC, synced daily to keep you ahead of the curve.
         </p>
@@ -575,41 +582,190 @@ function NewestYCToolsSection() {
   );
 }
 
-function PlatformHighlightSection() {
-  const highlights = [
-    { icon: "YC", label: "Y Combinator Data", sublabel: "Auto-synced daily", bgColor: "bg-orange-500/10 dark:bg-orange-500/20", textColor: "text-orange-600 dark:text-orange-400" },
-    { iconEl: Newspaper, label: "Multi-Source News", sublabel: "10+ live sources", bgColor: "bg-indigo-500/10 dark:bg-indigo-500/20", textColor: "text-indigo-500 dark:text-indigo-400" },
-    { iconEl: GraduationCap, label: "Expert Courses", sublabel: "Lessons, quizzes & certs", bgColor: "bg-purple-500/10 dark:bg-purple-500/20", textColor: "text-purple-500 dark:text-purple-400" },
-    { iconEl: Copy, label: "Prompt Templates", sublabel: "Copy, paste & customize", bgColor: "bg-emerald-500/10 dark:bg-emerald-500/20", textColor: "text-emerald-500 dark:text-emerald-400" },
-  ];
-
+function PricingSection() {
   return (
-    <section className="bg-muted/40 border-y" data-testid="section-platform-highlights">
-      <div className="max-w-6xl mx-auto px-4 py-16">
-        <div className="text-center space-y-4 mb-12">
-          <h2 className="text-2xl font-bold">Powered by Quality Data</h2>
-          <p className="text-muted-foreground text-lg max-w-2xl mx-auto leading-relaxed">
-            Hand-curated content combined with automated data from Y Combinator, multi-source news, and expert-written material.
+    <section className="bg-muted/40 border-y" data-testid="section-pricing">
+      <div className="max-w-4xl mx-auto px-4 py-20">
+        <div className="text-center space-y-4 mb-14">
+          <Badge variant="secondary" className="text-xs px-3 py-1">
+            <Shield className="w-3 h-3 mr-1.5" />
+            Pricing
+          </Badge>
+          <h2 className="text-3xl md:text-4xl font-bold" data-testid="heading-pricing">Always Free. No Catch.</h2>
+          <p className="text-muted-foreground text-lg max-w-xl mx-auto">
+            Full access to every feature. No credit card required, no trial limits, no hidden fees.
           </p>
         </div>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-          {highlights.map((h) => (
-            <div key={h.label} className="text-center space-y-3 group">
-              <div className={`inline-flex items-center justify-center w-14 h-14 rounded-xl ${h.bgColor} transition-transform group-hover:scale-110`}>
-                {h.icon ? (
-                  <span className={`text-lg font-bold ${h.textColor}`}>{h.icon}</span>
-                ) : h.iconEl ? (
-                  <h.iconEl className={`w-6 h-6 ${h.textColor}`} />
-                ) : null}
-              </div>
-              <p className="text-sm font-medium">{h.label}</p>
-              <p className="text-xs text-muted-foreground">{h.sublabel}</p>
+        <Card className="max-w-md mx-auto p-8 space-y-6 border-primary/30 shadow-lg relative overflow-hidden" data-testid="card-pricing-free">
+          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500" />
+          <div className="text-center space-y-2">
+            <Badge className="bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400">
+              <Check className="w-3 h-3 mr-1" /> Free Forever
+            </Badge>
+            <div className="flex items-baseline justify-center gap-1">
+              <span className="text-5xl font-bold">$0</span>
+              <span className="text-muted-foreground">/month</span>
             </div>
-          ))}
-        </div>
+            <p className="text-sm text-muted-foreground">Everything included, forever</p>
+          </div>
+          <ul className="space-y-3">
+            {[
+              "AI courses with certificates",
+              "50+ prompt templates",
+              "Full AI tool directory",
+              "Breaking news from 10+ sources",
+              "Personalized daily tips & feed",
+              "Smart tool recommendations",
+              "Email digests (daily or weekly)",
+              "Bookmarks & progress tracking",
+            ].map((item) => (
+              <li key={item} className="flex items-center gap-2.5 text-sm">
+                <Check className="w-4 h-4 text-emerald-500 flex-shrink-0" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+          <Link href="/auth?mode=register" className="block">
+            <Button size="lg" className="w-full font-semibold group" data-testid="button-pricing-signup">
+              Get Started Free
+              <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" />
+            </Button>
+          </Link>
+          <p className="text-xs text-center text-muted-foreground">No credit card required</p>
+        </Card>
       </div>
     </section>
   );
+}
+
+function NewsletterCapture() {
+  const [email, setEmail] = useState("");
+  const [submitted, setSubmitted] = useState(false);
+
+  const subscribe = useMutation({
+    mutationFn: async () => {
+      const res = await fetch("/api/auth/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email,
+          password: crypto.randomUUID().slice(0, 16),
+          firstName: "Subscriber",
+          lastName: "",
+        }),
+      });
+      if (!res.ok) {
+        const data = await res.json();
+        if (data.message?.includes("already")) {
+          setSubmitted(true);
+          return;
+        }
+        throw new Error(data.message || "Failed to subscribe");
+      }
+      return res.json();
+    },
+    onSuccess: () => setSubmitted(true),
+  });
+
+  return (
+    <section className="max-w-4xl mx-auto px-4 py-16" data-testid="section-newsletter">
+      <Card className="p-8 md:p-12 text-center space-y-6 border-primary/10">
+        <div className="inline-flex items-center justify-center w-14 h-14 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 mx-auto">
+          <Mail className="w-7 h-7 text-white" />
+        </div>
+        <div className="space-y-2">
+          <h3 className="text-2xl font-bold" data-testid="heading-newsletter">Get the Weekly AI Digest</h3>
+          <p className="text-muted-foreground max-w-lg mx-auto">
+            Top AI tips, new tool spotlights, and actionable strategies — delivered to your inbox every week. Free, no spam.
+          </p>
+        </div>
+        {submitted ? (
+          <div className="flex items-center justify-center gap-2 text-emerald-600 dark:text-emerald-400 font-medium" data-testid="text-newsletter-success">
+            <Check className="w-5 h-5" />
+            You're in! Check your inbox.
+          </div>
+        ) : (
+          <form
+            onSubmit={(e) => { e.preventDefault(); if (email) subscribe.mutate(); }}
+            className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto"
+          >
+            <input
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="you@example.com"
+              required
+              className="flex-1 min-w-0 rounded-lg border border-input bg-background px-4 py-3 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              data-testid="input-newsletter-email"
+            />
+            <Button type="submit" size="lg" disabled={subscribe.isPending} className="font-semibold whitespace-nowrap" data-testid="button-newsletter-subscribe">
+              {subscribe.isPending ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : null}
+              Subscribe Free
+            </Button>
+          </form>
+        )}
+        {subscribe.isError && (
+          <p className="text-sm text-destructive">{(subscribe.error as Error).message}</p>
+        )}
+      </Card>
+    </section>
+  );
+}
+
+function SocialProofSection() {
+  const { data: publicStats } = useQuery<PublicStats>({
+    queryKey: ["/api/public/stats"],
+  });
+
+  const { data: syncStatus } = useQuery<SyncStatus>({
+    queryKey: ["/api/sync/status"],
+    queryFn: async () => {
+      const res = await fetch("/api/sync/status");
+      if (!res.ok) throw new Error("Failed");
+      return res.json();
+    },
+  });
+
+  const lastSync = syncStatus?.lastSyncAt ? new Date(syncStatus.lastSyncAt) : null;
+  const timeSince = lastSync ? getTimeSince(lastSync) : "today";
+
+  return (
+    <section className="max-w-6xl mx-auto px-4 py-12" data-testid="section-social-proof">
+      <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-4 text-sm text-muted-foreground">
+        {(publicStats?.userCount ?? 0) > 0 && (
+          <span className="flex items-center gap-2" data-testid="text-user-count">
+            <Users className="w-4 h-4 text-primary" />
+            <strong className="text-foreground">{publicStats!.userCount.toLocaleString()}</strong> professionals signed up
+          </span>
+        )}
+        <span className="flex items-center gap-2" data-testid="text-freshness">
+          <Clock className="w-4 h-4 text-primary" />
+          Tools updated <strong className="text-foreground">{timeSince}</strong>
+        </span>
+        <span className="flex items-center gap-2">
+          <Shield className="w-4 h-4 text-primary" />
+          <strong className="text-foreground">100% free</strong> — no credit card
+        </span>
+        <span className="flex items-center gap-2">
+          <Newspaper className="w-4 h-4 text-primary" />
+          <strong className="text-foreground">10+</strong> live news sources
+        </span>
+      </div>
+    </section>
+  );
+}
+
+function getTimeSince(date: Date): string {
+  const now = new Date();
+  const diffMs = now.getTime() - date.getTime();
+  const diffMins = Math.floor(diffMs / 60000);
+  if (diffMins < 1) return "just now";
+  if (diffMins < 60) return `${diffMins}m ago`;
+  const diffHours = Math.floor(diffMins / 60);
+  if (diffHours < 24) return `${diffHours}h ago`;
+  const diffDays = Math.floor(diffHours / 24);
+  if (diffDays === 1) return "yesterday";
+  return `${diffDays} days ago`;
 }
 
 function CTASection() {
@@ -619,16 +775,16 @@ function CTASection() {
       <FloatingOrb className="w-72 h-72 bg-cyan-400 -top-20 -right-20" />
       <FloatingOrb className="w-56 h-56 bg-purple-400 -bottom-10 -left-10" />
       <div className="relative max-w-4xl mx-auto px-4 py-20 text-center space-y-8">
-        <h2 className="text-3xl md:text-4xl font-bold text-white">
+        <h2 className="text-3xl md:text-4xl font-bold text-white" data-testid="heading-cta">
           Ready to transform how you use AI?
         </h2>
         <p className="text-lg text-indigo-100/90 max-w-2xl mx-auto">
-          Join thousands of professionals who rely on DailySignal to stay ahead. Courses, tools, prompts, and news — all personalized, all free.
+          Join professionals who rely on DailySignal to stay ahead. Courses, tools, prompts, and news — all personalized, all free.
         </p>
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
           <Link href="/auth?mode=register">
             <Button size="lg" className="bg-white text-indigo-700 hover:bg-white/90 font-semibold text-base px-10 h-12 shadow-lg shadow-indigo-900/30 group" data-testid="button-cta-signup">
-              Get Started Free
+              Get Your Free Dashboard
               <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" />
             </Button>
           </Link>
@@ -650,7 +806,7 @@ function FAQSection() {
   const faqs = [
     {
       question: "What is DailySignal.app?",
-      answer: "DailySignal.app is an all-in-one AI intelligence platform. It combines a curated directory of 1,400+ AI tools, structured courses with certificates, a ready-to-use prompt library, breaking AI news from 10+ sources, personalized daily tips and strategies, and email newsletters — all tailored to your industry, skill level, and goals.",
+      answer: "DailySignal.app is an all-in-one AI intelligence platform. It combines a curated directory of AI tools, structured courses with certificates, a ready-to-use prompt library, breaking AI news from 10+ sources, personalized daily tips and strategies, and email newsletters — all tailored to your industry, skill level, and goals.",
     },
     {
       question: "What courses and learning resources are available?",
@@ -666,7 +822,7 @@ function FAQSection() {
     },
     {
       question: "Is it really free?",
-      answer: "Yes. Browse the entire tool directory, take courses, use the prompt library, read breaking AI news, get personalized recommendations, receive email digests, and save your favorites — all at no cost. No credit card required.",
+      answer: "Yes. Browse the entire tool directory, take courses, use the prompt library, read breaking AI news, get personalized recommendations, receive email digests, and save your favorites — all at no cost. No credit card required. No hidden fees, no trial period.",
     },
     {
       question: "Where does the AI news come from?",
@@ -702,7 +858,7 @@ function FAQSection() {
         <script type="application/ld+json">{JSON.stringify(faqJsonLd)}</script>
       </Helmet>
       <div className="text-center space-y-4 mb-14">
-        <h2 className="text-3xl md:text-4xl font-bold">Frequently Asked Questions</h2>
+        <h2 className="text-3xl md:text-4xl font-bold" data-testid="heading-faq">Frequently Asked Questions</h2>
         <p className="text-muted-foreground text-lg max-w-xl mx-auto">
           Everything you need to know about DailySignal.app.
         </p>
@@ -835,6 +991,9 @@ export default function LandingPage() {
               <Link href="/articles">
                 <Button variant="ghost" size="sm" data-testid="link-browse-articles">Articles</Button>
               </Link>
+              <Link href="/auth?mode=register">
+                <Button variant="ghost" size="sm" data-testid="link-browse-courses">Courses</Button>
+              </Link>
             </div>
             <Link href="/auth">
               <Button variant="outline" size="sm" data-testid="button-login">Log In</Button>
@@ -847,8 +1006,8 @@ export default function LandingPage() {
       </nav>
       <div className="pt-16">
         <SEOHead
-          title="AI Courses, Prompts, Tools & News — Learn and Master AI | DailySignal.app"
-          description="DailySignal.app is your all-in-one AI learning platform. Take structured courses with certificates, browse 50+ ready-to-use prompts, explore 1,400+ curated AI tools, read breaking AI news, and get personalized tips matched to your industry and skill level."
+          title="AI Courses, Prompts, Tools & News — Learn and Master AI"
+          description="DailySignal.app is your all-in-one AI learning platform. Take structured courses with certificates, browse 50+ ready-to-use prompts, explore 2,000+ curated AI tools, read breaking AI news, and get personalized tips matched to your industry and skill level."
           keywords="AI courses, AI prompts, AI tools, AI news, learn AI, AI productivity, prompt engineering, AI for beginners, AI for business, AI tool directory, AI recommendations, ChatGPT prompts, AI workflow, AI certificates, Y Combinator AI startups, AI learning platform"
           ogImage="/images/og-home.png"
           canonicalPath="/"
@@ -859,12 +1018,14 @@ export default function LandingPage() {
         </Helmet>
         <HeroSection />
         <StatsBar />
+        <SocialProofSection />
+        <HowItWorksSection />
         <FeaturesSection />
         <UseCaseSection />
-        <HowItWorksSection />
         <PopularToolsSection />
         <NewestYCToolsSection />
-        <PlatformHighlightSection />
+        <PricingSection />
+        <NewsletterCapture />
         <CTASection />
         <FAQSection />
         <Footer />

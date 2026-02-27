@@ -466,6 +466,18 @@ export async function registerRoutes(
     }
   });
 
+  app.get("/api/public/stats", async (_req, res) => {
+    try {
+      const overview = await storage.getAdminOverview();
+      res.json({
+        userCount: overview.totalUsers,
+        toolCount: overview.totalTools,
+      });
+    } catch (error) {
+      res.json({ userCount: 0, toolCount: 0 });
+    }
+  });
+
   app.post("/api/sync/course-refresh", isAuthenticated, isAdmin, async (_req: any, res) => {
     try {
       const result = await refreshCourseContent();

@@ -12,7 +12,7 @@ interface SEOHeadProps {
 
 export function SEOHead({ title, description, canonicalPath, ogType = "website", keywords, ogImage, jsonLd }: SEOHeadProps) {
   const siteName = "DailySignal.app";
-  const fullTitle = `${title} | ${siteName}`;
+  const fullTitle = title.includes(siteName) ? title : `${title} | ${siteName}`;
   const baseUrl = typeof window !== "undefined" ? window.location.origin : "";
   const absoluteUrl = canonicalPath ? `${baseUrl}${canonicalPath}` : undefined;
   const defaultOgImage = "https://dailysignal.app/og-image.png";

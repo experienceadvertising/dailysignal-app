@@ -79,6 +79,12 @@ function PublicToolsLayout({ children }: { children: React.ReactNode }) {
             <span className="font-bold text-lg hidden sm:block">DailySignal.app</span>
           </a>
           <div className="flex items-center gap-2">
+            <div className="hidden md:flex items-center gap-1">
+              <a href="/tools" className="inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 min-h-9 px-3 py-2 hover:bg-accent hover:text-accent-foreground" data-testid="link-nav-tools">Tools</a>
+              <a href="/prompts" className="inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 min-h-9 px-3 py-2 hover:bg-accent hover:text-accent-foreground" data-testid="link-nav-prompts">Prompts</a>
+              <a href="/articles" className="inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 min-h-9 px-3 py-2 hover:bg-accent hover:text-accent-foreground" data-testid="link-nav-articles">Articles</a>
+              <a href="/auth?mode=register" className="inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 min-h-9 px-3 py-2 hover:bg-accent hover:text-accent-foreground" data-testid="link-nav-courses">Courses</a>
+            </div>
             <a href="/auth">
               <button className="inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 border border-input bg-background min-h-9 px-4 py-2 hover-elevate" data-testid="button-login">
                 Log In

@@ -46,12 +46,10 @@ function ChooseMethod({ onSelect }: { onSelect: (mode: AuthMode) => void }) {
       <p className="text-sm text-muted-foreground text-center">Choose how you'd like to sign in</p>
 
       <div className="space-y-3 pt-2">
-        <a href="/api/login" className="block">
-          <Button className="w-full gap-2" size="lg" data-testid="button-login-replit">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M2 6a4 4 0 0 1 4-4h4.5a1.5 1.5 0 0 1 0 3H6a1 1 0 0 0-1 1v4.5a1.5 1.5 0 0 1-3 0V6Zm0 12a4 4 0 0 0 4 4h4.5a1.5 1.5 0 0 0 0-3H6a1 1 0 0 1-1-1v-4.5a1.5 1.5 0 0 0-3 0V18ZM22 6a4 4 0 0 0-4-4h-4.5a1.5 1.5 0 0 0 0 3H18a1 1 0 0 1 1 1v4.5a1.5 1.5 0 0 0 3 0V6Zm0 12a4 4 0 0 1-4 4h-4.5a1.5 1.5 0 0 1 0-3H18a1 1 0 0 0 1-1v-4.5a1.5 1.5 0 0 1 3 0V18Z"/></svg>
-            Continue with Replit
-          </Button>
-        </a>
+        <Button className="w-full gap-2" size="lg" onClick={() => onSelect("login")} data-testid="button-login-email">
+          <Mail className="w-4 h-4" />
+          Continue with Email
+        </Button>
 
         <div className="relative">
           <div className="absolute inset-0 flex items-center">
@@ -62,10 +60,12 @@ function ChooseMethod({ onSelect }: { onSelect: (mode: AuthMode) => void }) {
           </div>
         </div>
 
-        <Button variant="outline" className="w-full gap-2" size="lg" onClick={() => onSelect("login")} data-testid="button-login-email">
-          <Mail className="w-4 h-4" />
-          Continue with Email
-        </Button>
+        <a href="/api/login" className="block">
+          <Button variant="outline" className="w-full gap-2" size="lg" data-testid="button-login-replit">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M2 6a4 4 0 0 1 4-4h4.5a1.5 1.5 0 0 1 0 3H6a1 1 0 0 0-1 1v4.5a1.5 1.5 0 0 1-3 0V6Zm0 12a4 4 0 0 0 4 4h4.5a1.5 1.5 0 0 0 0-3H6a1 1 0 0 1-1-1v-4.5a1.5 1.5 0 0 0-3 0V18ZM22 6a4 4 0 0 0-4-4h-4.5a1.5 1.5 0 0 0 0 3H18a1 1 0 0 1 1 1v4.5a1.5 1.5 0 0 0 3 0V6Zm0 12a4 4 0 0 1-4 4h-4.5a1.5 1.5 0 0 1 0-3H18a1 1 0 0 0 1-1v-4.5a1.5 1.5 0 0 1 3 0V18Z"/></svg>
+            Continue with Replit
+          </Button>
+        </a>
       </div>
 
       <p className="text-xs text-center text-muted-foreground pt-2">
