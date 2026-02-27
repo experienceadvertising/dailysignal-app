@@ -192,6 +192,7 @@ export default function CategoryPage() {
         title={`${meta.headline} - Best ${categoryName} AI Software ${new Date().getFullYear()} | Compare & Review`}
         description={`Discover ${toolCount}+ ${categoryName.toLowerCase()} AI tools. ${meta.intro.slice(0, 150)} Compare features, pricing, difficulty levels, and Y Combinator backing. Find the best ${categoryName.toLowerCase()} AI tool for your workflow.`}
         keywords={`${meta.keywords}, best ${categoryName.toLowerCase()} AI tools ${new Date().getFullYear()}, ${categoryName.toLowerCase()} AI software comparison, top ${categoryName.toLowerCase()} AI apps, ${categoryName.toLowerCase()} automation tools`}
+        ogImage="/images/og-category.png"
         canonicalPath={`/tools/category/${categorySlug}`}
       />
       <Helmet>

@@ -476,6 +476,7 @@ function ArticleListingPage() {
         title="AI Learning Articles — Beginner to Advanced Guides | DailySignal.app"
         description="In-depth articles on AI strategy, prompt engineering, business AI adoption, industry applications, and advanced workflow automation. Written for every skill level — from first-time users to experienced corporate professionals."
         keywords="AI articles, learn AI, AI guide, AI for beginners, AI for business, prompt engineering guide, AI strategy, AI productivity articles, AI workflow guide, AI industry guide, AI learning resources"
+        ogImage="/images/og-articles.png"
         canonicalPath="/articles"
       />
       <Helmet>

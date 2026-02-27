@@ -99,7 +99,7 @@ export default function ProfilePage() {
 
   return (
     <div className="space-y-8 max-w-3xl mx-auto">
-      <SEOHead title="Your Profile — DailySignal.app" description="Manage your DailySignal.app profile, notification preferences, and bookmarked AI tools." canonicalPath="/profile" />
+      <SEOHead title="Your Profile — DailySignal.app" description="Manage your DailySignal.app profile, notification preferences, and bookmarked AI tools." ogImage="/images/og-profile.png" canonicalPath="/profile" />
       <h1 className="text-3xl font-bold">Profile</h1>
 
       <Card className="p-6">

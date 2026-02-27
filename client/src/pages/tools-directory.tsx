@@ -283,6 +283,7 @@ export default function ToolsDirectoryPage() {
         title="AI Tool Directory 2025 - 1,400+ Tools, Tips & Strategies for Productivity"
         description="Browse 1,400+ curated AI tools with tips and strategies to make you more productive and efficient. Filter by category, pricing, and difficulty. Find the perfect AI tool for your workflow — updated daily."
         keywords="AI tool directory, AI tools list, best AI tools 2025, compare AI tools, AI software directory, Y Combinator AI startups, AI productivity tools, AI design tools, AI development tools, AI marketing tools, free AI tools, AI tool comparison, ChatGPT alternatives, AI for business"
+        ogImage="/images/og-tools.png"
         canonicalPath="/tools"
       />
       <Helmet>

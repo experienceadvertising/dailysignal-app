@@ -27,7 +27,7 @@ export default function NewslettersPage() {
 
   return (
     <div className="space-y-8 max-w-4xl mx-auto">
-      <SEOHead title="AI News Feed — DailySignal.app" description="Live AI news aggregated from top sources including Hacker News, TechCrunch, The Verge, WIRED, and more. Stay current with the latest developments in artificial intelligence." canonicalPath="/newsletters" />
+      <SEOHead title="AI News Feed — DailySignal.app" description="Live AI news aggregated from top sources including Hacker News, TechCrunch, The Verge, WIRED, and more. Stay current with the latest developments in artificial intelligence." ogImage="/images/og-news.png" canonicalPath="/newsletters" />
       <div>
         <div className="flex items-center gap-3 flex-wrap">
           <h1 className="text-3xl font-bold" data-testid="text-newsletters-title">AI News Feed</h1>

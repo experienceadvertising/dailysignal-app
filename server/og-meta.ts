@@ -19,36 +19,42 @@ const articleMeta: Record<string, PageMeta> = {
   "getting-started-with-ai-complete-beginners-guide": {
     title: "Getting Started with AI: A Complete Beginner's Guide",
     description: "New to artificial intelligence? This guide walks you through what AI is, how it works in plain language, and practical first steps to start using AI tools in your daily work.",
+    image: "/images/og-articles.png",
     type: "article",
     canonical: "/articles/getting-started-with-ai-complete-beginners-guide",
   },
   "prompt-engineering-guide-better-ai-results": {
     title: "Prompt Engineering: How to Get Dramatically Better Results from AI",
     description: "Learn the techniques that professionals use to get consistent, high-quality output from AI tools. Covers role prompting, few-shot examples, chain of thought, and advanced strategies.",
+    image: "/images/og-prompts.png",
     type: "article",
     canonical: "/articles/prompt-engineering-guide-better-ai-results",
   },
   "ai-tools-for-business-growth-strategy": {
     title: "AI Tools for Business Growth: A Strategic Framework",
     description: "A strategic guide for business leaders and managers on selecting, implementing, and measuring the impact of AI tools across departments. Includes ROI frameworks and adoption strategies.",
+    image: "/images/og-tools.png",
     type: "article",
     canonical: "/articles/ai-tools-for-business-growth-strategy",
   },
   "ai-for-marketing-professionals-complete-guide": {
     title: "AI for Marketing Professionals: Tools, Prompts & Workflows",
     description: "A comprehensive guide to using AI across every marketing function — from content creation and SEO to ad optimization, email campaigns, and customer analytics.",
+    image: "/images/og-articles.png",
     type: "article",
     canonical: "/articles/ai-for-marketing-professionals-complete-guide",
   },
   "ai-for-software-developers-productivity-guide": {
     title: "AI for Software Developers: Boost Productivity by 30-55%",
     description: "How developers are using AI coding assistants, automated testing, and intelligent debugging tools to ship faster and write better code. Includes practical workflows and tool comparisons.",
+    image: "/images/og-articles.png",
     type: "article",
     canonical: "/articles/ai-for-software-developers-productivity-guide",
   },
   "building-ai-workflows-step-by-step": {
     title: "Building AI Workflows: From Single Tasks to End-to-End Automation",
     description: "Learn how to chain AI tools together into complete workflows that handle multi-step processes automatically. Practical examples for content pipelines, data analysis, and customer operations.",
+    image: "/images/og-articles.png",
     type: "article",
     canonical: "/articles/building-ai-workflows-step-by-step",
   },
@@ -58,66 +64,79 @@ const pageMeta: Record<string, PageMeta> = {
   "/": {
     title: "AI Courses, Prompts, Tools & News — Learn and Master AI | DailySignal.app",
     description: "DailySignal.app is your all-in-one AI learning platform. Take structured courses with certificates, browse 50+ ready-to-use prompts, explore 1,400+ curated AI tools, read breaking AI news, and get personalized tips matched to your industry and skill level.",
+    image: "/images/og-home.png",
     canonical: "/",
   },
   "/prompts": {
     title: "50+ Ready-to-Use AI Prompt Templates | DailySignal.app",
     description: "Browse our curated library of 50+ expert-crafted AI prompt templates for writing, marketing, coding, business, and more. Copy any prompt with one click.",
+    image: "/images/og-prompts.png",
     canonical: "/prompts",
   },
   "/learning": {
     title: "Free AI Courses with Certificates — Beginner to Advanced | DailySignal.app",
     description: "Take 3 comprehensive, free AI courses covering fundamentals, prompt engineering, and business automation. Earn certificates and master ChatGPT, Claude, and Gemini.",
+    image: "/images/og-learning.png",
     canonical: "/learning",
   },
   "/news": {
     title: "Breaking AI News — Latest from Top Tech Sources | DailySignal.app",
     description: "Stay updated with the latest AI news aggregated from Hacker News, TechCrunch, The Verge, WIRED, and Ars Technica. Real-time updates on AI breakthroughs and trends.",
+    image: "/images/og-news.png",
     canonical: "/news",
   },
   "/articles": {
     title: "AI Learning Articles — Strategy, Prompts & Guides | DailySignal.app",
     description: "In-depth articles on AI strategy, prompt engineering, industry applications, and advanced techniques for every skill level.",
+    image: "/images/og-articles.png",
     canonical: "/articles",
   },
   "/tools": {
     title: "1,400+ AI Tools Directory — Find the Perfect AI Tool | DailySignal.app",
     description: "Browse and search 1,400+ curated AI tools synced daily from Y Combinator. Filter by category, sort by relevance, and find the perfect tool for your needs.",
+    image: "/images/og-tools.png",
     canonical: "/tools",
   },
   "/auth": {
     title: "Sign Up or Log In — DailySignal.app",
     description: "Create your free account to access AI courses with certificates, 50+ prompt templates, 1,400+ curated AI tools, personalized recommendations, and daily AI tips.",
+    image: "/images/og-auth.png",
     canonical: "/auth",
   },
   "/newsletters": {
     title: "AI Newsletter Archive — DailySignal.app",
     description: "Browse past editions of our personalized AI newsletter featuring curated tips, tool recommendations, and industry insights.",
+    image: "/images/og-news.png",
     canonical: "/newsletters",
   },
   "/dashboard": {
     title: "Your AI Dashboard — Personalized Tips & Tools | DailySignal.app",
     description: "Your personalized AI dashboard with daily tips, tool recommendations, and curated strategies matched to your industry, skill level, and goals.",
+    image: "/images/og-dashboard.png",
     canonical: "/dashboard",
   },
   "/profile": {
     title: "Your Profile — DailySignal.app",
     description: "Manage your DailySignal.app profile, notification preferences, and bookmarked AI tools.",
+    image: "/images/og-profile.png",
     canonical: "/profile",
   },
   "/onboarding": {
     title: "Set Up Your Profile — DailySignal.app",
     description: "Personalize your DailySignal.app experience. Tell us about your goals, industry, and AI experience to get tailored recommendations.",
+    image: "/images/og-home.png",
     canonical: "/onboarding",
   },
   "/admin": {
     title: "Admin Panel — DailySignal.app",
     description: "Manage users, monitor platform activity, and send notifications.",
+    image: "/images/og-home.png",
     canonical: "/admin",
   },
   "/unsubscribe": {
     title: "Unsubscribe — DailySignal.app",
     description: "Manage your email subscription preferences for DailySignal.app.",
+    image: "/images/og-home.png",
     canonical: "/unsubscribe",
   },
 };
@@ -135,6 +154,7 @@ function getMetaForUrl(url: string): PageMeta | null {
     return articleMeta[slug] || {
       title: `${formatSlugAsTitle(slug)} | DailySignal.app`,
       description: "In-depth AI article covering strategy, tools, and techniques for every skill level.",
+      image: "/images/og-articles.png",
       type: "article",
       canonical: `/articles/${slug}`,
     };
@@ -146,6 +166,7 @@ function getMetaForUrl(url: string): PageMeta | null {
     return {
       title: `Best ${category} AI Tools — Compare & Review | DailySignal.app`,
       description: `Discover the best ${category.toLowerCase()} AI tools. Compare features, pricing, and reviews to find the perfect tool for your workflow.`,
+      image: "/images/og-category.png",
       canonical: path,
     };
   }
@@ -156,6 +177,7 @@ function getMetaForUrl(url: string): PageMeta | null {
     return {
       title: `${name} — AI Tool Details & Review | DailySignal.app`,
       description: `Learn about ${name}: features, pricing, difficulty level, and how it compares to similar AI tools. Read reviews and find alternatives.`,
+      image: "/images/og-tools.png",
       canonical: path,
     };
   }
@@ -166,6 +188,7 @@ function getMetaForUrl(url: string): PageMeta | null {
     return {
       title: `${name} — AI Prompt Template | DailySignal.app`,
       description: `Use this expert-crafted AI prompt template for ${name.toLowerCase()}. Copy with one click and get better results from ChatGPT, Claude, and Gemini.`,
+      image: "/images/og-prompts.png",
       canonical: path,
     };
   }
@@ -176,6 +199,7 @@ function getMetaForUrl(url: string): PageMeta | null {
     return {
       title: `${courseName} — Free AI Course | DailySignal.app`,
       description: `Take the ${courseName} course for free. Structured lessons, quizzes, and a certificate of completion.`,
+      image: "/images/og-learning.png",
       canonical: path,
     };
   }

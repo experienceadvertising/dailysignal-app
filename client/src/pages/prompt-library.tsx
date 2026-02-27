@@ -95,7 +95,7 @@ function PromptListing() {
 
   return (
     <div className="max-w-5xl mx-auto">
-      <SEOHead title="50+ Ready-to-Use AI Prompt Templates" description="Browse our curated library of 50+ expert-crafted AI prompt templates for writing, marketing, coding, business, and more. Copy any prompt with one click and get better results from ChatGPT, Claude, and Gemini." keywords="AI prompts, ChatGPT prompts, prompt templates, AI prompt library, prompt engineering templates, Claude prompts, Gemini prompts, free AI prompts" canonicalPath="/prompts" />
+      <SEOHead title="50+ Ready-to-Use AI Prompt Templates" description="Browse our curated library of 50+ expert-crafted AI prompt templates for writing, marketing, coding, business, and more. Copy any prompt with one click and get better results from ChatGPT, Claude, and Gemini." keywords="AI prompts, ChatGPT prompts, prompt templates, AI prompt library, prompt engineering templates, Claude prompts, Gemini prompts, free AI prompts" ogImage="/images/og-prompts.png" canonicalPath="/prompts" />
       <div className="mb-8">
         <div className="flex items-center gap-3 mb-2">
           <BookOpen className="w-7 h-7 text-primary" />
@@ -353,6 +353,7 @@ function PromptDetail() {
           title={prompt.title}
           description={prompt.description}
           canonicalPath={`/prompts/${prompt.slug}`}
+          ogImage="/images/og-prompts.png"
           keywords={prompt.tags?.join(", ")}
         />
       )}

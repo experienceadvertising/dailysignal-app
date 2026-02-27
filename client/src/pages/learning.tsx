@@ -90,7 +90,7 @@ function CourseListing() {
 
   return (
     <div className="max-w-5xl mx-auto">
-      <SEOHead title="Free AI Courses with Certificates — Beginner to Advanced" description="Take 3 comprehensive, free AI courses covering fundamentals, prompt engineering, and business automation. Earn certificates and master tools like ChatGPT, Claude, and Gemini." keywords="free AI courses, AI certification, learn AI, prompt engineering course, AI for business, AI training free, online AI classes" canonicalPath="/learning" />
+      <SEOHead title="Free AI Courses with Certificates — Beginner to Advanced" description="Take 3 comprehensive, free AI courses covering fundamentals, prompt engineering, and business automation. Earn certificates and master tools like ChatGPT, Claude, and Gemini." keywords="free AI courses, AI certification, learn AI, prompt engineering course, AI for business, AI training free, online AI classes" ogImage="/images/og-learning.png" canonicalPath="/learning" />
       <div className="mb-8">
         <div className="flex items-center gap-3 mb-2">
           <GraduationCap className="w-7 h-7 text-primary" />

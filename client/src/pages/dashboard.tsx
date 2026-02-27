@@ -811,7 +811,7 @@ export default function DashboardPage() {
 
   return (
     <div className="space-y-6">
-      <SEOHead title="Your AI Dashboard — Personalized Tips & Tools" description="Your personalized AI dashboard with daily tips, tool recommendations, and curated strategies matched to your industry, skill level, and goals." canonicalPath="/dashboard" />
+      <SEOHead title="Your AI Dashboard — Personalized Tips & Tools" description="Your personalized AI dashboard with daily tips, tool recommendations, and curated strategies matched to your industry, skill level, and goals." ogImage="/images/og-dashboard.png" canonicalPath="/dashboard" />
       <InstallPrompt />
       <NotificationPrompt />
       <div>

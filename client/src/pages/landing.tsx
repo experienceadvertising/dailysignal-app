@@ -704,6 +704,7 @@ export default function LandingPage() {
           title="AI Courses, Prompts, Tools & News — Learn and Master AI | DailySignal.app"
           description="DailySignal.app is your all-in-one AI learning platform. Take structured courses with certificates, browse 50+ ready-to-use prompts, explore 1,400+ curated AI tools, read breaking AI news, and get personalized tips matched to your industry and skill level."
           keywords="AI courses, AI prompts, AI tools, AI news, learn AI, AI productivity, prompt engineering, AI for beginners, AI for business, AI tool directory, AI recommendations, ChatGPT prompts, AI workflow, AI certificates, Y Combinator AI startups, AI learning platform"
+          ogImage="/images/og-home.png"
           canonicalPath="/"
         />
         <Helmet>
