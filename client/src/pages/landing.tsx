@@ -926,7 +926,9 @@ function Footer() {
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li><Link href="/auth?mode=register" className="transition-colors hover:text-foreground" data-testid="link-footer-signup">Sign Up Free</Link></li>
               <li><Link href="/auth" className="transition-colors hover:text-foreground" data-testid="link-footer-login">Log In</Link></li>
-              <li><Link href="/tools" className="transition-colors hover:text-foreground" data-testid="link-footer-browse">Browse Directory</Link></li>
+              <li><Link href="/about" className="transition-colors hover:text-foreground" data-testid="link-footer-about">About</Link></li>
+              <li><Link href="/contact" className="transition-colors hover:text-foreground" data-testid="link-footer-contact">Contact</Link></li>
+              <li><Link href="/privacy" className="transition-colors hover:text-foreground" data-testid="link-footer-privacy">Privacy Policy</Link></li>
             </ul>
           </div>
         </div>
@@ -970,6 +972,9 @@ export default function LandingPage() {
 
   return (
     <div className="min-h-screen bg-background">
+      <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[100] focus:bg-primary focus:text-primary-foreground focus:px-4 focus:py-2 focus:rounded-md" data-testid="link-skip-nav">
+        Skip to main content
+      </a>
       <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-lg border-b">
         <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
           <Link href="/">
@@ -1004,10 +1009,10 @@ export default function LandingPage() {
           </div>
         </div>
       </nav>
-      <div className="pt-16">
+      <main id="main-content" className="pt-16">
         <SEOHead
-          title="AI Courses, Prompts, Tools & News — Learn and Master AI"
-          description="DailySignal.app is your all-in-one AI learning platform. Take structured courses with certificates, browse 50+ ready-to-use prompts, explore 2,000+ curated AI tools, read breaking AI news, and get personalized tips matched to your industry and skill level."
+          title="AI Tips, Tools & Strategies | DailySignal.app"
+          description="Free AI courses, 50+ prompts, 1,400+ tools, and daily news. Personalized tips matched to your skill level."
           keywords="AI courses, AI prompts, AI tools, AI news, learn AI, AI productivity, prompt engineering, AI for beginners, AI for business, AI tool directory, AI recommendations, ChatGPT prompts, AI workflow, AI certificates, Y Combinator AI startups, AI learning platform"
           ogImage="/images/og-home.png"
           canonicalPath="/"
@@ -1029,7 +1034,7 @@ export default function LandingPage() {
         <CTASection />
         <FAQSection />
         <Footer />
-      </div>
+      </main>
     </div>
   );
 }

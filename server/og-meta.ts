@@ -62,8 +62,8 @@ const articleMeta: Record<string, PageMeta> = {
 
 const pageMeta: Record<string, PageMeta> = {
   "/": {
-    title: "AI Courses, Prompts, Tools & News — Learn and Master AI | DailySignal.app",
-    description: "DailySignal.app is your all-in-one AI learning platform. Take structured courses with certificates, browse 50+ ready-to-use prompts, explore 1,400+ curated AI tools, read breaking AI news, and get personalized tips matched to your industry and skill level.",
+    title: "AI Tips, Tools & Strategies | DailySignal.app",
+    description: "Free AI courses, 50+ prompts, 1,400+ tools, and daily news. Personalized tips matched to your skill level.",
     image: "/images/og-home.png",
     canonical: "/",
   },
@@ -138,6 +138,24 @@ const pageMeta: Record<string, PageMeta> = {
     description: "Manage your email subscription preferences for DailySignal.app.",
     image: "/images/og-home.png",
     canonical: "/unsubscribe",
+  },
+  "/about": {
+    title: "About — DailySignal.app",
+    description: "Learn about DailySignal.app, your all-in-one AI learning platform with 1,400+ tools, courses, prompts, and daily news.",
+    image: "/images/og-home.png",
+    canonical: "/about",
+  },
+  "/contact": {
+    title: "Contact — DailySignal.app",
+    description: "Get in touch with the DailySignal.app team. We'd love to hear from you.",
+    image: "/images/og-home.png",
+    canonical: "/contact",
+  },
+  "/privacy": {
+    title: "Privacy Policy — DailySignal.app",
+    description: "Read the DailySignal.app privacy policy to understand how we collect, use, and protect your data.",
+    image: "/images/og-home.png",
+    canonical: "/privacy",
   },
 };
 

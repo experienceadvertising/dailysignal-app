@@ -78,6 +78,63 @@ export async function registerRoutes(
   httpServer: Server,
   app: Express
 ): Promise<Server> {
+  const SITE_URL = "https://dailysignal.app";
+
+  app.get("/robots.txt", (_req, res) => {
+    res.type("text/plain").send(
+      `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`
+    );
+  });
+
+  app.get("/sitemap.xml", async (_req, res) => {
+    const staticPages = [
+      { loc: "/", priority: "1.0", changefreq: "daily" },
+      { loc: "/tools", priority: "0.9", changefreq: "daily" },
+      { loc: "/prompts", priority: "0.8", changefreq: "weekly" },
+      { loc: "/articles", priority: "0.8", changefreq: "weekly" },
+      { loc: "/learning", priority: "0.8", changefreq: "weekly" },
+      { loc: "/news", priority: "0.7", changefreq: "daily" },
+      { loc: "/auth", priority: "0.5", changefreq: "monthly" },
+      { loc: "/about", priority: "0.4", changefreq: "monthly" },
+      { loc: "/contact", priority: "0.4", changefreq: "monthly" },
+      { loc: "/privacy", priority: "0.3", changefreq: "yearly" },
+    ];
+
+    const today = new Date().toISOString().split("T")[0];
+
+    let urls = staticPages
+      .map(
+        (p) =>
+          `  <url>\n    <loc>${SITE_URL}${p.loc}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>${p.changefreq}</changefreq>\n    <priority>${p.priority}</priority>\n  </url>`
+      )
+      .join("\n");
+
+    const articleSlugs = [
+      "free-ai-courses-learn-artificial-intelligence-2026",
+      "getting-started-with-ai-complete-beginners-guide",
+      "prompt-engineering-guide-better-ai-results",
+      "ai-tools-for-business-growth-strategy",
+      "ai-for-marketing-professionals-complete-guide",
+      "ai-for-software-developers-productivity-guide",
+      "building-ai-workflows-step-by-step",
+    ];
+    for (const slug of articleSlugs) {
+      urls += `\n  <url>\n    <loc>${SITE_URL}/articles/${slug}</loc>\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n  </url>`;
+    }
+
+    try {
+      const tools = await storage.getTools();
+      for (const tool of tools.slice(0, 500)) {
+        if (tool.slug) {
+          urls += `\n  <url>\n    <loc>${SITE_URL}/tools/${tool.slug}</loc>\n    <changefreq>weekly</changefreq>\n    <priority>0.6</priority>\n  </url>`;
+        }
+      }
+    } catch {}
+
+    const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>`;
+    res.type("application/xml").send(xml);
+  });
+
   await setupAuth(app);
 
   app.get("/api/auth/user", isAuthenticated, async (req: any, res) => {

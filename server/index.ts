@@ -5,6 +5,7 @@ import { createServer } from "http";
 import { seedDatabase } from "./seed";
 import { startCourseRefreshScheduler } from "./course-refresh";
 import { startEmailScheduler } from "./email-service";
+import compression from "compression";
 
 const app = express();
 const httpServer = createServer(app);
@@ -14,6 +15,19 @@ declare module "http" {
     rawBody: unknown;
   }
 }
+
+app.use(compression());
+
+app.use((_req, res, next) => {
+  res.setHeader("X-Frame-Options", "DENY");
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
+  res.setHeader(
+    "Content-Security-Policy",
+    "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https:; style-src 'self' 'unsafe-inline' https:; font-src 'self' https: data:; img-src 'self' data: https: blob:; connect-src 'self' https: wss:; media-src 'self' https:; frame-ancestors 'none';"
+  );
+  next();
+});
 
 app.use(
   express.json({

@@ -20,6 +20,9 @@ import LearningPage from "@/pages/learning";
 import PromptLibraryPage from "@/pages/prompt-library";
 import UnsubscribePage from "@/pages/unsubscribe";
 import ArticlesPage from "@/pages/articles";
+import AboutPage from "@/pages/about";
+import ContactPage from "@/pages/contact";
+import PrivacyPage from "@/pages/privacy";
 import NotFound from "@/pages/not-found";
 import { Loader2 } from "lucide-react";
 import { useEffect } from "react";
@@ -70,6 +73,9 @@ function PublicToolsLayout({ children }: { children: React.ReactNode }) {
   }
   return (
     <div className="min-h-screen bg-background">
+      <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[100] focus:bg-primary focus:text-primary-foreground focus:px-4 focus:py-2 focus:rounded-md" data-testid="link-skip-nav">
+        Skip to main content
+      </a>
       <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-lg border-b">
         <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
           <a href="/" className="flex items-center gap-2">
@@ -98,11 +104,23 @@ function PublicToolsLayout({ children }: { children: React.ReactNode }) {
           </div>
         </div>
       </nav>
-      <div className="pt-16">
+      <main id="main-content" className="pt-16">
         <div className="max-w-6xl mx-auto px-4 py-6 md:py-8">
           {children}
         </div>
-      </div>
+      </main>
+      <footer className="border-t bg-muted/30 py-8">
+        <div className="max-w-6xl mx-auto px-4">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-muted-foreground">
+            <p>&copy; {new Date().getFullYear()} DailySignal.app</p>
+            <div className="flex items-center gap-4">
+              <a href="/about" className="hover:text-foreground transition-colors" data-testid="link-footer-about">About</a>
+              <a href="/contact" className="hover:text-foreground transition-colors" data-testid="link-footer-contact">Contact</a>
+              <a href="/privacy" className="hover:text-foreground transition-colors" data-testid="link-footer-privacy">Privacy Policy</a>
+            </div>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }
@@ -199,6 +217,15 @@ function AppRouter() {
       </Route>
       <Route path="/articles">
         <PublicToolsLayout><ArticlesPage /></PublicToolsLayout>
+      </Route>
+      <Route path="/about">
+        <PublicToolsLayout><AboutPage /></PublicToolsLayout>
+      </Route>
+      <Route path="/contact">
+        <PublicToolsLayout><ContactPage /></PublicToolsLayout>
+      </Route>
+      <Route path="/privacy">
+        <PublicToolsLayout><PrivacyPage /></PublicToolsLayout>
       </Route>
       <Route path="/unsubscribe" component={UnsubscribePage} />
       <Route component={NotFound} />

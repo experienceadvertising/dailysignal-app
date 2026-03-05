@@ -28,6 +28,14 @@ The platform is built with a React + Vite + TypeScript frontend, utilizing Tailw
 - **Auth Page:** Email-first authentication — "Continue with Email" is primary CTA, Replit Auth is secondary.
 - **Public API:** `/api/public/stats` endpoint exposes user count and tool count for landing page social proof.
 
+## SEO & Security Infrastructure
+- **Sitemap:** Dynamic `/sitemap.xml` generated in `server/routes.ts` with static pages, articles, and up to 500 tools
+- **Robots.txt:** Served via `/robots.txt` route in `server/routes.ts`
+- **Security Headers:** CSP, X-Frame-Options (DENY), X-Content-Type-Options, Referrer-Policy set in `server/index.ts`
+- **Compression:** gzip via `compression` middleware in `server/index.ts`
+- **Accessibility:** Skip links and `<main>` landmarks in all layouts (AppLayout, PublicToolsLayout, LandingPage)
+- **Legal/E-E-A-T Pages:** About (`/about`), Contact (`/contact`), Privacy Policy (`/privacy`) pages
+
 ## External Dependencies
 - **Y Combinator API:** Used for daily synchronization of AI-related company data and tools.
 - **Multi-source AI news feeds:** Hacker News, TechCrunch, The Verge, WIRED, Ars Technica, Healthcare IT News, MarTech, Finextra, EdSurge, Artificial Lawyer.
