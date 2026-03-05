@@ -1,24 +1,19 @@
 import type { Express, RequestHandler } from "express";
-import { createServer, type Server } from "http";
+import type { Server } from "http";
 import { storage } from "./storage";
 import { setupAuth, registerAuthRoutes, isAuthenticated as replitIsAuthenticated } from "./replit_integrations/auth";
 import { z } from "zod";
 import { syncYCTools } from "./yc-sync";
+import { getSyncStatus, setSyncStatus } from "./scheduler";
 import { fetchHNFeed, getAINewsFeed } from "./hn-rss";
 import { refreshCourseContent, getCourseRefreshStatus } from "./course-refresh";
 import { sendPersonalizedEmails, sendTestEmail, sendWelcomeEmail, sendInviteEmail, verifyUnsubscribeToken, sendNewUserNotification } from "./email-service";
-import { feedItems, type FeedItem } from "./feed-content";
+import { feedItems } from "./feed-content";
 import bcrypt from "bcryptjs";
 import { db } from "./db";
 import { users, quizzes as quizzesTable } from "@shared/schema";
 import { eq } from "drizzle-orm";
 
-let syncStatus = {
-  lastSyncAt: null as Date | null,
-  lastSyncResult: null as { added: number; updated: number; total: number } | null,
-  isSyncing: false,
-  error: null as string | null,
-};
 
 const profileSchema = z.object({
   contactEmail: z.string().email().nullable().optional(),
@@ -481,20 +476,17 @@ export async function registerRoutes(
   });
 
   app.post("/api/sync/yc", async (_req, res) => {
-    if (syncStatus.isSyncing) {
+    const status = getSyncStatus();
+    if (status.isSyncing) {
       return res.status(409).json({ message: "Sync already in progress" });
     }
     try {
-      syncStatus.isSyncing = true;
-      syncStatus.error = null;
+      setSyncStatus({ isSyncing: true, error: null });
       const result = await syncYCTools();
-      syncStatus.lastSyncAt = new Date();
-      syncStatus.lastSyncResult = result;
-      syncStatus.isSyncing = false;
+      setSyncStatus({ lastSyncAt: new Date(), lastSyncResult: result, isSyncing: false });
       res.json(result);
     } catch (error) {
-      syncStatus.isSyncing = false;
-      syncStatus.error = (error as Error).message;
+      setSyncStatus({ isSyncing: false, error: (error as Error).message });
       console.error("Error syncing YC tools:", error);
       res.status(500).json({ message: "Failed to sync YC tools" });
     }
@@ -503,7 +495,7 @@ export async function registerRoutes(
   app.get("/api/sync/status", async (_req, res) => {
     const toolCount = await storage.getToolCount();
     res.json({
-      ...syncStatus,
+      ...getSyncStatus(),
       toolCount,
     });
   });
@@ -1196,49 +1188,6 @@ export async function registerRoutes(
       res.status(500).json({ message: "Failed to fetch favorites" });
     }
   });
-
-  const runAutoSync = async () => {
-    if (syncStatus.isSyncing) return;
-    try {
-      console.log("Starting automatic YC tools sync...");
-      syncStatus.isSyncing = true;
-      syncStatus.error = null;
-      const result = await syncYCTools();
-      syncStatus.lastSyncAt = new Date();
-      syncStatus.lastSyncResult = result;
-      syncStatus.isSyncing = false;
-      console.log(`Auto-sync complete: ${result.added} added, ${result.updated} updated, ${result.total} total`);
-      if (result.added > 0) {
-        try {
-          const { notifyNewTools } = await import("./push-service");
-          await notifyNewTools(result.added);
-          console.log(`Push notifications sent for ${result.added} new tools`);
-        } catch (pushErr) {
-          console.error("Push notification after sync failed:", pushErr);
-        }
-      }
-    } catch (error) {
-      syncStatus.isSyncing = false;
-      syncStatus.error = (error as Error).message;
-      console.error("Auto-sync failed:", error);
-    }
-  };
-
-  setTimeout(() => runAutoSync(), 5000);
-  setInterval(() => runAutoSync(), 24 * 60 * 60 * 1000);
-
-  (async () => {
-    try {
-      const adminEmail = "evan@experienceadvertising.com";
-      const [user] = await db.select().from(users).where(eq(users.email, adminEmail));
-      if (user && !user.isAdmin) {
-        await db.update(users).set({ isAdmin: true }).where(eq(users.id, user.id));
-        console.log(`Auto-set admin for ${adminEmail}`);
-      }
-    } catch (e) {
-      console.error("Admin bootstrap error:", e);
-    }
-  })();
 
   return httpServer;
 }

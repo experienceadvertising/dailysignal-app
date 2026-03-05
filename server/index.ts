@@ -5,7 +5,9 @@ import { createServer } from "http";
 import { seedDatabase } from "./seed";
 import { startCourseRefreshScheduler } from "./course-refresh";
 import { startEmailScheduler } from "./email-service";
+import { startAutoSyncScheduler, bootstrapAdmin } from "./scheduler";
 import compression from "compression";
+import rateLimit from "express-rate-limit";
 
 const app = express();
 const httpServer = createServer(app);
@@ -28,6 +30,25 @@ app.use((_req, res, next) => {
   );
   next();
 });
+
+const apiLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  max: 100,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { message: "Too many requests, please try again later." },
+});
+
+const authLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  max: 10,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { message: "Too many login attempts, please try again later." },
+});
+
+app.use("/api/auth", authLimiter);
+app.use("/api/", apiLimiter);
 
 app.use(
   express.json({
@@ -143,6 +164,8 @@ app.use((req, res, next) => {
       log(`serving on port ${port}`);
       startCourseRefreshScheduler();
       startEmailScheduler();
+      startAutoSyncScheduler();
+      bootstrapAdmin();
     },
   );
 })();

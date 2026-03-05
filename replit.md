@@ -33,8 +33,13 @@ The platform is built with a React + Vite + TypeScript frontend, utilizing Tailw
 - **Robots.txt:** Served via `/robots.txt` route in `server/routes.ts`
 - **Security Headers:** CSP, X-Frame-Options (DENY), X-Content-Type-Options, Referrer-Policy set in `server/index.ts`
 - **Compression:** gzip via `compression` middleware in `server/index.ts`
+- **Rate Limiting:** `express-rate-limit` — 100 req/min general API, 10 req/min auth endpoints (`server/index.ts`)
 - **Accessibility:** Skip links and `<main>` landmarks in all layouts (AppLayout, PublicToolsLayout, LandingPage)
+- **Error Boundary:** React ErrorBoundary wraps entire app in `client/src/App.tsx`
 - **Legal/E-E-A-T Pages:** About (`/about`), Contact (`/contact`), Privacy Policy (`/privacy`) pages
+- **Scheduler:** Auto-sync and admin bootstrap extracted to `server/scheduler.ts`, called from `server/index.ts`
+- **Admin Email:** Configured via `ADMIN_EMAIL` environment variable (not hardcoded)
+- **DB Pool:** Configured with max=20, idleTimeout=30s, connectionTimeout=5s in `server/db.ts`
 
 ## External Dependencies
 - **Y Combinator API:** Used for daily synchronization of AI-related company data and tools.
