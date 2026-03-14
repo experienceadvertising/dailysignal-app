@@ -23,6 +23,7 @@ import ArticlesPage from "@/pages/articles";
 import AboutPage from "@/pages/about";
 import ContactPage from "@/pages/contact";
 import PrivacyPage from "@/pages/privacy";
+import CoursesPage from "@/pages/courses";
 import NotFound from "@/pages/not-found";
 import { ErrorBoundary } from "@/components/error-boundary";
 import { Loader2 } from "lucide-react";
@@ -90,7 +91,7 @@ function PublicToolsLayout({ children }: { children: React.ReactNode }) {
               <a href="/tools" className="inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 min-h-9 px-3 py-2 hover:bg-accent hover:text-accent-foreground" data-testid="link-nav-tools">Tools</a>
               <a href="/prompts" className="inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 min-h-9 px-3 py-2 hover:bg-accent hover:text-accent-foreground" data-testid="link-nav-prompts">Prompts</a>
               <a href="/articles" className="inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 min-h-9 px-3 py-2 hover:bg-accent hover:text-accent-foreground" data-testid="link-nav-articles">Articles</a>
-              <a href="/auth?mode=register" className="inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 min-h-9 px-3 py-2 hover:bg-accent hover:text-accent-foreground" data-testid="link-nav-courses">Courses</a>
+              <a href="/courses" className="inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 min-h-9 px-3 py-2 hover:bg-accent hover:text-accent-foreground" data-testid="link-nav-courses">Courses</a>
             </div>
             <a href="/auth">
               <button className="inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 border border-input bg-background min-h-9 px-4 py-2 hover-elevate" data-testid="button-login">
@@ -227,6 +228,9 @@ function AppRouter() {
       </Route>
       <Route path="/privacy">
         <PublicToolsLayout><PrivacyPage /></PublicToolsLayout>
+      </Route>
+      <Route path="/courses">
+        <PublicToolsLayout><CoursesPage /></PublicToolsLayout>
       </Route>
       <Route path="/unsubscribe" component={UnsubscribePage} />
       <Route component={NotFound} />
