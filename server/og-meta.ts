@@ -10,8 +10,8 @@ interface PageMeta {
 
 const articleMeta: Record<string, PageMeta> = {
   "free-ai-courses-learn-artificial-intelligence-2026": {
-    title: "Free AI Courses: Learn Artificial Intelligence from Beginner to Business Pro in 2026",
-    description: "Discover 3 comprehensive, completely free AI courses covering fundamentals, prompt engineering, and business automation. Earn certificates, master tools like ChatGPT, Claude, and Gemini, and start applying AI to your career today.",
+    title: "Free AI Courses 2026: Beginner to Advanced | DailySignal.app",
+    description: "Discover 7 completely free AI courses covering fundamentals, prompt engineering, and business automation. Earn certificates and master ChatGPT, Claude, and Gemini today.",
     image: "/images/og-free-ai-courses.png",
     type: "article",
     canonical: "/articles/free-ai-courses-learn-artificial-intelligence-2026",
@@ -63,102 +63,102 @@ const articleMeta: Record<string, PageMeta> = {
 const pageMeta: Record<string, PageMeta> = {
   "/": {
     title: "AI Tips, Tools & Strategies | DailySignal.app",
-    description: "Free AI courses, 50+ prompts, 1,482+ tools, and daily news. Personalized tips matched to your skill level.",
+    description: "Free AI courses, 50+ expert prompts, 1,482+ curated tools, and daily AI news — all personalized to your industry and skill level. Start free today.",
     image: "/images/og-home.png",
     canonical: "/",
   },
   "/prompts": {
-    title: "50+ Ready-to-Use AI Prompt Templates | DailySignal.app",
-    description: "Browse our curated library of 50+ expert-crafted AI prompt templates for writing, marketing, coding, business, and more. Copy any prompt with one click.",
+    title: "50+ Free AI Prompt Templates | DailySignal.app",
+    description: "Browse 50+ expert-crafted AI prompt templates for writing, marketing, coding, business, and more. Copy any prompt instantly and get better results from ChatGPT, Claude, and Gemini.",
     image: "/images/og-prompts.png",
     canonical: "/prompts",
   },
   "/learning": {
-    title: "Free AI Courses with Certificates — Beginner to Advanced | DailySignal.app",
-    description: "Take 3 comprehensive, free AI courses covering fundamentals, prompt engineering, and business automation. Earn certificates and master ChatGPT, Claude, and Gemini.",
+    title: "Free AI Courses & Certificates | DailySignal.app",
+    description: "Earn free certificates with 7 AI courses from beginner to advanced. Master prompt engineering, automation, and AI APIs using ChatGPT, Claude, and Gemini. No credit card required.",
     image: "/images/og-learning.png",
     canonical: "/learning",
   },
   "/news": {
-    title: "Breaking AI News — Latest from Top Tech Sources | DailySignal.app",
-    description: "Stay updated with the latest AI news aggregated from Hacker News, TechCrunch, The Verge, WIRED, and Ars Technica. Real-time updates on AI breakthroughs and trends.",
+    title: "Breaking AI News | DailySignal.app",
+    description: "Stay ahead with the latest AI news aggregated from Hacker News, TechCrunch, The Verge, WIRED, and Ars Technica. Real-time updates on breakthroughs and trends.",
     image: "/images/og-news.png",
     canonical: "/news",
   },
   "/articles": {
-    title: "AI Learning Articles — Strategy, Prompts & Guides | DailySignal.app",
-    description: "In-depth articles on AI strategy, prompt engineering, industry applications, and advanced techniques for every skill level.",
+    title: "AI Learning Articles & Guides | DailySignal.app",
+    description: "In-depth articles on AI strategy, prompt engineering, industry applications, and advanced techniques. Practical guides for beginners to business leaders.",
     image: "/images/og-articles.png",
     canonical: "/articles",
   },
   "/tools": {
-    title: "1,482+ AI Tools Directory — Find the Perfect AI Tool | DailySignal.app",
-    description: "Browse and search 1,482+ curated AI tools synced daily from Y Combinator. Filter by category, sort by relevance, and find the perfect tool for your needs.",
+    title: "1,482+ AI Tools Directory | DailySignal.app",
+    description: "Browse and search 1,482+ curated AI tools synced daily from Y Combinator. Filter by category, pricing, and difficulty to find the perfect tool for your workflow.",
     image: "/images/og-tools.png",
     canonical: "/tools",
   },
   "/auth": {
-    title: "Sign Up or Log In — DailySignal.app",
-    description: "Create your free account to access AI courses with certificates, 50+ prompt templates, 1,482+ curated AI tools, personalized recommendations, and daily AI tips.",
+    title: "Sign Up Free — DailySignal.app",
+    description: "Create your free account to access 7 AI courses with certificates, 50+ prompt templates, 1,482+ curated tools, personalized recommendations, and daily AI tips.",
     image: "/images/og-auth.png",
     canonical: "/auth",
   },
   "/newsletters": {
-    title: "AI Newsletter Archive — DailySignal.app",
-    description: "Browse past editions of our personalized AI newsletter featuring curated tips, tool recommendations, and industry insights.",
+    title: "AI Newsletter Archive | DailySignal.app",
+    description: "Browse past editions of our personalized AI newsletter featuring curated tips, tool recommendations, and industry insights matched to your skill level and goals.",
     image: "/images/og-news.png",
     canonical: "/newsletters",
   },
   "/dashboard": {
-    title: "Your AI Dashboard — Personalized Tips & Tools | DailySignal.app",
-    description: "Your personalized AI dashboard with daily tips, tool recommendations, and curated strategies matched to your industry, skill level, and goals.",
+    title: "Your AI Dashboard | DailySignal.app",
+    description: "Your personalized AI dashboard with daily tips, tool recommendations, and curated strategies matched to your industry, skill level, and professional goals.",
     image: "/images/og-dashboard.png",
     canonical: "/dashboard",
   },
   "/profile": {
-    title: "Your Profile — DailySignal.app",
-    description: "Manage your DailySignal.app profile, notification preferences, and bookmarked AI tools.",
+    title: "Your Profile | DailySignal.app",
+    description: "Manage your DailySignal.app profile, email notification preferences, bookmarked AI tools, and personalization settings to keep your recommendations sharp.",
     image: "/images/og-profile.png",
     canonical: "/profile",
   },
   "/onboarding": {
-    title: "Set Up Your Profile — DailySignal.app",
-    description: "Personalize your DailySignal.app experience. Tell us about your goals, industry, and AI experience to get tailored recommendations.",
+    title: "Set Up Your Profile | DailySignal.app",
+    description: "Personalize your DailySignal.app experience. Tell us about your industry, goals, and AI experience level to receive tailored tool recommendations and daily tips.",
     image: "/images/og-home.png",
     canonical: "/onboarding",
   },
   "/admin": {
-    title: "Admin Panel — DailySignal.app",
-    description: "Manage users, monitor platform activity, and send notifications.",
+    title: "Admin Panel | DailySignal.app",
+    description: "Manage users, monitor platform activity, review analytics, and send notifications across the DailySignal.app platform.",
     image: "/images/og-home.png",
     canonical: "/admin",
   },
   "/unsubscribe": {
-    title: "Unsubscribe — DailySignal.app",
-    description: "Manage your email subscription preferences for DailySignal.app.",
+    title: "Unsubscribe | DailySignal.app",
+    description: "Manage your DailySignal.app email subscription preferences. You can pause, reduce, or fully unsubscribe from our AI tips and daily digest emails.",
     image: "/images/og-home.png",
     canonical: "/unsubscribe",
   },
   "/about": {
-    title: "About — DailySignal.app",
-    description: "Learn about DailySignal.app, your all-in-one AI learning platform with 1,482+ tools, courses, prompts, and daily news.",
+    title: "About | DailySignal.app",
+    description: "Learn about DailySignal.app — your all-in-one AI learning platform with 1,482+ tools, 7 free courses with certificates, 50+ prompt templates, and daily AI news.",
     image: "/images/og-home.png",
     canonical: "/about",
   },
   "/contact": {
-    title: "Contact — DailySignal.app",
-    description: "Get in touch with the DailySignal.app team. We'd love to hear from you.",
+    title: "Contact | DailySignal.app",
+    description: "Get in touch with the DailySignal.app team. We welcome questions, feedback, and partnership inquiries and typically respond within one business day.",
     image: "/images/og-home.png",
     canonical: "/contact",
   },
   "/privacy": {
-    title: "Privacy Policy — DailySignal.app",
-    description: "Read the DailySignal.app privacy policy to understand how we collect, use, and protect your data.",
+    title: "Privacy Policy | DailySignal.app",
+    description: "Read the DailySignal.app privacy policy to understand how we collect, use, and protect your personal information. Updated to reflect current data practices.",
     image: "/images/og-home.png",
     canonical: "/privacy",
   },
   "/courses": {
-    title: "Free AI Courses with Certificates — Beginner to Advanced | DailySignal.app",
+    title: "Free AI Courses & Certificates | DailySignal.app",
     description: "Master AI with 7 free courses covering fundamentals, prompt engineering, writing, image generation, APIs, and business automation. Earn certificates after completing each course.",
     image: "/images/og-free-ai-courses.png",
     canonical: "/courses",
@@ -245,6 +245,8 @@ export function injectOgMeta(html: string, url: string): string {
   const fullImage = meta.image ? `${SITE_URL}${meta.image}` : `${SITE_URL}/og-image.png`;
   const ogType = meta.type || "website";
 
+  const h1Text = escapeHtml(meta.title.split(" | ")[0].split(" — ")[0]);
+
   let result = html;
 
   result = result.replace(
@@ -300,6 +302,11 @@ export function injectOgMeta(html: string, url: string): string {
   result = result.replace(
     /<link rel="canonical" href="[^"]*" \/>/,
     `<link rel="canonical" href="${fullCanonical}" />`
+  );
+
+  result = result.replace(
+    '<div id="root"></div>',
+    `<h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap">${h1Text}</h1><nav aria-label="Legal" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap"><a href="${SITE_URL}/privacy">Privacy Policy</a><a href="${SITE_URL}/contact">Contact</a></nav><div id="root"></div>`
   );
 
   return result;

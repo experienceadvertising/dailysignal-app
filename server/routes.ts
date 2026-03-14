@@ -88,6 +88,7 @@ export async function registerRoutes(
       { loc: "/prompts", priority: "0.8", changefreq: "weekly" },
       { loc: "/articles", priority: "0.8", changefreq: "weekly" },
       { loc: "/learning", priority: "0.8", changefreq: "weekly" },
+      { loc: "/courses", priority: "0.8", changefreq: "weekly" },
       { loc: "/news", priority: "0.7", changefreq: "daily" },
       { loc: "/auth", priority: "0.5", changefreq: "monthly" },
       { loc: "/about", priority: "0.4", changefreq: "monthly" },
