@@ -2180,4 +2180,2505 @@ export const courseData: CourseData[] = [
       },
     ],
   },
+  {
+    course: {
+      title: "AI for Writing & Content Creation",
+      slug: "ai-writing-content",
+      description: "Learn to write faster and better using AI. From emails and social posts to long-form articles and marketing copy, discover how to use ChatGPT, Claude, and other AI writing tools to produce high-quality content in a fraction of the time.",
+      level: "beginner",
+      category: "Writing & Content",
+      estimatedMinutes: 75,
+      totalLessons: 6,
+      tags: ["writing", "content creation", "copywriting", "chatgpt", "claude", "blogging", "email", "marketing", "beginner", "2026"],
+      sortOrder: 5,
+    },
+    lessons: [
+      {
+        title: "Why AI Changes Everything About Writing",
+        slug: "ai-writing-introduction",
+        sortOrder: 1,
+        estimatedMinutes: 10,
+        contentHtml: `<h2>The Writing Transformation</h2>
+<p>Writing has always been one of the most time-consuming professional activities. Whether drafting a proposal, writing a marketing email, composing a LinkedIn post, or producing a weekly report — writing consumes enormous amounts of time for most professionals. AI is changing this fundamentally, not by replacing human writers, but by eliminating the hardest parts: the blank page, the repetitive drafts, and the editing grind.</p>
+
+<h3>What AI Is (and Isn't) Good At</h3>
+<p>Before diving in, it helps to understand where AI genuinely excels and where it still needs your guidance:</p>
+
+<table style="width:100%;border-collapse:collapse;margin:1rem 0;">
+<thead><tr style="background:#f1f5f9;"><th style="padding:8px;text-align:left;border:1px solid #e2e8f0;">AI Excels At</th><th style="padding:8px;text-align:left;border:1px solid #e2e8f0;">You're Still Essential For</th></tr></thead>
+<tbody>
+<tr><td style="padding:8px;border:1px solid #e2e8f0;">Generating first drafts quickly</td><td style="padding:8px;border:1px solid #e2e8f0;">Original opinions, experiences, and expertise</td></tr>
+<tr><td style="padding:8px;border:1px solid #e2e8f0;">Rewriting for different tones and audiences</td><td style="padding:8px;border:1px solid #e2e8f0;">Factual accuracy and current information</td></tr>
+<tr><td style="padding:8px;border:1px solid #e2e8f0;">Fixing grammar, clarity, and flow</td><td style="padding:8px;border:1px solid #e2e8f0;">Brand voice, judgment calls, strategic direction</td></tr>
+<tr><td style="padding:8px;border:1px solid #e2e8f0;">Repurposing content across formats</td><td style="padding:8px;border:1px solid #e2e8f0;">Relationship context and nuance</td></tr>
+<tr><td style="padding:8px;border:1px solid #e2e8f0;">Brainstorming titles, angles, headlines</td><td style="padding:8px;border:1px solid #e2e8f0;">Proprietary data and insider knowledge</td></tr>
+<tr><td style="padding:8px;border:1px solid #e2e8f0;">Summarizing long documents</td><td style="padding:8px;border:1px solid #e2e8f0;">Ethical decisions about what to say</td></tr>
+</tbody></table>
+
+<h3>The Right Mental Model</h3>
+<p>Think of AI as a brilliant writing intern who is incredibly fast, available 24/7, and never gets tired — but needs your guidance, your expertise, and your final review. Your job shifts from <em>typing words</em> to <em>directing and refining</em>. This shift can save 50–80% of the time you currently spend writing.</p>
+
+<h3>The Best AI Writing Tools in 2026</h3>
+<ul>
+<li><strong>ChatGPT (GPT-4o):</strong> The most versatile all-around writing assistant. Best for drafts, rewrites, brainstorming, and anything conversational. Has a large memory context and works great with uploaded documents.</li>
+<li><strong>Claude (claude.ai):</strong> Particularly strong for longer-form writing, maintaining consistent tone across thousands of words, and nuanced editing. Many professional writers prefer Claude for its natural, less formulaic output.</li>
+<li><strong>Gemini:</strong> Strong integration with Google Workspace — drafts inside Google Docs, Gmail, and Slides natively. Ideal for teams already on Google.</li>
+<li><strong>Grammarly:</strong> Best for polishing and editing existing content. Catches grammar, tone, clarity, and style issues. Works as a browser extension or inside your apps.</li>
+<li><strong>Notion AI:</strong> Works inside Notion for teams that organize their work there. Great for drafting SOPs, meeting notes, and project documents.</li>
+</ul>
+
+<h3>A Key Mindset Shift: Iterate, Don't Perfect</h3>
+<p>Most people try to get AI to produce perfect output on the first attempt. This leads to frustration. The professional approach is different: <strong>use AI to generate a rough starting point fast, then iterate</strong>. The goal of your first prompt is a draft you can react to, not a final product. It's almost always faster to edit an AI draft than to write from scratch.</p>
+<p>In this course, you will learn exactly how to use AI at each stage of the writing process, with practical prompts and templates you can use immediately for real work.</p>`,
+      },
+      {
+        title: "Drafting, Editing & Rewriting with AI",
+        slug: "ai-drafting-editing",
+        sortOrder: 2,
+        estimatedMinutes: 14,
+        contentHtml: `<h2>The Core Writing Workflow</h2>
+<p>AI writing assistance can be applied at every stage of the writing process. Understanding which prompting approach to use at each stage makes the difference between mediocre output and genuinely useful drafts.</p>
+
+<h3>Stage 1: Starting from Scratch (The Blank Page Problem)</h3>
+<p>The most common struggle with writing is starting. AI eliminates this completely. Use these approaches:</p>
+
+<p><strong>The Brief-First Draft:</strong> Give AI a short brief and ask for a complete draft.</p>
+<blockquote style="border-left:4px solid #6366f1;padding:1rem;margin:1rem 0;background:#f8f7ff;">
+<em>"Write a 400-word blog post introduction for a post titled 'How Small Businesses Can Use AI Without a Tech Team.' Target audience: owners of service businesses with 5-20 employees. Tone: practical and direct, no jargon. Lead with a relatable pain point."</em>
+</blockquote>
+
+<p><strong>The Outline-First Approach:</strong> For longer pieces, get an outline first, then draft section by section.</p>
+<blockquote style="border-left:4px solid #6366f1;padding:1rem;margin:1rem 0;background:#f8f7ff;">
+<em>"Create a detailed outline for a 1,500-word article: '7 Ways to Use AI in Your Weekly Planning Routine.' For each section, give me a heading and 2-3 bullet points of what it should cover."</em>
+</blockquote>
+
+<h3>Stage 2: Improving Existing Drafts</h3>
+<p>Pasting your own draft and asking for improvements is often more effective than generating from scratch because it preserves your voice and thinking.</p>
+
+<p><strong>Clarity editing:</strong></p>
+<blockquote style="border-left:4px solid #6366f1;padding:1rem;margin:1rem 0;background:#f8f7ff;">
+<em>"Rewrite this paragraph to be clearer and more concise. Aim for 8th-grade reading level. Remove jargon. Keep the meaning identical: [paste paragraph]"</em>
+</blockquote>
+
+<p><strong>Tone adjustment:</strong></p>
+<blockquote style="border-left:4px solid #6366f1;padding:1rem;margin:1rem 0;background:#f8f7ff;">
+<em>"Here's a section from a report I wrote. It feels too formal for our startup audience. Rewrite it to sound more conversational and energetic, like a knowledgeable friend explaining it: [paste text]"</em>
+</blockquote>
+
+<p><strong>Strengthening arguments:</strong></p>
+<blockquote style="border-left:4px solid #6366f1;padding:1rem;margin:1rem 0;background:#f8f7ff;">
+<em>"Read this argument and tell me: 1) What's the strongest point? 2) What's the weakest claim that needs better evidence? 3) What counterarguments should I address? [paste text]"</em>
+</blockquote>
+
+<h3>Stage 3: Structural Rewrites</h3>
+<p>Sometimes your content is good but poorly organized. AI can restructure it:</p>
+<blockquote style="border-left:4px solid #6366f1;padding:1rem;margin:1rem 0;background:#f8f7ff;">
+<em>"I've written these four paragraphs but they feel disjointed. Reorganize them into a better structure that flows logically, and add transition sentences between each paragraph: [paste text]"</em>
+</blockquote>
+
+<h3>How to Train AI to Match Your Voice</h3>
+<p>One of the most powerful techniques for professional writers is teaching AI to sound like you:</p>
+<ol>
+<li>Paste 3-5 examples of your best writing</li>
+<li>Add: <em>"Analyze my writing style — sentence length, word choice, tone, personality, what I avoid. Describe it precisely."</em></li>
+<li>When you get back the analysis, save it as your "voice profile"</li>
+<li>Prepend that profile to future writing requests: <em>"Using this voice profile: [paste profile]. Now write..."</em></li>
+</ol>
+
+<h3>Editing with Specific Lenses</h3>
+<p>Rather than asking AI to "improve" writing (too vague), ask it to edit through a specific lens:</p>
+<ul>
+<li><em>"Edit only for clarity — flag any sentence that could be misunderstood"</em></li>
+<li><em>"Find weak verbs and replace them with stronger, more specific action words"</em></li>
+<li><em>"Identify any claims that need supporting data or examples"</em></li>
+<li><em>"Remove anything that sounds like corporate filler — synergy, leverage, circle back, move the needle"</em></li>
+<li><em>"Check the opening of each paragraph — does every paragraph start with the most important sentence?"</em></li>
+</ul>
+
+<h3>The Iterative Review Loop</h3>
+<p>Treat AI editing like a conversation, not a one-shot process:</p>
+<ol>
+<li>Paste your draft → get AI feedback</li>
+<li>Apply what you agree with, discard what you don't</li>
+<li>Paste the revised version → ask: "What's still not working here?"</li>
+<li>Repeat once or twice</li>
+</ol>
+<p>Three iterations with AI typically produces better results than trying to perfect a single prompt.</p>`,
+      },
+      {
+        title: "Email & Professional Communication",
+        slug: "ai-email-communication",
+        sortOrder: 3,
+        estimatedMinutes: 12,
+        contentHtml: `<h2>AI for Everyday Professional Writing</h2>
+<p>Email and professional messages represent the largest volume of writing most people do. The average professional spends 2-3 hours per day on email. AI can cut that dramatically — not by ignoring email, but by making each message faster to compose while improving quality.</p>
+
+<h3>The "Situation + Goal + Constraints" Framework</h3>
+<p>The simplest reliable prompt template for professional writing:</p>
+<blockquote style="border-left:4px solid #6366f1;padding:1rem;margin:1rem 0;background:#f8f7ff;">
+<em>"Situation: [brief context]. Goal: [what you want this message to achieve]. Constraints: [tone, length, what to avoid]. Write: [type of message]."</em>
+</blockquote>
+<p><strong>Example:</strong></p>
+<blockquote style="border-left:4px solid #6366f1;padding:1rem;margin:1rem 0;background:#f8f7ff;">
+<em>"Situation: A long-term client missed a payment that's now 45 days overdue. We've worked together for 3 years and have a good relationship. Goal: Get the payment arranged without damaging the relationship. Constraints: Warm but firm tone, under 150 words, don't make them feel attacked. Write: A follow-up email."</em>
+</blockquote>
+
+<h3>Practical Templates for Common Email Types</h3>
+
+<p><strong>Cold outreach:</strong></p>
+<blockquote style="border-left:4px solid #6366f1;padding:1rem;margin:1rem 0;background:#f8f7ff;">
+<em>"Write a cold email to [type of person] at [type of company]. I'm introducing our [service/product]. My one hook is [specific relevant fact or insight for them]. Goal: get a 20-minute call. Under 120 words. No corporate buzzwords."</em>
+</blockquote>
+
+<p><strong>Difficult conversation:</strong></p>
+<blockquote style="border-left:4px solid #6366f1;padding:1rem;margin:1rem 0;background:#f8f7ff;">
+<em>"I need to tell a team member their work quality has dropped and we need to have a formal conversation. I want to be direct but supportive, not punitive. Write a brief message asking them to meet with me, without revealing the full topic in the message."</em>
+</blockquote>
+
+<p><strong>Request for something:</strong></p>
+<blockquote style="border-left:4px solid #6366f1;padding:1rem;margin:1rem 0;background:#f8f7ff;">
+<em>"Write an email requesting a budget increase of $15,000 for Q3 marketing. Context: our current campaigns are generating 3x ROI but we can't scale without more budget. Recipient: my VP of Marketing. Tone: confident and data-focused, not apologetic."</em>
+</blockquote>
+
+<h3>Handling Difficult Emails You've Received</h3>
+<p>Paste an email you've received and ask AI to help you craft a response:</p>
+<blockquote style="border-left:4px solid #6366f1;padding:1rem;margin:1rem 0;background:#f8f7ff;">
+<em>"Here's an email I received: [paste email]. The sender seems frustrated but I think there's a misunderstanding. Help me draft a response that: 1) acknowledges their concern, 2) clarifies what actually happened, 3) proposes a resolution. Tone: calm and professional."</em>
+</blockquote>
+
+<h3>Reports, Memos & Summaries</h3>
+<p>For longer professional documents, AI is a powerful first-draft engine:</p>
+
+<p><strong>Meeting summary from notes:</strong></p>
+<blockquote style="border-left:4px solid #6366f1;padding:1rem;margin:1rem 0;background:#f8f7ff;">
+<em>"Convert these rough meeting notes into a clean meeting summary with: attendees, key decisions made, action items (with owners and deadlines), and any open questions. Notes: [paste notes]"</em>
+</blockquote>
+
+<p><strong>Status report from a list of updates:</strong></p>
+<blockquote style="border-left:4px solid #6366f1;padding:1rem;margin:1rem 0;background:#f8f7ff;">
+<em>"Turn these bullet points into a professional weekly status report for my manager. Include: what was completed, what's in progress, blockers, and next week's priorities. Keep it under one page. Points: [paste bullet points]"</em>
+</blockquote>
+
+<h3>Slack, Teams & Chat Messages</h3>
+<p>AI is equally useful for shorter messages. For Slack or Teams, the challenge is often saying something clearly and concisely without sounding cold or abrupt:</p>
+<blockquote style="border-left:4px solid #6366f1;padding:1rem;margin:1rem 0;background:#f8f7ff;">
+<em>"I need to decline a meeting request from a colleague because I don't think I'm the right person to attend. Write a brief, friendly Slack message (under 50 words) explaining this and suggesting who they should invite instead."</em>
+</blockquote>
+
+<h3>Proofreading Before You Send</h3>
+<p>Always run important emails through a final AI check:</p>
+<blockquote style="border-left:4px solid #6366f1;padding:1rem;margin:1rem 0;background:#f8f7ff;">
+<em>"Before I send this email, check it for: 1) any tone issues that might be misread negatively, 2) any unclear requests, 3) grammar or spelling errors, 4) anything I should add or remove. Email: [paste email]"</em>
+</blockquote>`,
+      },
+      {
+        title: "Content Marketing: Blogs, Social & SEO",
+        slug: "ai-content-marketing",
+        sortOrder: 4,
+        estimatedMinutes: 14,
+        contentHtml: `<h2>AI-Powered Content Marketing</h2>
+<p>Content marketing — blog posts, social media, newsletters, and SEO content — is one of the areas where AI delivers the most immediate value. What used to require a full content team can now be produced by a single person with AI assistance.</p>
+
+<h3>Blog Posts: The AI-Assisted Workflow</h3>
+<p>The most effective approach is to treat AI as your research assistant, outliner, and first-draft writer, while you provide the expertise, unique angles, and final voice.</p>
+
+<p><strong>Step 1 — Research and angle:</strong></p>
+<blockquote style="border-left:4px solid #6366f1;padding:1rem;margin:1rem 0;background:#f8f7ff;">
+<em>"I want to write a blog post about [topic] for [target audience]. Give me: 5 unique angles I could take on this topic, the common 'obvious' angle most writers use (so I can avoid it), 3 questions my audience is actively searching for, and 5 data points or statistics I should look up to make this more credible."</em>
+</blockquote>
+
+<p><strong>Step 2 — Outline:</strong></p>
+<blockquote style="border-left:4px solid #6366f1;padding:1rem;margin:1rem 0;background:#f8f7ff;">
+<em>"Create a detailed outline for a 1,200-word blog post using this angle: [angle from step 1]. Include: a hook opening, H2 headings with 3-4 sub-points each, and a conclusion with a clear call-to-action. Target keyword: [keyword]"</em>
+</blockquote>
+
+<p><strong>Step 3 — Draft section by section:</strong> Take each H2 heading and prompt for that section individually. This produces better quality than asking for the entire article at once.</p>
+
+<h3>Headlines and Titles That Get Clicks</h3>
+<p>AI generates great headline options to test:</p>
+<blockquote style="border-left:4px solid #6366f1;padding:1rem;margin:1rem 0;background:#f8f7ff;">
+<em>"Give me 10 different headline options for this article: [describe topic]. Include: 2 'how-to' headlines, 2 list-format headlines, 2 question headlines, 2 bold statement headlines, and 2 curiosity-gap headlines. For each, rate its likely click-through potential and explain why."</em>
+</blockquote>
+
+<h3>Social Media Content at Scale</h3>
+<p>The most powerful use is turning one piece of content into many:</p>
+<blockquote style="border-left:4px solid #6366f1;padding:1rem;margin:1rem 0;background:#f8f7ff;">
+<em>"Take this blog post and create: a LinkedIn post (200 words, professional insight-focused), a Twitter/X thread (8 tweets, punchy and quotable), an Instagram caption (under 150 words, more personal tone), and 3 short TikTok/Reel script hooks (first 3 seconds only). Blog post: [paste]"</em>
+</blockquote>
+
+<h3>SEO-Optimized Content</h3>
+<p>AI can write with SEO in mind when you provide guidance:</p>
+<blockquote style="border-left:4px solid #6366f1;padding:1rem;margin:1rem 0;background:#f8f7ff;">
+<em>"Write a 150-word meta description for a blog post titled '[title]'. Target keyword: [keyword]. It should: naturally include the keyword in the first sentence, describe what the reader will learn, create urgency or curiosity, and stay under 160 characters."</em>
+</blockquote>
+
+<blockquote style="border-left:4px solid #6366f1;padding:1rem;margin:1rem 0;background:#f8f7ff;">
+<em>"Rewrite this section to naturally include these keywords: [keyword list]. Don't force them — only use them where they fit naturally. Current text: [paste text]"</em>
+</blockquote>
+
+<h3>Email Newsletters</h3>
+<p>Newsletter writing is one of the highest-leverage content investments. AI can help both with structure and drafting:</p>
+<blockquote style="border-left:4px solid #6366f1;padding:1rem;margin:1rem 0;background:#f8f7ff;">
+<em>"Write a weekly newsletter edition for my audience of [describe audience]. This week's main topic: [topic]. Include: a short personal hook (1 paragraph), the main insight or tip (200 words), one actionable step they can take this week, and a brief 'what I'm reading' section with 2-3 resource recommendations. Tone: conversational and smart, like a knowledgeable friend."</em>
+</blockquote>
+
+<h3>Repurposing Your Best Content</h3>
+<p>Your existing content is a goldmine for AI repurposing:</p>
+<ul>
+<li>Old blog post → Updated version with new data, quotes, and examples</li>
+<li>Podcast transcript → Blog post, social clips, quote graphics</li>
+<li>Webinar recording (transcript) → Multiple blog posts, an email sequence, a lead magnet PDF</li>
+<li>Customer testimonials → Case study, social proof snippets, ad copy</li>
+<li>FAQ responses → Full knowledge base articles, blog posts</li>
+</ul>
+
+<h3>Building Your Content Calendar with AI</h3>
+<blockquote style="border-left:4px solid #6366f1;padding:1rem;margin:1rem 0;background:#f8f7ff;">
+<em>"Create a 30-day content calendar for a [type of business] targeting [audience]. Include: 8 blog post topics, 20 social media post ideas, 4 email newsletter ideas, and 2 lead magnet concepts. Each idea should have: a working title, the primary keyword, and the content goal (awareness, consideration, conversion)."</em>
+</blockquote>`,
+      },
+      {
+        title: "Long-Form Writing: Reports, Proposals & Docs",
+        slug: "ai-longform-writing",
+        sortOrder: 5,
+        estimatedMinutes: 13,
+        contentHtml: `<h2>Tackling Complex, Long-Form Writing with AI</h2>
+<p>Reports, proposals, white papers, and business documents are where AI writing assistance delivers some of its highest value. These documents are time-consuming to produce, follow predictable structures, and benefit enormously from clear, well-organized language — all areas where AI excels.</p>
+
+<h3>Business Proposals</h3>
+<p>A winning proposal has a specific structure. AI can draft each section once you provide the key inputs:</p>
+<blockquote style="border-left:4px solid #6366f1;padding:1rem;margin:1rem 0;background:#f8f7ff;">
+<em>"Write the Executive Summary section for a business proposal. Context: We're [company description] proposing to [potential client] that they hire us for [service]. The client's main problem is [problem]. Our solution is [approach]. Our differentiator is [what makes you different]. Key result we're promising: [outcome]. Write 3 paragraphs: 1) their challenge, 2) our solution, 3) why us and next steps."</em>
+</blockquote>
+
+<p>Generate each section (About Us, Scope of Work, Timeline, Pricing rationale, Team bios, Case studies summary) with targeted prompts, then assemble.</p>
+
+<h3>Research Reports and White Papers</h3>
+<p>For data-heavy documents, AI works best when you supply the data and it handles the narrative:</p>
+<blockquote style="border-left:4px solid #6366f1;padding:1rem;margin:1rem 0;background:#f8f7ff;">
+<em>"Here are the key findings from our survey of 250 customers: [paste data/findings]. Write a 300-word executive summary for a white paper about these findings. The audience is C-suite executives at mid-market companies. Lead with the most surprising finding. Use plain language, not jargon."</em>
+</blockquote>
+
+<h3>Standard Operating Procedures (SOPs)</h3>
+<p>SOPs are time-consuming to write but follow a clear structure. AI can produce a complete first draft from a description of the process:</p>
+<blockquote style="border-left:4px solid #6366f1;padding:1rem;margin:1rem 0;background:#f8f7ff;">
+<em>"Write an SOP for this process: [describe the process in plain language]. Format it with: Purpose, Scope, Responsible parties, Step-by-step instructions (numbered), Decision points (if/then), Common mistakes to avoid, and a Revision log table. Make it clear enough that a new team member with no prior experience could follow it."</em>
+</blockquote>
+
+<h3>Case Studies</h3>
+<p>A compelling case study follows the Problem → Solution → Result structure:</p>
+<blockquote style="border-left:4px solid #6366f1;padding:1rem;margin:1rem 0;background:#f8f7ff;">
+<em>"Write a customer case study using these facts: Client: [type of company]. Problem they faced: [problem]. Solution we provided: [what you did]. Results: [specific metrics — time saved, revenue increased, cost reduced]. Write it as a 400-word case study with a compelling headline, the problem in their voice, how we helped, and a quote. Keep it specific and outcome-focused."</em>
+</blockquote>
+
+<h3>Presentations and Slide Decks</h3>
+<p>AI doesn't design slides, but it structures the narrative and writes the slide content:</p>
+<blockquote style="border-left:4px solid #6366f1;padding:1rem;margin:1rem 0;background:#f8f7ff;">
+<em>"Create a 12-slide presentation structure for a pitch deck for [company/product]. For each slide, give me: the slide title, 3 bullet points of content for the slide, and one visual or chart that should accompany it. The audience is [describe audience]. Goal: [what you want them to do after this presentation]."</em>
+</blockquote>
+
+<h3>Working with Your Own Documents</h3>
+<p>The most powerful long-form writing use: upload your own documents to ChatGPT or Claude and use AI to work with them:</p>
+<ul>
+<li><strong>Summarize:</strong> "Give me a 5-bullet executive summary of this 40-page report. Flag the 3 most important findings."</li>
+<li><strong>Extract:</strong> "Pull every action item, deadline, and responsible party from this project plan."</li>
+<li><strong>Compare:</strong> "Here are two versions of this proposal. Tell me what changed and whether the changes improve the document."</li>
+<li><strong>Fill in gaps:</strong> "Here's my draft report. Identify sections that need more supporting evidence or detail."</li>
+<li><strong>Translate complexity:</strong> "Rewrite the technical methodology section of this report so a non-technical executive audience can understand it in 2 minutes."</li>
+</ul>
+
+<h3>Maintaining Consistency Across Long Documents</h3>
+<p>For documents over 1,000 words, consistency is a common problem. Use AI to audit:</p>
+<blockquote style="border-left:4px solid #6366f1;padding:1rem;margin:1rem 0;background:#f8f7ff;">
+<em>"Review this document for consistency issues: 1) Are the same terms used throughout (or do we use different names for the same thing)? 2) Is the tone consistent between sections? 3) Are the formatting conventions (bullet styles, capitalization, heading levels) applied uniformly? Report any inconsistencies."</em>
+</blockquote>`,
+      },
+      {
+        title: "Building Your AI Writing System",
+        slug: "ai-writing-system",
+        sortOrder: 6,
+        estimatedMinutes: 12,
+        contentHtml: `<h2>From One-Off Prompts to a Repeatable System</h2>
+<p>The biggest productivity gains from AI writing don't come from individual prompts — they come from building a personal system: a library of saved prompts, defined voice guides, and repeatable workflows that you can deploy consistently.</p>
+
+<h3>Build a Personal Prompt Library</h3>
+<p>Every time you write a prompt that produces excellent results, save it. Within a few weeks, you'll have a library of tested prompts covering your most common writing tasks. Store them in:</p>
+<ul>
+<li>A Notion database with tags (email, social, blog, report, tone)</li>
+<li>A Google Doc with sections per content type</li>
+<li>The platform's own saved instructions feature (Claude has Projects; ChatGPT has Custom Instructions and Memory)</li>
+</ul>
+
+<h3>Create Your Voice Profile</h3>
+<p>Your voice profile is a description of how you write that you can give to any AI tool. To create one:</p>
+<ol>
+<li>Paste 3-5 examples of writing you're proud of into ChatGPT or Claude</li>
+<li>Prompt: <em>"Analyze my writing style thoroughly. Describe: tone, sentence structure, average length, vocabulary level, use of humor or personality, what I avoid, punctuation habits, and how I typically open and close pieces."</em></li>
+<li>Review and refine the analysis</li>
+<li>Save it as a text file — this is your voice profile</li>
+</ol>
+<p>Prepend this to any writing prompt when you want output that sounds like you.</p>
+
+<h3>Use System Prompts for Consistent Results</h3>
+<p>Both ChatGPT and Claude let you set persistent instructions that apply to every conversation:</p>
+<p><strong>ChatGPT Custom Instructions:</strong> Settings → Personalization → Custom instructions<br/>
+<strong>Claude Projects:</strong> Create a Project and add your instructions to the system prompt</p>
+<p>Example writing system prompt:</p>
+<blockquote style="border-left:4px solid #6366f1;padding:1rem;margin:1rem 0;background:#f8f7ff;">
+<em>"I'm a marketing director at a B2B SaaS company. When helping me write, always: use active voice, keep sentences under 20 words, avoid buzzwords like 'leverage' and 'synergy', match the tone of [voice profile description], and ask me one clarifying question if my request is ambiguous before drafting."</em>
+</blockquote>
+
+<h3>The Content Repurposing Engine</h3>
+<p>Set up a standard repurposing workflow you can run any time you produce content:</p>
+<ol>
+<li>Write or gather your source content (blog post, podcast, talk, report)</li>
+<li>Run it through your "repurposing prompt" (see Content Marketing lesson)</li>
+<li>Review and lightly edit each format</li>
+<li>Schedule across channels</li>
+</ol>
+<p>One solid piece of content → blog, 3 social posts, a newsletter section, a LinkedIn article, and a short video script. This is how solo creators and small teams compete with larger content operations.</p>
+
+<h3>Quality Control: Never Skip the Human Review</h3>
+<p>AI writing requires human review before publication. Your checklist:</p>
+<ul>
+<li><strong>Accuracy:</strong> Verify any facts, statistics, or claims. AI can confidently state false numbers.</li>
+<li><strong>Voice:</strong> Does it actually sound like you or your brand? Edit anything that sounds generic.</li>
+<li><strong>Freshness:</strong> AI training data has cutoff dates. Update any references that may be outdated.</li>
+<li><strong>Originality:</strong> Add your personal experiences, opinions, and examples that only you can provide.</li>
+<li><strong>Appropriateness:</strong> Is the tone right for the specific recipient or audience?</li>
+</ul>
+
+<h3>Measuring Your Improvement</h3>
+<p>Track your writing productivity over 30 days:</p>
+<ul>
+<li>Time spent per 500 words (before vs. after AI)</li>
+<li>Volume of content produced per week</li>
+<li>Engagement rates on AI-assisted vs. unassisted content</li>
+<li>Quality of feedback received</li>
+</ul>
+<p>Most professionals who build a consistent AI writing workflow report saving 5-10 hours per week within the first month. The key is consistency: use AI for every writing task, even small ones, until the workflow becomes second nature.</p>
+
+<h3>Where to Go Next</h3>
+<p>To deepen your AI writing skills:</p>
+<ul>
+<li>Take the <strong>Prompt Engineering Mastery</strong> course on DailySignal.app to unlock more advanced prompting techniques</li>
+<li>Explore tools like <strong>Notion AI</strong> (for document-heavy workflows), <strong>Jasper</strong> (for marketing teams), and <strong>Copy.ai</strong> (for product descriptions and ad copy)</li>
+<li>Follow the AI news feed for updates to writing tools — this space evolves monthly</li>
+</ul>`,
+      },
+    ],
+    quizzes: [
+      {
+        lessonSlug: "ai-writing-introduction",
+        title: "Quiz: Why AI Changes Writing",
+        passingScore: 70,
+        questions: [
+          {
+            question: "According to the lesson, what is AI best used for in the writing process?",
+            options: [
+              "Replacing human writers entirely for all content types",
+              "Providing original opinions, expert insights, and brand voice",
+              "Generating first drafts quickly, rewriting for tone, and eliminating the blank page problem",
+              "Publishing content directly without human review"
+            ],
+            correctIndex: 2,
+          },
+          {
+            question: "What is the recommended mental model for working with AI as a writing tool?",
+            options: [
+              "AI as a replacement — let it write everything independently",
+              "AI as a brilliant writing intern that needs your guidance, expertise, and final review",
+              "AI as a dictionary — only use it for word suggestions and synonyms",
+              "AI as a proofreader — only use it after writing your complete draft"
+            ],
+            correctIndex: 1,
+          },
+          {
+            question: "Why is it more effective to edit an AI draft than to try to get perfect output on the first prompt?",
+            options: [
+              "AI drafts are always better than human writing and need minimal editing",
+              "Editing an existing draft is almost always faster than writing from scratch, and you can react to a starting point",
+              "AI output is copyrighted unless you modify it",
+              "AI tools charge more for generating content than for editing"
+            ],
+            correctIndex: 1,
+          },
+          {
+            question: "Which AI writing tool is specifically noted for its strength with longer-form writing and maintaining consistent tone?",
+            options: [
+              "Grammarly",
+              "Notion AI",
+              "Claude",
+              "Writesonic"
+            ],
+            correctIndex: 2,
+          },
+          {
+            question: "What is one key area where human writers remain essential that AI cannot replace?",
+            options: [
+              "Generating first drafts of blog posts",
+              "Fixing grammar and spelling errors",
+              "Original opinions, personal experiences, and proprietary expertise",
+              "Repurposing content across different formats"
+            ],
+            correctIndex: 2,
+          },
+        ],
+      },
+      {
+        lessonSlug: "ai-drafting-editing",
+        title: "Quiz: Drafting & Editing with AI",
+        passingScore: 70,
+        questions: [
+          {
+            question: "What is the 'outline-first approach' recommended for longer writing pieces?",
+            options: [
+              "Writing the conclusion first, then working backwards",
+              "Getting a detailed outline from AI first, then drafting each section individually",
+              "Outlining every word before typing to avoid AI errors",
+              "Using AI only for outlines and writing all content manually"
+            ],
+            correctIndex: 1,
+          },
+          {
+            question: "What is the key advantage of pasting your own draft and asking AI to improve it, versus generating from scratch?",
+            options: [
+              "AI produces longer output when starting from an existing draft",
+              "It preserves your voice and thinking while AI improves clarity and structure",
+              "AI is faster at editing than generating new content",
+              "Editing existing content doesn't count against your AI plan limits"
+            ],
+            correctIndex: 1,
+          },
+          {
+            question: "How do you create an 'AI voice profile' to make AI sound like you?",
+            options: [
+              "Upload your photo and tell AI to match your personality",
+              "Paste examples of your writing and ask AI to analyze and describe your style precisely",
+              "Use the 'voice clone' setting in ChatGPT preferences",
+              "Write a detailed biography and share it with AI"
+            ],
+            correctIndex: 1,
+          },
+          {
+            question: "When asking AI to edit writing, why is it better to specify a 'lens' (e.g., clarity, verb strength) rather than just asking it to 'improve'?",
+            options: [
+              "AI models can only process one editing instruction at a time",
+              "Specific editing instructions produce more focused, useful feedback than vague improvement requests",
+              "Asking AI to 'improve' violates the platform's terms of service",
+              "Specific lenses are required to unlock AI editing features"
+            ],
+            correctIndex: 1,
+          },
+          {
+            question: "What does the 'iterative review loop' approach involve?",
+            options: [
+              "Running the same prompt 10 times and choosing the best output",
+              "Writing multiple complete drafts before using AI",
+              "Applying feedback, revising, then asking AI what's still not working — repeated 2-3 times",
+              "Asking a different AI tool to review each iteration"
+            ],
+            correctIndex: 2,
+          },
+        ],
+      },
+      {
+        lessonSlug: "ai-email-communication",
+        title: "Quiz: Email & Professional Communication",
+        passingScore: 70,
+        questions: [
+          {
+            question: "What are the three components of the 'Situation + Goal + Constraints' prompt framework?",
+            options: [
+              "Subject, Body, and Signature",
+              "The context, what you want to achieve, and tone/length/restrictions",
+              "The recipient, the sender, and the message length",
+              "Introduction, main point, and call to action"
+            ],
+            correctIndex: 1,
+          },
+          {
+            question: "What is a key benefit of using AI to help respond to difficult emails you've received?",
+            options: [
+              "AI can automatically send the response without your review",
+              "AI helps you draft a response that acknowledges concerns and proposes resolution while maintaining a professional tone",
+              "AI can forward difficult emails to HR automatically",
+              "AI detects legal issues in emails and flags them for your lawyer"
+            ],
+            correctIndex: 1,
+          },
+          {
+            question: "When using AI for meeting summaries, what inputs should you provide?",
+            options: [
+              "A recording of the meeting in MP3 format",
+              "The names of everyone who attended, nothing else",
+              "Your rough meeting notes, with instructions to organize into decisions, action items, owners, and open questions",
+              "A template that AI must follow exactly, with no deviation allowed"
+            ],
+            correctIndex: 2,
+          },
+          {
+            question: "What should a final AI proofreading check before sending an important email include?",
+            options: [
+              "Only grammar and spelling — content decisions are always correct",
+              "Tone issues, unclear requests, grammar errors, and whether anything should be added or removed",
+              "Checking that the email is at least 300 words to seem professional",
+              "Verifying the recipient's email address and checking for attachments"
+            ],
+            correctIndex: 1,
+          },
+        ],
+      },
+      {
+        lessonSlug: "ai-content-marketing",
+        title: "Quiz: Content Marketing with AI",
+        passingScore: 70,
+        questions: [
+          {
+            question: "Why is writing blog post sections one at a time better than asking AI for the full article at once?",
+            options: [
+              "AI has word limits that prevent it from writing full articles",
+              "Individual sections cost less in AI usage",
+              "Focused section prompts produce higher quality output than trying to generate an entire article in one shot",
+              "Full-article generation is only available on enterprise AI plans"
+            ],
+            correctIndex: 2,
+          },
+          {
+            question: "What does the content repurposing prompt from the lesson allow you to do?",
+            options: [
+              "Create an AI avatar that posts content automatically",
+              "Turn one blog post into LinkedIn, Twitter/X, Instagram, and TikTok content simultaneously",
+              "Translate content into multiple languages automatically",
+              "Automatically post to social media without review"
+            ],
+            correctIndex: 1,
+          },
+          {
+            question: "When creating SEO-optimized content with AI, what should you provide to get good results?",
+            options: [
+              "Ask AI to find the best keywords automatically using its training data",
+              "Your target keyword and specific guidance on where and how to include it naturally",
+              "Your Google Analytics data and Search Console reports",
+              "A list of your competitors' articles for AI to copy"
+            ],
+            correctIndex: 1,
+          },
+          {
+            question: "What is the '30-day content calendar' prompt designed to produce?",
+            options: [
+              "A daily posting schedule that AI manages automatically",
+              "A mix of blog topics, social ideas, email concepts, and lead magnet ideas — all mapped to content goals",
+              "A list of trending hashtags to use for 30 days",
+              "Automatic content for every day of the month, ready to publish"
+            ],
+            correctIndex: 1,
+          },
+        ],
+      },
+      {
+        lessonSlug: "ai-longform-writing",
+        title: "Quiz: Long-Form Writing with AI",
+        passingScore: 70,
+        questions: [
+          {
+            question: "What is the recommended approach for writing a business proposal with AI?",
+            options: [
+              "Ask AI to write the entire proposal in one prompt",
+              "Have AI write each section separately using targeted prompts, then assemble the complete proposal",
+              "Only use AI for the cover letter; write all other sections manually",
+              "Use AI to find proposal templates online and fill them in manually"
+            ],
+            correctIndex: 1,
+          },
+          {
+            question: "When asking AI to write from survey data, why should you supply the data rather than asking AI to invent findings?",
+            options: [
+              "AI cannot work with data unless it's in spreadsheet format",
+              "AI-generated findings would be fabricated and inaccurate — you need to supply real data for AI to write the narrative around",
+              "Survey data is copyrighted and AI can't legally process it",
+              "AI always refuses to write reports without being given source data"
+            ],
+            correctIndex: 1,
+          },
+          {
+            question: "What is the key advantage of using AI to write SOPs (Standard Operating Procedures)?",
+            options: [
+              "AI can interview your employees to gather process information automatically",
+              "AI can draft a complete, well-structured SOP from a plain-language description of the process, saving hours of formatting and writing",
+              "AI-generated SOPs are legally binding without human review",
+              "SOPs generated by AI are automatically updated when processes change"
+            ],
+            correctIndex: 1,
+          },
+          {
+            question: "What should the consistency audit prompt check for in long documents?",
+            options: [
+              "Only grammar and spelling errors",
+              "Whether the document is long enough to qualify as a formal report",
+              "Consistent terminology, tone between sections, and uniform formatting conventions",
+              "Plagiarism from other published sources"
+            ],
+            correctIndex: 2,
+          },
+        ],
+      },
+      {
+        lessonSlug: "ai-writing-system",
+        title: "Quiz: Building Your AI Writing System",
+        passingScore: 70,
+        questions: [
+          {
+            question: "What is a 'personal prompt library' and why is it valuable?",
+            options: [
+              "A paid subscription service that provides professional prompts monthly",
+              "A collection of AI-generated prompts that AI builds automatically",
+              "A personal collection of prompts that have produced excellent results, saved for consistent reuse",
+              "A set of prompts that AI platforms provide when you first sign up"
+            ],
+            correctIndex: 2,
+          },
+          {
+            question: "What is a 'voice profile' for AI writing?",
+            options: [
+              "A voice recording of yourself that AI uses to generate audio content in your voice",
+              "A written description of your writing style — tone, sentence structure, vocabulary — that you prepend to writing prompts",
+              "A personality test result that AI platforms use to calibrate their suggestions",
+              "A profile picture that AI uses to personalize its interface"
+            ],
+            correctIndex: 1,
+          },
+          {
+            question: "What is the most critical quality control step before publishing AI-assisted content?",
+            options: [
+              "Running it through a second AI tool to double-check",
+              "Having it approved by your legal department",
+              "Human review to verify facts, add personal expertise, check voice, and ensure appropriateness",
+              "Checking that it passes AI detection tools"
+            ],
+            correctIndex: 2,
+          },
+          {
+            question: "What is a realistic productivity expectation for professionals who build a consistent AI writing workflow?",
+            options: [
+              "A 10% time savings after 6 months of practice",
+              "Complete elimination of all writing tasks within 30 days",
+              "Saving 5-10 hours per week within the first month of consistent use",
+              "AI writing only helps with tasks over 1,000 words"
+            ],
+            correctIndex: 2,
+          },
+        ],
+      },
+    ],
+  },
+  {
+    course: {
+      title: "AI Image & Video Generation",
+      slug: "ai-image-video",
+      description: "Master the art of AI visual content creation. Learn to generate stunning images with Midjourney, DALL-E 3, and Adobe Firefly, create AI videos with Sora and Runway, and apply these tools to real brand and creative workflows — including copyright and ethical considerations.",
+      level: "intermediate",
+      category: "Creative AI",
+      estimatedMinutes: 80,
+      totalLessons: 6,
+      tags: ["image generation", "midjourney", "dall-e", "stable diffusion", "sora", "runway", "video generation", "creative", "intermediate", "2026"],
+      sortOrder: 6,
+    },
+    lessons: [
+      {
+        title: "The Text-to-Image Revolution",
+        slug: "text-to-image-revolution",
+        sortOrder: 1,
+        estimatedMinutes: 10,
+        contentHtml: `<h2>How AI Image Generation Works</h2>
+<p>In just three years, AI image generation has gone from a novelty to a professional creative tool used by studios, brands, and individual creators worldwide. Understanding the technology helps you use it better and explain it to others.</p>
+
+<h3>The Core Technology: Diffusion Models</h3>
+<p>Modern AI image generators use a class of model called <strong>diffusion models</strong>. The core idea: the model is trained by repeatedly adding noise to images until they become random static, then learning to reverse the process — to remove noise and reconstruct a meaningful image. When you give it a text prompt, it starts with noise and guides the denoising process toward an image that matches your description.</p>
+<p>This is why image generators can create things that have never existed (a "photorealistic dragon made of crystal sitting on the moon") — they understand concepts and relationships, not just patterns of pixels.</p>
+
+<h3>The Major Platforms in 2026</h3>
+<table style="width:100%;border-collapse:collapse;margin:1rem 0;">
+<thead><tr style="background:#f1f5f9;"><th style="padding:8px;text-align:left;border:1px solid #e2e8f0;">Tool</th><th style="padding:8px;text-align:left;border:1px solid #e2e8f0;">Best For</th><th style="padding:8px;text-align:left;border:1px solid #e2e8f0;">Access</th><th style="padding:8px;text-align:left;border:1px solid #e2e8f0;">Pricing</th></tr></thead>
+<tbody>
+<tr><td style="padding:8px;border:1px solid #e2e8f0;"><strong>Midjourney v7</strong></td><td style="padding:8px;border:1px solid #e2e8f0;">Artistic, cinematic, editorial quality</td><td style="padding:8px;border:1px solid #e2e8f0;">Web (midjourney.com) + Discord</td><td style="padding:8px;border:1px solid #e2e8f0;">$10–$120/mo</td></tr>
+<tr><td style="padding:8px;border:1px solid #e2e8f0;"><strong>DALL-E 3</strong></td><td style="padding:8px;border:1px solid #e2e8f0;">Accurate text rendering, prompt adherence</td><td style="padding:8px;border:1px solid #e2e8f0;">ChatGPT (built-in)</td><td style="padding:8px;border:1px solid #e2e8f0;">Included in ChatGPT Plus</td></tr>
+<tr><td style="padding:8px;border:1px solid #e2e8f0;"><strong>Adobe Firefly</strong></td><td style="padding:8px;border:1px solid #e2e8f0;">Commercial use, brand-safe, Creative Cloud integration</td><td style="padding:8px;border:1px solid #e2e8f0;">Adobe apps + web</td><td style="padding:8px;border:1px solid #e2e8f0;">Included with Creative Cloud</td></tr>
+<tr><td style="padding:8px;border:1px solid #e2e8f0;"><strong>Stable Diffusion</strong></td><td style="padding:8px;border:1px solid #e2e8f0;">Customization, open-source, local running</td><td style="padding:8px;border:1px solid #e2e8f0;">Self-hosted or platforms</td><td style="padding:8px;border:1px solid #e2e8f0;">Free (open source)</td></tr>
+<tr><td style="padding:8px;border:1px solid #e2e8f0;"><strong>Google Imagen 4</strong></td><td style="padding:8px;border:1px solid #e2e8f0;">Photorealism, Workspace integration</td><td style="padding:8px;border:1px solid #e2e8f0;">Gemini, Workspace</td><td style="padding:8px;border:1px solid #e2e8f0;">Included with Google plans</td></tr>
+<tr><td style="padding:8px;border:1px solid #e2e8f0;"><strong>Ideogram 3</strong></td><td style="padding:8px;border:1px solid #e2e8f0;">Text-in-images, typography</td><td style="padding:8px;border:1px solid #e2e8f0;">ideogram.ai</td><td style="padding:8px;border:1px solid #e2e8f0;">Freemium</td></tr>
+</tbody></table>
+
+<h3>What AI Image Generation Can and Cannot Do</h3>
+<p><strong>Excels at:</strong></p>
+<ul>
+<li>Photorealistic scenes that don't exist (products in imagined settings, architectural concepts)</li>
+<li>Artistic styles (oil painting, watercolor, line art, cyberpunk, Art Nouveau)</li>
+<li>Rapid concept ideation (generate 20 variations of a logo concept in minutes)</li>
+<li>Stock-style photography without the licensing issues (for most platforms)</li>
+<li>Consistent character or product illustration in a defined style</li>
+</ul>
+<p><strong>Still challenging:</strong></p>
+<ul>
+<li>Accurate text rendering in images (Ideogram 3 and DALL-E 3 are exceptions)</li>
+<li>Specific real people (most platforms block generation of real individuals)</li>
+<li>Complex spatial logic (e.g., a person holding an object in a specific way)</li>
+<li>Exact brand reproduction (logos, trademarked imagery)</li>
+<li>Counting precisely (four fingers, seven candles — often comes out wrong)</li>
+</ul>`,
+      },
+      {
+        title: "Midjourney Mastery: Prompts & Parameters",
+        slug: "midjourney-mastery",
+        sortOrder: 2,
+        estimatedMinutes: 16,
+        contentHtml: `<h2>Getting Professional Results from Midjourney</h2>
+<p>Midjourney produces some of the most visually stunning AI-generated images available. But the quality difference between a basic prompt and a well-crafted one is enormous. This lesson covers the techniques that separate casual users from skilled practitioners.</p>
+
+<h3>Accessing Midjourney</h3>
+<p>As of 2026, Midjourney is accessible via its web interface at <strong>midjourney.com</strong> (no longer Discord-only). You can also still use Discord for generation. A subscription is required:</p>
+<ul>
+<li><strong>Basic ($10/mo):</strong> ~200 images/month</li>
+<li><strong>Standard ($30/mo):</strong> 15 hours of fast GPU time/month</li>
+<li><strong>Pro ($60/mo):</strong> 30 hours, stealth mode (private generations)</li>
+<li><strong>Mega ($120/mo):</strong> 60 hours, best for high-volume professional use</li>
+</ul>
+
+<h3>The Anatomy of a Midjourney Prompt</h3>
+<p>A well-structured Midjourney prompt has four components:</p>
+<pre style="background:#f1f5f9;padding:1rem;border-radius:6px;overflow-x:auto;">[Subject] [Environment/Setting], [Style/Mood/Lighting], [Technical parameters]</pre>
+
+<p><strong>Basic prompt:</strong> <code>A coffee shop</code><br/>
+<strong>Professional prompt:</strong> <code>A cozy independent coffee shop interior at golden hour, warm amber lighting through large windows, exposed brick walls, hanging plants, patrons reading and working, shallow depth of field, film photography aesthetic --ar 16:9 --style raw --v 7</code></p>
+
+<h3>Core Prompt Building Blocks</h3>
+
+<p><strong>Subject descriptors</strong> — be specific:</p>
+<ul>
+<li><em>Weak:</em> "a woman" → <em>Strong:</em> "a mid-30s South Asian woman in business casual attire, confident expression"</li>
+<li><em>Weak:</em> "a product" → <em>Strong:</em> "a matte black cylindrical water bottle with a minimalist logo embossed on the surface"</li>
+</ul>
+
+<p><strong>Environment and setting:</strong></p>
+<ul>
+<li>Specify time of day: "at dusk," "mid-morning light," "overcast afternoon"</li>
+<li>Specify location specifics: "urban rooftop garden," "sparse Nordic forest," "modern open-plan office"</li>
+</ul>
+
+<p><strong>Style references — be precise:</strong></p>
+<ul>
+<li>Art styles: "in the style of Art Deco poster design," "Japanese woodblock print aesthetic," "bauhaus graphic design"</li>
+<li>Photography styles: "editorial fashion photography," "documentary photojournalism," "product photography with white seamless background"</li>
+<li>Mood words: "ethereal," "gritty," "playful," "serene," "dramatic," "nostalgic"</li>
+</ul>
+
+<h3>Essential Parameters</h3>
+<p>Parameters go at the end of the prompt with <code>--</code>:</p>
+<table style="width:100%;border-collapse:collapse;margin:1rem 0;">
+<thead><tr style="background:#f1f5f9;"><th style="padding:8px;text-align:left;border:1px solid #e2e8f0;">Parameter</th><th style="padding:8px;text-align:left;border:1px solid #e2e8f0;">What It Does</th><th style="padding:8px;text-align:left;border:1px solid #e2e8f0;">Example</th></tr></thead>
+<tbody>
+<tr><td style="padding:8px;border:1px solid #e2e8f0;"><code>--ar</code></td><td style="padding:8px;border:1px solid #e2e8f0;">Aspect ratio</td><td style="padding:8px;border:1px solid #e2e8f0;"><code>--ar 16:9</code> (landscape), <code>--ar 1:1</code> (square), <code>--ar 9:16</code> (portrait/mobile)</td></tr>
+<tr><td style="padding:8px;border:1px solid #e2e8f0;"><code>--v 7</code></td><td style="padding:8px;border:1px solid #e2e8f0;">Use Midjourney version 7 (latest)</td><td style="padding:8px;border:1px solid #e2e8f0;"><code>--v 7</code></td></tr>
+<tr><td style="padding:8px;border:1px solid #e2e8f0;"><code>--style raw</code></td><td style="padding:8px;border:1px solid #e2e8f0;">Less AI "polish" — more photographic, realistic</td><td style="padding:8px;border:1px solid #e2e8f0;"><code>--style raw</code></td></tr>
+<tr><td style="padding:8px;border:1px solid #e2e8f0;"><code>--q</code></td><td style="padding:8px;border:1px solid #e2e8f0;">Quality: 0.5 (fast) to 2 (max detail)</td><td style="padding:8px;border:1px solid #e2e8f0;"><code>--q 2</code></td></tr>
+<tr><td style="padding:8px;border:1px solid #e2e8f0;"><code>--no</code></td><td style="padding:8px;border:1px solid #e2e8f0;">Negative prompt — exclude things</td><td style="padding:8px;border:1px solid #e2e8f0;"><code>--no text, watermark, blur</code></td></tr>
+<tr><td style="padding:8px;border:1px solid #e2e8f0;"><code>--sref</code></td><td style="padding:8px;border:1px solid #e2e8f0;">Style reference — match style of a reference image URL</td><td style="padding:8px;border:1px solid #e2e8f0;"><code>--sref [image URL]</code></td></tr>
+<tr><td style="padding:8px;border:1px solid #e2e8f0;"><code>--cref</code></td><td style="padding:8px;border:1px solid #e2e8f0;">Character reference — keep a character consistent</td><td style="padding:8px;border:1px solid #e2e8f0;"><code>--cref [image URL]</code></td></tr>
+</tbody></table>
+
+<h3>Style References and Character Consistency</h3>
+<p><strong>Style Reference (<code>--sref</code>):</strong> Upload or link any image and Midjourney will match its aesthetic — color palette, mood, composition style. Invaluable for brand consistency.</p>
+<p><strong>Character Reference (<code>--cref</code>):</strong> Generate a character once, then use that image as a <code>--cref</code> to keep them consistent across scenes. Essential for illustration projects, comics, or brand mascots.</p>
+
+<h3>Variation and Iteration Workflow</h3>
+<ol>
+<li>Generate 4 initial images from a prompt</li>
+<li>Identify which comes closest to your vision</li>
+<li>Use <strong>Vary (Region)</strong> to edit specific areas while keeping the rest</li>
+<li>Use <strong>Upscale</strong> to enhance detail on the final choice</li>
+<li>Use <strong>Zoom Out</strong> to extend the image with more context</li>
+</ol>
+
+<h3>Professional Use Case Templates</h3>
+<ul>
+<li><strong>Product photography:</strong> <code>[Product name and description], professional product photography, white seamless background, soft studio lighting, shadow, commercial quality --ar 1:1 --style raw</code></li>
+<li><strong>Blog header:</strong> <code>[Topic concept] abstract, editorial magazine illustration, modern minimalist, [color palette], no text --ar 16:9</code></li>
+<li><strong>Social media visual:</strong> <code>[Concept], vibrant flat illustration, bold colors, simple shapes, lifestyle feel --ar 1:1 --no text watermark</code></li>
+<li><strong>Hero image:</strong> <code>[Scene description], cinematic wide shot, aspirational, [mood], natural light, photorealistic --ar 21:9 --style raw --v 7</code></li>
+</ul>`,
+      },
+      {
+        title: "DALL-E 3, Adobe Firefly & Stable Diffusion",
+        slug: "dalle-firefly-stable-diffusion",
+        sortOrder: 3,
+        estimatedMinutes: 13,
+        contentHtml: `<h2>Choosing the Right Image Generator for Your Use Case</h2>
+<p>Midjourney is the artistic powerhouse, but it's not always the right tool. DALL-E 3, Adobe Firefly, and Stable Diffusion each have significant advantages for specific professional scenarios. Understanding their strengths helps you choose the right tool for each job.</p>
+
+<h3>DALL-E 3: Accuracy and ChatGPT Integration</h3>
+<p>DALL-E 3 is built into ChatGPT Plus and accessible via the OpenAI API. Its key advantages:</p>
+<ul>
+<li><strong>Prompt adherence:</strong> DALL-E 3 follows complex, detailed prompts more precisely than Midjourney. It rarely misses requested elements.</li>
+<li><strong>Text in images:</strong> DALL-E 3 is excellent at rendering readable text inside images — signs, labels, UI mockups, book covers with titles.</li>
+<li><strong>Conversational iteration:</strong> Because it's inside ChatGPT, you can refine images through conversation: "Make the background more blue. Remove the text on the left. Make the person look more professional."</li>
+<li><strong>Context awareness:</strong> You can say "Now make a version of that image but for a mobile screen" and it understands the reference.</li>
+</ul>
+
+<p><strong>Best for:</strong> UI mockups, infographic illustrations, images requiring readable text, conversational iteration, generating images as part of a broader ChatGPT workflow.</p>
+
+<p><strong>DALL-E 3 Pro Tips:</strong></p>
+<ul>
+<li>Describe your image as if explaining it to a photographer: lighting, subject position, background, mood</li>
+<li>Use ChatGPT to help you write the prompt: "Help me write a detailed DALL-E prompt for: [describe what you want]"</li>
+<li>For text-in-images: put the exact text in quotes within your prompt: <em>"Create a book cover with the title 'The Future of Work' in bold sans-serif type"</em></li>
+</ul>
+
+<h3>Adobe Firefly: The Commercial-Safe Choice</h3>
+<p>Adobe Firefly is trained exclusively on licensed, copyright-cleared content (Adobe Stock, openly licensed works, public domain). This makes it the most commercially safe option for professional and enterprise use.</p>
+
+<p><strong>Key strengths:</strong></p>
+<ul>
+<li><strong>Commercial indemnity:</strong> Adobe provides legal protection for enterprises using Firefly output — a significant advantage over other platforms</li>
+<li><strong>Photoshop Generative Fill:</strong> Select any area of a photo and describe what should replace it. Best in-painting tool available.</li>
+<li><strong>Generative Expand:</strong> Extend a photo's edges in any direction using AI — great for creating wider hero images from square photos</li>
+<li><strong>Structure Reference:</strong> Upload a layout and get a new image that follows the same composition</li>
+<li><strong>Style Reference:</strong> Match the aesthetic of any reference image</li>
+<li><strong>Text Effects:</strong> Generate stunning typographic effects (letters made of flowers, fire, water, geometric patterns)</li>
+</ul>
+
+<p><strong>Best for:</strong> Marketing teams, brands with strict legal requirements, photo editing and retouching workflows, anyone on Creative Cloud.</p>
+
+<h3>Stable Diffusion: Power and Customization</h3>
+<p>Stable Diffusion is open-source and can be run locally or via platforms like Automatic1111, ComfyUI, and cloud services like Replicate or Leonardo.ai.</p>
+
+<p><strong>Why it matters:</strong></p>
+<ul>
+<li><strong>Free:</strong> Run locally with no per-image costs (requires a capable GPU)</li>
+<li><strong>Customizable:</strong> Thousands of fine-tuned models (LoRAs) for specific styles — anime, product photography, architecture, portraits</li>
+<li><strong>Privacy:</strong> Run entirely on your own machine — no data leaves your computer</li>
+<li><strong>ControlNet:</strong> Control image composition precisely using pose references, depth maps, and line drawings</li>
+<li><strong>No content restrictions:</strong> For users with legitimate use cases, local models have fewer guardrails</li>
+</ul>
+
+<p><strong>Best for:</strong> Developers building image features into apps, creators who need complete control over style via LoRA models, high-volume generation without per-image costs.</p>
+
+<p><strong>Getting started without a local GPU:</strong> Leonardo.ai and Civitai offer hosted Stable Diffusion with free tiers. You get access to community-trained models without needing powerful hardware.</p>
+
+<h3>When to Use Which Tool</h3>
+<table style="width:100%;border-collapse:collapse;margin:1rem 0;">
+<thead><tr style="background:#f1f5f9;"><th style="padding:8px;text-align:left;border:1px solid #e2e8f0;">Scenario</th><th style="padding:8px;text-align:left;border:1px solid #e2e8f0;">Best Tool</th></tr></thead>
+<tbody>
+<tr><td style="padding:8px;border:1px solid #e2e8f0;">Artistic, editorial, or high-end commercial imagery</td><td style="padding:8px;border:1px solid #e2e8f0;">Midjourney</td></tr>
+<tr><td style="padding:8px;border:1px solid #e2e8f0;">Images with text or UI elements</td><td style="padding:8px;border:1px solid #e2e8f0;">DALL-E 3 or Ideogram 3</td></tr>
+<tr><td style="padding:8px;border:1px solid #e2e8f0;">Editing existing photos (inpainting, extending)</td><td style="padding:8px;border:1px solid #e2e8f0;">Adobe Firefly (Photoshop)</td></tr>
+<tr><td style="padding:8px;border:1px solid #e2e8f0;">Enterprise with legal/copyright requirements</td><td style="padding:8px;border:1px solid #e2e8f0;">Adobe Firefly</td></tr>
+<tr><td style="padding:8px;border:1px solid #e2e8f0;">Highly specific style (custom LoRA model)</td><td style="padding:8px;border:1px solid #e2e8f0;">Stable Diffusion</td></tr>
+<tr><td style="padding:8px;border:1px solid #e2e8f0;">Quick conversational image iteration</td><td style="padding:8px;border:1px solid #e2e8f0;">DALL-E 3 inside ChatGPT</td></tr>
+</tbody></table>`,
+      },
+      {
+        title: "AI Video Generation: Sora, Runway & Kling",
+        slug: "ai-video-generation",
+        sortOrder: 4,
+        estimatedMinutes: 16,
+        contentHtml: `<h2>AI Video: From Concept to Clip in Minutes</h2>
+<p>AI video generation has advanced dramatically. In 2024, most AI-generated videos looked clearly artificial. By 2026, the best tools produce footage that is difficult to distinguish from real cinematography. For short-form content, product visualization, and concept video, AI video is now a practical professional tool.</p>
+
+<h3>The Major Platforms</h3>
+<table style="width:100%;border-collapse:collapse;margin:1rem 0;">
+<thead><tr style="background:#f1f5f9;"><th style="padding:8px;text-align:left;border:1px solid #e2e8f0;">Platform</th><th style="padding:8px;text-align:left;border:1px solid #e2e8f0;">Best For</th><th style="padding:8px;text-align:left;border:1px solid #e2e8f0;">Max Length</th><th style="padding:8px;text-align:left;border:1px solid #e2e8f0;">Pricing</th></tr></thead>
+<tbody>
+<tr><td style="padding:8px;border:1px solid #e2e8f0;"><strong>Sora (OpenAI)</strong></td><td style="padding:8px;border:1px solid #e2e8f0;">Cinematic realism, complex scenes</td><td style="padding:8px;border:1px solid #e2e8f0;">20 seconds</td><td style="padding:8px;border:1px solid #e2e8f0;">ChatGPT Plus/Pro</td></tr>
+<tr><td style="padding:8px;border:1px solid #e2e8f0;"><strong>Runway Gen-4</strong></td><td style="padding:8px;border:1px solid #e2e8f0;">Consistent characters, scene editing</td><td style="padding:8px;border:1px solid #e2e8f0;">16 seconds per shot</td><td style="padding:8px;border:1px solid #e2e8f0;">$15–$95/mo</td></tr>
+<tr><td style="padding:8px;border:1px solid #e2e8f0;"><strong>Kling 2.1</strong></td><td style="padding:8px;border:1px solid #e2e8f0;">Realistic motion, human subjects</td><td style="padding:8px;border:1px solid #e2e8f0;">3 minutes</td><td style="padding:8px;border:1px solid #e2e8f0;">Freemium, credits-based</td></tr>
+<tr><td style="padding:8px;border:1px solid #e2e8f0;"><strong>Google Veo 3</strong></td><td style="padding:8px;border:1px solid #e2e8f0;">Photorealistic footage, AI audio</td><td style="padding:8px;border:1px solid #e2e8f0;">Varies</td><td style="padding:8px;border:1px solid #e2e8f0;">Google AI Ultra</td></tr>
+<tr><td style="padding:8px;border:1px solid #e2e8f0;"><strong>Luma Dream Machine</strong></td><td style="padding:8px;border:1px solid #e2e8f0;">Free tier, quick generation</td><td style="padding:8px;border:1px solid #e2e8f0;">10 seconds</td><td style="padding:8px;border:1px solid #e2e8f0;">Freemium</td></tr>
+<tr><td style="padding:8px;border:1px solid #e2e8f0;"><strong>HeyGen</strong></td><td style="padding:8px;border:1px solid #e2e8f0;">AI avatars, talking heads, translation</td><td style="padding:8px;border:1px solid #e2e8f0;">Unlimited (by script)</td><td style="padding:8px;border:1px solid #e2e8f0;">$29–$89/mo</td></tr>
+</tbody></table>
+
+<h3>Sora: Cinematic Text-to-Video</h3>
+<p>OpenAI's Sora (available in ChatGPT Plus and Pro) is the benchmark for pure text-to-video quality. Access it at <strong>sora.com</strong>:</p>
+<ol>
+<li>Click "Explore" to see what's possible, then click "Create"</li>
+<li>Write a detailed scene description — camera movement, subject behavior, lighting, setting</li>
+<li>Select resolution and length (5 or 20 seconds)</li>
+<li>Generate (takes 2-5 minutes depending on settings)</li>
+</ol>
+
+<p><strong>Effective Sora prompt structure:</strong></p>
+<blockquote style="border-left:4px solid #6366f1;padding:1rem;margin:1rem 0;background:#f8f7ff;">
+<em>"[Camera movement], [Subject doing what], [in/at setting], [lighting conditions], [mood/aesthetic], [additional visual details]."</em>
+</blockquote>
+<p><strong>Example:</strong> <em>"Slow push-in shot, a lone lighthouse keeper walking along a rocky cliff at dusk, heavy storm clouds rolling in from the ocean, warm lantern light in the lighthouse window behind him, cinematic 35mm film aesthetic, dramatic and lonely."</em></p>
+
+<p><strong>Camera movement vocabulary for Sora and all video tools:</strong></p>
+<ul>
+<li>"Slow push-in" / "dolly forward" — camera moves toward subject</li>
+<li>"Tracking shot" — camera follows moving subject</li>
+<li>"Aerial drone shot" — bird's eye view moving forward</li>
+<li>"Static wide shot" — fixed camera, wide framing</li>
+<li>"Handheld" — slight camera shake, intimate feel</li>
+<li>"Slow zoom out" — subject stays fixed, world expands</li>
+</ul>
+
+<h3>Runway Gen-4: Consistent Characters Across Scenes</h3>
+<p>Runway's standout feature is character consistency across multiple generations — essential for storytelling and branded content.</p>
+<ol>
+<li>Create your character or scene with an image (AI-generated or photograph)</li>
+<li>Use that image as a reference in Runway's "Act One" or standard image-to-video feature</li>
+<li>Generate motion from the static image</li>
+<li>The character maintains appearance across shots</li>
+</ol>
+<p>This is the foundation of AI-generated short films, product stories, and brand character animation.</p>
+
+<h3>HeyGen: AI Avatar Videos</h3>
+<p>For talking-head content — explainer videos, product demos, course videos, sales messages — HeyGen is the market leader:</p>
+<ul>
+<li>Choose from 100+ stock AI avatars or upload video of yourself to clone your appearance</li>
+<li>Type or paste your script — the avatar delivers it lip-synced</li>
+<li><strong>Video Translation:</strong> Upload any existing video and HeyGen translates and lip-syncs it into 40+ languages in your voice clone</li>
+<li>Generate polished talking-head videos in minutes instead of days of filming and editing</li>
+</ul>
+<p>This is particularly powerful for international businesses that need content in multiple languages without reshooting videos.</p>
+
+<h3>Building a Practical AI Video Workflow</h3>
+<p>Professional AI video production typically follows this pipeline:</p>
+<ol>
+<li><strong>Script:</strong> Use ChatGPT to write a tightly structured script (30-90 seconds for social, 2-5 min for explainers)</li>
+<li><strong>Storyboard:</strong> Use Midjourney or DALL-E to create storyboard frames for each shot</li>
+<li><strong>Generation:</strong> Use Sora, Runway, or Kling to generate each clip</li>
+<li><strong>Assembly:</strong> Use CapCut, Adobe Premiere, or DaVinci Resolve to assemble clips</li>
+<li><strong>Voice and music:</strong> Use ElevenLabs for voiceover, Suno or Udio for background music</li>
+<li><strong>Captions:</strong> Use Descript or CapCut's auto-caption feature</li>
+</ol>`,
+      },
+      {
+        title: "Brand Consistency & Style Control",
+        slug: "brand-consistency-ai-visuals",
+        sortOrder: 5,
+        estimatedMinutes: 13,
+        contentHtml: `<h2>Maintaining Brand Identity with AI-Generated Visuals</h2>
+<p>The greatest practical challenge with AI image generation in professional settings is consistency. A random Midjourney image may look beautiful, but it's useless if it doesn't match your brand's visual identity. This lesson covers the techniques and workflows that professional designers and marketers use to maintain brand consistency with AI tools.</p>
+
+<h3>Define Your Visual Identity Parameters</h3>
+<p>Before generating any brand imagery, document your visual identity as a set of AI prompt parameters:</p>
+<ul>
+<li><strong>Color palette:</strong> "Warm terracotta tones, deep forest green, cream white backgrounds — no blues or purples"</li>
+<li><strong>Mood descriptors:</strong> "Warm, approachable, aspirational, natural, artisanal"</li>
+<li><strong>Style reference:</strong> "Organic lifestyle photography aesthetic, warm film grain, authentic moments"</li>
+<li><strong>Subject constraints:</strong> "Diverse subjects 25-40 years old, professional but relaxed attire, natural environments and modern workspaces"</li>
+<li><strong>Forbidden elements:</strong> "No stock photo poses, no white sterile backgrounds, no corporate boardroom settings"</li>
+</ul>
+<p>Save this as a "Brand Prompt Prefix" that you prepend to every image generation prompt.</p>
+
+<h3>Midjourney Style Consistency Techniques</h3>
+
+<p><strong>Style Reference (<code>--sref</code>):</strong> Your most powerful brand consistency tool. Generate or select one image that perfectly captures your brand aesthetic. Use its URL as a style reference for all future generations. Every image will share the same color mood, lighting quality, and visual atmosphere.</p>
+
+<p><strong>Style Weight (<code>--sw</code>):</strong> Controls how strongly the style reference influences the output. Values from 0–1000. Default is 100. Use 200-400 for strong brand consistency while allowing subject variation.</p>
+
+<p><strong>Consistent Seeds:</strong> Midjourney assigns a random seed to each generation. Once you find an image with the right style, note its seed (visible in the image's details). Reuse it with <code>--seed [number]</code> for visually related outputs.</p>
+
+<h3>Adobe Firefly for Brand Work</h3>
+<p>Firefly integrates directly into Photoshop, making it ideal for brand teams that already work in Creative Cloud:</p>
+<ol>
+<li><strong>Generative Fill for brand scenes:</strong> Start with a correctly-lit, correctly-styled background photo that matches your brand. Use Generative Fill to add products, people, or props without the objects feeling pasted in.</li>
+<li><strong>Generative Expand:</strong> Resize existing brand photography to new aspect ratios while maintaining the aesthetic — turn a portrait product photo into a wide hero image.</li>
+<li><strong>Style Match:</strong> Firefly's style reference feature lets you match the exact aesthetic of any uploaded image, including your existing branded photography.</li>
+</ol>
+
+<h3>Creating a Brand Image Library</h3>
+<p>Build a systematic library of AI-generated brand assets:</p>
+<ol>
+<li>Define 5-8 "scene types" you need regularly (hero scenes, product in use, team/people, abstract concept, social post backgrounds)</li>
+<li>For each scene type, perfect one master prompt</li>
+<li>Generate 10-20 variations and select the best 3-4 per scene type</li>
+<li>Save the winning prompts in your prompt library with clear labels</li>
+<li>Upscale your best images to maximum resolution for flexibility</li>
+</ol>
+<p>After this initial investment, you can rapidly expand your library anytime by running your saved prompts.</p>
+
+<h3>Product Visualization</h3>
+<p>AI image generation is transforming product photography for e-commerce and marketing:</p>
+<p><strong>Technique 1 — Product on background:</strong> Photograph your product against white (or remove the background in Photoshop), then use Firefly Generative Fill to place it in any setting — on a marble kitchen counter, in a forest, on a beach at sunset.</p>
+<p><strong>Technique 2 — Product lifestyle mockups:</strong> Use Midjourney with a detailed product description and lifestyle setting to generate entirely AI product lifestyle images (works best for generic product types — furniture, apparel, food, beauty).</p>
+<p><strong>Technique 3 — Packaging mockups:</strong> Generate a realistic product package visualization before physical prototyping: "A premium skincare serum bottle, matte black glass with gold embossing, on a marble surface with soft natural light, product photography --ar 1:1 --style raw"</p>
+
+<h3>Maintaining Human Representation Standards</h3>
+<p>For brands that feature people in imagery, AI requires intentional diversity management:</p>
+<ul>
+<li>Be explicit about representation in your prompts: "diverse group of professionals, ages 25-50, various ethnicities"</li>
+<li>Check your outputs for accidental homogeneity — AI models can trend toward certain default representations if not prompted carefully</li>
+<li>Establish a review checklist that includes diversity and inclusion review alongside aesthetic quality</li>
+<li>For significant campaigns, have a human creative director review the final selection</li>
+</ul>`,
+      },
+      {
+        title: "Copyright, Ethics & Commercial Use",
+        slug: "ai-visual-ethics-copyright",
+        sortOrder: 6,
+        estimatedMinutes: 12,
+        contentHtml: `<h2>Navigating Copyright, Ethics & Legal Use</h2>
+<p>AI-generated visual content sits at the intersection of law, ethics, and rapidly evolving commercial norms. Every professional using AI image and video tools should understand the current legal landscape and ethical considerations before using this content commercially.</p>
+
+<h3>The Copyright Status of AI-Generated Images</h3>
+<p>As of 2026, the legal status of AI-generated images varies by jurisdiction:</p>
+
+<p><strong>United States:</strong> The US Copyright Office has consistently held that AI-generated images without substantial human authorship are <em>not</em> copyrightable. However, images where a human made significant creative choices — selecting and arranging elements, directing the composition, modifying the output — may qualify for protection. The threshold is unsettled and evolving through ongoing litigation.</p>
+<p><strong>European Union:</strong> The EU AI Act (fully in force since 2026) requires AI-generated content to be labeled as such. Copyright for AI outputs trends similarly to the US — human creative contribution determines protection.</p>
+<p><strong>Practical implication:</strong> You can use AI-generated images commercially, but competitors can also copy your AI-generated imagery. For unique brand assets, register derivative works that include your modifications.</p>
+
+<h3>Platform Licenses: What You Can Actually Do</h3>
+<table style="width:100%;border-collapse:collapse;margin:1rem 0;">
+<thead><tr style="background:#f1f5f9;"><th style="padding:8px;text-align:left;border:1px solid #e2e8f0;">Platform</th><th style="padding:8px;text-align:left;border:1px solid #e2e8f0;">Commercial Use Allowed?</th><th style="padding:8px;text-align:left;border:1px solid #e2e8f0;">Restrictions</th></tr></thead>
+<tbody>
+<tr><td style="padding:8px;border:1px solid #e2e8f0;">Midjourney (paid plan)</td><td style="padding:8px;border:1px solid #e2e8f0;">Yes</td><td style="padding:8px;border:1px solid #e2e8f0;">Corporations with >$1M revenue need Pro plan; Stealth mode for privacy</td></tr>
+<tr><td style="padding:8px;border:1px solid #e2e8f0;">DALL-E 3 (OpenAI)</td><td style="padding:8px;border:1px solid #e2e8f0;">Yes</td><td style="padding:8px;border:1px solid #e2e8f0;">Subject to OpenAI usage policies; no depictions of real people without consent</td></tr>
+<tr><td style="padding:8px;border:1px solid #e2e8f0;">Adobe Firefly</td><td style="padding:8px;border:1px solid #e2e8f0;">Yes, with indemnity</td><td style="padding:8px;border:1px solid #e2e8f0;">Strongest commercial license; Adobe backs enterprise users legally</td></tr>
+<tr><td style="padding:8px;border:1px solid #e2e8f0;">Stable Diffusion (open-source)</td><td style="padding:8px;border:1px solid #e2e8f0;">Generally yes</td><td style="padding:8px;border:1px solid #e2e8f0;">Depends on base model license; some fine-tuned models have restrictions</td></tr>
+<tr><td style="padding:8px;border:1px solid #e2e8f0;">Runway</td><td style="padding:8px;border:1px solid #e2e8f0;">Yes (paid plans)</td><td style="padding:8px;border:1px solid #e2e8f0;">Free plan output not for commercial use</td></tr>
+</tbody></table>
+
+<h3>What You Cannot Do (Ethical and Legal Red Lines)</h3>
+<ul>
+<li><strong>Real people without consent:</strong> Generating realistic images or videos of real, identifiable individuals without their permission — especially in compromising or misleading contexts — is legally and ethically prohibited. Most platforms block this.</li>
+<li><strong>Deepfakes for deception:</strong> Creating AI video of someone saying or doing things they didn't is illegal in many jurisdictions and violates all platform terms of service.</li>
+<li><strong>Style plagiarism of living artists:</strong> While you legally can generate "in the style of" living artists, the ethics are contested. Many AI tools now let artists opt out of being used as style references. Respect these preferences.</li>
+<li><strong>Misleading commercial claims:</strong> Using AI imagery to make false factual claims about a product (showing capabilities it doesn't have) is deceptive advertising under existing law.</li>
+<li><strong>Non-consensual explicit content:</strong> Any explicit imagery of real or realistic-looking people without consent is illegal in most jurisdictions and banned by all major platforms.</li>
+</ul>
+
+<h3>Transparency and Disclosure</h3>
+<p>Best practices for disclosure are evolving into requirements:</p>
+<ul>
+<li><strong>News and editorial:</strong> AI-generated or AI-modified images should be labeled. Several major publications have strict policies against using AI images in news coverage.</li>
+<li><strong>Advertising:</strong> The FTC has issued guidance that material AI manipulation of advertising images should be disclosed, particularly for things like AI-enhanced product images that don't match reality.</li>
+<li><strong>Social media:</strong> Meta, TikTok, and YouTube now require creators to label AI-generated content in certain categories (news, politics, ads).</li>
+<li><strong>EU AI Act requirement:</strong> Any AI-generated synthetic media must be watermarked or labeled, using C2PA content credentials or equivalent technology.</li>
+</ul>
+
+<h3>C2PA: The Technical Standard for Content Authentication</h3>
+<p>The Coalition for Content Provenance and Authenticity (C2PA) has developed a technical standard for embedding provenance metadata into images and videos — recording that they were AI-generated, and by which tool.</p>
+<p>Adobe (via Content Credentials), OpenAI (Dall-E 3), and Google (Imagen) all embed C2PA metadata in their outputs. When you're using AI-generated images professionally, this metadata travels with the file and can be verified by anyone using a C2PA-enabled viewer.</p>
+
+<h3>Building an Ethical AI Visual Policy</h3>
+<p>For teams and businesses, create a simple internal policy that answers:</p>
+<ol>
+<li>Which AI tools are approved for which content types?</li>
+<li>What disclosure do we apply to AI-generated images in different contexts?</li>
+<li>Who reviews AI imagery before publication?</li>
+<li>What categories of AI generation are prohibited (real people, competitor imagery, political content)?</li>
+<li>How do we store and document which images are AI-generated for future reference?</li>
+</ol>`,
+      },
+    ],
+    quizzes: [
+      {
+        lessonSlug: "text-to-image-revolution",
+        title: "Quiz: The Text-to-Image Revolution",
+        passingScore: 70,
+        questions: [
+          {
+            question: "What is the core technology behind modern AI image generators like Midjourney and DALL-E?",
+            options: [
+              "Generative Adversarial Networks (GANs) that compete to produce the best image",
+              "Diffusion models that learn to reverse a noise-addition process to generate images from text",
+              "Template libraries that combine existing image segments",
+              "Convolutional neural networks trained to colorize black and white photos"
+            ],
+            correctIndex: 1,
+          },
+          {
+            question: "Which AI image tool is specifically highlighted for its commercial indemnity protection for enterprise users?",
+            options: [
+              "Midjourney",
+              "Stable Diffusion",
+              "Adobe Firefly",
+              "Google Imagen"
+            ],
+            correctIndex: 2,
+          },
+          {
+            question: "Which of these is listed as something AI image generators still struggle with?",
+            options: [
+              "Generating images in artistic styles",
+              "Creating photorealistic scenes",
+              "Accurately counting objects (e.g., exactly four fingers, seven candles)",
+              "Producing images in portrait orientation"
+            ],
+            correctIndex: 2,
+          },
+          {
+            question: "For generating images that include readable text (like signs or book covers), which tool is specifically recommended?",
+            options: [
+              "Midjourney v7",
+              "Adobe Firefly",
+              "DALL-E 3 or Ideogram 3",
+              "Stable Diffusion"
+            ],
+            correctIndex: 2,
+          },
+        ],
+      },
+      {
+        lessonSlug: "midjourney-mastery",
+        title: "Quiz: Midjourney Mastery",
+        passingScore: 70,
+        questions: [
+          {
+            question: "What are the four recommended components of a well-structured Midjourney prompt?",
+            options: [
+              "Model version, resolution, style, and negative prompt",
+              "Subject, Environment/Setting, Style/Mood/Lighting, and Technical parameters",
+              "Camera angle, color palette, subject description, and aspect ratio",
+              "Art style, subject age, background color, and lighting type"
+            ],
+            correctIndex: 1,
+          },
+          {
+            question: "What does the Midjourney parameter --cref do?",
+            options: [
+              "Sets the color reference for the image palette",
+              "Controls the creative randomness of the generation",
+              "Keeps a character visually consistent across multiple different generations",
+              "References a custom model fine-tuned on your brand"
+            ],
+            correctIndex: 2,
+          },
+          {
+            question: "What does --style raw do in Midjourney?",
+            options: [
+              "Generates unfinished sketches for concept review",
+              "Reduces AI 'polish' for a more photographic, realistic look",
+              "Outputs images without any compression for maximum file size",
+              "Disables all safety filters on the platform"
+            ],
+            correctIndex: 1,
+          },
+          {
+            question: "When using the 'Vary (Region)' feature in Midjourney, what does it allow you to do?",
+            options: [
+              "Generate multiple entirely different images from the same prompt",
+              "Resize an existing image to a different aspect ratio",
+              "Edit specific areas of an image while keeping the rest unchanged",
+              "Apply a different art style to the whole image"
+            ],
+            correctIndex: 2,
+          },
+          {
+            question: "What is the --sref parameter used for in Midjourney?",
+            options: [
+              "Setting the seed for reproducible generation",
+              "Matching the aesthetic, color palette, and mood of a reference image",
+              "Setting the strength of the negative prompt",
+              "Referencing a specific saved style preset in Midjourney"
+            ],
+            correctIndex: 1,
+          },
+        ],
+      },
+      {
+        lessonSlug: "dalle-firefly-stable-diffusion",
+        title: "Quiz: DALL-E, Firefly & Stable Diffusion",
+        passingScore: 70,
+        questions: [
+          {
+            question: "What key advantage does DALL-E 3 have over Midjourney for conversational iteration?",
+            options: [
+              "DALL-E 3 can generate higher resolution images",
+              "DALL-E 3 is integrated into ChatGPT, allowing natural language refinement through conversation",
+              "DALL-E 3 generates images 10x faster than Midjourney",
+              "DALL-E 3 images are automatically saved to Google Drive"
+            ],
+            correctIndex: 1,
+          },
+          {
+            question: "Why is Adobe Firefly considered the most commercially safe option for enterprises?",
+            options: [
+              "It is completely free for all commercial users",
+              "Firefly images are automatically registered with the copyright office",
+              "It is trained exclusively on licensed, copyright-cleared content and Adobe provides legal indemnity",
+              "Firefly images cannot be copied or reused by competitors"
+            ],
+            correctIndex: 2,
+          },
+          {
+            question: "What is a LoRA model in the context of Stable Diffusion?",
+            options: [
+              "A compression algorithm that reduces image file size",
+              "A fine-tuned model trained on a specific style, subject, or aesthetic for precise style control",
+              "A legal license that allows commercial use of Stable Diffusion outputs",
+              "A safety filter that prevents inappropriate content generation"
+            ],
+            correctIndex: 1,
+          },
+          {
+            question: "What is Adobe Firefly's 'Generative Expand' feature used for?",
+            options: [
+              "Increasing the resolution of a low-quality image",
+              "Extending a photo's edges in any direction using AI to create wider compositions",
+              "Expanding the color range of an image to include more vivid tones",
+              "Generating variations by expanding on an existing scene's subject matter"
+            ],
+            correctIndex: 1,
+          },
+        ],
+      },
+      {
+        lessonSlug: "ai-video-generation",
+        title: "Quiz: AI Video Generation",
+        passingScore: 70,
+        questions: [
+          {
+            question: "What is Runway Gen-4's standout feature compared to other video generation platforms?",
+            options: [
+              "It generates the longest videos at up to 30 minutes",
+              "It is the cheapest option with unlimited free generation",
+              "It maintains consistent characters across multiple generated scenes",
+              "It automatically adds background music to every generated video"
+            ],
+            correctIndex: 2,
+          },
+          {
+            question: "What is HeyGen specifically designed for that other video AI platforms are not?",
+            options: [
+              "Generating cinematic slow-motion nature footage",
+              "Creating talking-head AI avatar videos from scripts, including multilingual lip-sync translation",
+              "Building 3D animated product demos",
+              "Generating music videos synchronized to audio tracks"
+            ],
+            correctIndex: 1,
+          },
+          {
+            question: "In a practical AI video production workflow, what should come AFTER script writing but BEFORE video generation?",
+            options: [
+              "Immediately upload to YouTube before competitors",
+              "Add captions using Descript",
+              "Create storyboard frames using Midjourney or DALL-E to plan each shot",
+              "Record a voiceover using ElevenLabs"
+            ],
+            correctIndex: 2,
+          },
+          {
+            question: "What does 'slow push-in' describe in AI video prompt terminology?",
+            options: [
+              "A slow frame rate for cinematic effect",
+              "The camera gradually moving toward the subject",
+              "A subject slowly walking toward the camera",
+              "A slow fade-in transition between scenes"
+            ],
+            correctIndex: 1,
+          },
+        ],
+      },
+      {
+        lessonSlug: "brand-consistency-ai-visuals",
+        title: "Quiz: Brand Consistency with AI",
+        passingScore: 70,
+        questions: [
+          {
+            question: "What is a 'Brand Prompt Prefix' and how is it used?",
+            options: [
+              "An API key prefix that unlocks brand features in Midjourney",
+              "A documented set of visual identity parameters prepended to every generation prompt to ensure brand consistency",
+              "A Midjourney feature that automatically applies your logo to generated images",
+              "A color code prefix that sets the dominant hue for all generated images"
+            ],
+            correctIndex: 1,
+          },
+          {
+            question: "What does the Midjourney --sw parameter control?",
+            options: [
+              "The image's softness and blur level",
+              "The software version used for generation",
+              "How strongly a style reference influences the output (style weight)",
+              "The screen width ratio for responsive image outputs"
+            ],
+            correctIndex: 2,
+          },
+          {
+            question: "What is the recommended technique for placing a real product into an AI-generated lifestyle scene?",
+            options: [
+              "Use Midjourney to generate the product directly from a text description of the exact product",
+              "Photograph the product against white, then use Adobe Firefly Generative Fill to place it in a styled background scene",
+              "Use Stable Diffusion's LoRA system to train a model on 20 product photos",
+              "Use DALL-E 3 inside ChatGPT with a detailed product description"
+            ],
+            correctIndex: 1,
+          },
+          {
+            question: "When managing human representation in AI-generated brand imagery, what is recommended?",
+            options: [
+              "Let the AI choose naturally diverse subjects without specifying in prompts",
+              "Only use AI imagery that doesn't include human subjects",
+              "Be explicit in prompts about desired representation and review outputs with a diversity checklist",
+              "Generate 1000 images and statistically analyze their demographic distribution"
+            ],
+            correctIndex: 2,
+          },
+        ],
+      },
+      {
+        lessonSlug: "ai-visual-ethics-copyright",
+        title: "Quiz: Copyright, Ethics & Commercial Use",
+        passingScore: 70,
+        questions: [
+          {
+            question: "What is the current US Copyright Office position on AI-generated images?",
+            options: [
+              "All AI-generated images are automatically copyrighted by the AI company",
+              "AI-generated images with substantial human authorship may qualify for copyright; images without it generally do not",
+              "All AI-generated images are public domain and anyone can use them freely",
+              "AI-generated images can be copyrighted but only if generated using paid plans"
+            ],
+            correctIndex: 1,
+          },
+          {
+            question: "What is C2PA (Coalition for Content Provenance and Authenticity)?",
+            options: [
+              "A lobbying group advocating for AI image generator regulation",
+              "A certification program for AI-generated images used in advertising",
+              "A technical standard for embedding provenance metadata in images to indicate AI origin",
+              "A copyright registry specifically for AI-generated visual content"
+            ],
+            correctIndex: 2,
+          },
+          {
+            question: "Which of the following is identified as a clear ethical and legal red line?",
+            options: [
+              "Generating images 'in the style of' a famous historical artist like Monet",
+              "Using AI to generate a product in a fictional lifestyle setting",
+              "Creating realistic AI video of a real person saying things they never said",
+              "Generating images of fictional people who resemble existing individuals"
+            ],
+            correctIndex: 2,
+          },
+          {
+            question: "For enterprises with strict legal requirements, which platform offers the strongest commercial protection?",
+            options: [
+              "Midjourney Pro plan",
+              "Adobe Firefly with Creative Cloud",
+              "Stable Diffusion open-source models",
+              "Free tier tools like Luma Dream Machine"
+            ],
+            correctIndex: 1,
+          },
+        ],
+      },
+    ],
+  },
+  {
+    course: {
+      title: "Building with AI APIs: OpenAI, Anthropic & More",
+      slug: "building-with-ai-apis",
+      description: "A hands-on technical course for developers and technical professionals. Learn to integrate AI capabilities into applications using the OpenAI and Anthropic APIs, implement retrieval-augmented generation (RAG), manage costs at scale, and deploy production-ready AI features.",
+      level: "advanced",
+      category: "AI Development",
+      estimatedMinutes: 95,
+      totalLessons: 6,
+      tags: ["api", "openai", "anthropic", "claude", "developer", "rag", "vector database", "function calling", "production", "advanced", "2026"],
+      sortOrder: 7,
+    },
+    lessons: [
+      {
+        title: "AI API Fundamentals",
+        slug: "ai-api-fundamentals",
+        sortOrder: 1,
+        estimatedMinutes: 13,
+        contentHtml: `<h2>Understanding AI APIs</h2>
+<p>AI APIs allow developers to integrate large language model capabilities directly into applications. Rather than building your own model (which requires massive compute and data resources), you call a hosted model over HTTP, pay per token, and get back generated text, structured data, or embeddings.</p>
+
+<h3>Key Concepts Every API User Must Know</h3>
+
+<p><strong>Tokens:</strong> The unit of measurement for AI API usage. Tokens are roughly 4 characters or 0.75 words in English. A 1,000-word document is approximately 750 tokens. You pay for both input tokens (your prompt + context) and output tokens (the model's response).</p>
+<p><strong>Context window:</strong> The maximum number of tokens a single API call can process. In 2026:</p>
+<ul>
+<li>GPT-4o: 128,000 tokens (~100,000 words)</li>
+<li>Claude 4 Opus: 200,000 tokens (~150,000 words)</li>
+<li>Gemini 2.5 Pro: 1,000,000 tokens (~750,000 words)</li>
+</ul>
+
+<p><strong>Temperature:</strong> Controls output randomness. Range 0-2 (OpenAI) or 0-1 (Anthropic). Use low values (0-0.3) for deterministic tasks like classification and data extraction; higher values (0.7-1.0) for creative generation.</p>
+
+<p><strong>System prompt:</strong> An instruction that frames how the model should behave throughout the conversation. Set once; influences all subsequent turns.</p>
+
+<p><strong>Messages array:</strong> All modern AI APIs use a messages array with roles: <code>system</code> (instructions), <code>user</code> (human input), and <code>assistant</code> (prior model responses). Multi-turn conversation is handled by including the full history in each request.</p>
+
+<h3>REST API Structure</h3>
+<p>All major AI APIs follow the same HTTP pattern:</p>
+<pre style="background:#1e1e2e;color:#cdd6f4;padding:1rem;border-radius:6px;overflow-x:auto;font-size:0.85rem;">POST https://api.openai.com/v1/chat/completions
+Authorization: Bearer sk-your-api-key
+Content-Type: application/json
+
+{
+  "model": "gpt-4o",
+  "messages": [
+    {"role": "system", "content": "You are a helpful assistant."},
+    {"role": "user", "content": "Explain how photosynthesis works."}
+  ],
+  "temperature": 0.3,
+  "max_tokens": 500
+}</pre>
+
+<h3>Choosing Your Model</h3>
+<table style="width:100%;border-collapse:collapse;margin:1rem 0;">
+<thead><tr style="background:#f1f5f9;"><th style="padding:8px;text-align:left;border:1px solid #e2e8f0;">Use Case</th><th style="padding:8px;text-align:left;border:1px solid #e2e8f0;">Recommended Model</th><th style="padding:8px;text-align:left;border:1px solid #e2e8f0;">Why</th></tr></thead>
+<tbody>
+<tr><td style="padding:8px;border:1px solid #e2e8f0;">Complex reasoning, analysis</td><td style="padding:8px;border:1px solid #e2e8f0;">o3, Claude 4 Opus</td><td style="padding:8px;border:1px solid #e2e8f0;">Best accuracy on hard problems</td></tr>
+<tr><td style="padding:8px;border:1px solid #e2e8f0;">General-purpose applications</td><td style="padding:8px;border:1px solid #e2e8f0;">GPT-4o, Claude 4 Sonnet</td><td style="padding:8px;border:1px solid #e2e8f0;">Best cost/quality balance</td></tr>
+<tr><td style="padding:8px;border:1px solid #e2e8f0;">High-volume, simple tasks</td><td style="padding:8px;border:1px solid #e2e8f0;">GPT-4o-mini, Claude 4 Haiku</td><td style="padding:8px;border:1px solid #e2e8f0;">10-20x cheaper, fast</td></tr>
+<tr><td style="padding:8px;border:1px solid #e2e8f0;">Embeddings</td><td style="padding:8px;border:1px solid #e2e8f0;">text-embedding-3-small</td><td style="padding:8px;border:1px solid #e2e8f0;">Best cost-performance for semantic search</td></tr>
+<tr><td style="padding:8px;border:1px solid #e2e8f0;">Code generation</td><td style="padding:8px;border:1px solid #e2e8f0;">GPT-4o, Claude 4 Sonnet</td><td style="padding:8px;border:1px solid #e2e8f0;">Strong coding performance</td></tr>
+</tbody></table>
+
+<h3>Getting Your API Keys</h3>
+<ul>
+<li><strong>OpenAI:</strong> platform.openai.com → API keys</li>
+<li><strong>Anthropic:</strong> console.anthropic.com → API keys</li>
+<li><strong>Google Gemini:</strong> aistudio.google.com → Get API key</li>
+</ul>
+<p>Store API keys as environment variables — never hardcode them in source code. Use a <code>.env</code> file locally and secrets management (AWS Secrets Manager, Replit Secrets, Vercel env vars) in production.</p>
+
+<h3>SDKs vs. Raw HTTP</h3>
+<p>While you can call AI APIs with raw HTTP requests, the official SDKs handle authentication, retries, and streaming responses cleanly:</p>
+<pre style="background:#1e1e2e;color:#cdd6f4;padding:1rem;border-radius:6px;overflow-x:auto;font-size:0.85rem;"># Install SDKs
+npm install openai           # Node.js
+pip install openai           # Python
+npm install @anthropic-ai/sdk  # Node.js
+pip install anthropic          # Python</pre>`,
+      },
+      {
+        title: "OpenAI API: Chat, Function Calling & Assistants",
+        slug: "openai-api-deep-dive",
+        sortOrder: 2,
+        estimatedMinutes: 18,
+        contentHtml: `<h2>Building with the OpenAI API</h2>
+<p>The OpenAI API is the most widely used AI API in production applications. This lesson covers the three core capabilities you'll use in most applications: chat completions, function calling (tool use), and the Assistants API for multi-turn workflows with persistent context.</p>
+
+<h3>Basic Chat Completions</h3>
+<pre style="background:#1e1e2e;color:#cdd6f4;padding:1rem;border-radius:6px;overflow-x:auto;font-size:0.85rem;">import OpenAI from 'openai';
+const client = new OpenAI(); // reads OPENAI_API_KEY from env
+
+const response = await client.chat.completions.create({
+  model: 'gpt-4o',
+  messages: [
+    { role: 'system', content: 'You are a helpful assistant.' },
+    { role: 'user', content: 'Summarize the key benefits of RAG architecture.' }
+  ],
+  temperature: 0.3,
+  max_tokens: 500
+});
+
+console.log(response.choices[0].message.content);</pre>
+
+<h3>Structured Output with JSON Mode</h3>
+<p>For reliable structured data extraction, use <code>response_format: { type: 'json_object' }</code> or the newer <code>response_format: zodSchema</code> (available in newer SDK versions):</p>
+<pre style="background:#1e1e2e;color:#cdd6f4;padding:1rem;border-radius:6px;overflow-x:auto;font-size:0.85rem;">const response = await client.chat.completions.create({
+  model: 'gpt-4o',
+  messages: [
+    {
+      role: 'system',
+      content: 'Extract structured data. Return valid JSON only.'
+    },
+    {
+      role: 'user',
+      content: \`Extract the company name, CEO, and founding year from:
+      "OpenAI was founded in 2015 by Sam Altman and others."\`
+    }
+  ],
+  response_format: { type: 'json_object' }
+});
+
+const data = JSON.parse(response.choices[0].message.content);
+// { company: "OpenAI", ceo: "Sam Altman", founded: 2015 }</pre>
+
+<h3>Function Calling (Tool Use)</h3>
+<p>Function calling lets GPT trigger your application's functions when it determines they're needed. This is the foundation of AI agents and feature integrations:</p>
+<pre style="background:#1e1e2e;color:#cdd6f4;padding:1rem;border-radius:6px;overflow-x:auto;font-size:0.85rem;">const tools = [
+  {
+    type: 'function',
+    function: {
+      name: 'get_current_weather',
+      description: 'Get the current weather for a city',
+      parameters: {
+        type: 'object',
+        properties: {
+          city: { type: 'string', description: 'City name' },
+          unit: { type: 'string', enum: ['celsius', 'fahrenheit'] }
+        },
+        required: ['city']
+      }
+    }
+  }
+];
+
+const response = await client.chat.completions.create({
+  model: 'gpt-4o',
+  messages: [{ role: 'user', content: 'What is the weather in Tokyo?' }],
+  tools,
+  tool_choice: 'auto'
+});
+
+// If GPT calls the function:
+const toolCall = response.choices[0].message.tool_calls?.[0];
+if (toolCall) {
+  const args = JSON.parse(toolCall.function.arguments);
+  // args = { city: "Tokyo", unit: "celsius" }
+  const weatherData = await yourWeatherAPI(args.city, args.unit);
+  
+  // Send result back to GPT to generate final response
+  const finalResponse = await client.chat.completions.create({
+    model: 'gpt-4o',
+    messages: [
+      { role: 'user', content: 'What is the weather in Tokyo?' },
+      response.choices[0].message,  // assistant's tool call
+      {
+        role: 'tool',
+        tool_call_id: toolCall.id,
+        content: JSON.stringify(weatherData)
+      }
+    ]
+  });
+}</pre>
+
+<h3>Streaming Responses</h3>
+<p>For better UX in web applications, stream token-by-token rather than waiting for the full response:</p>
+<pre style="background:#1e1e2e;color:#cdd6f4;padding:1rem;border-radius:6px;overflow-x:auto;font-size:0.85rem;">const stream = await client.chat.completions.create({
+  model: 'gpt-4o',
+  messages: [{ role: 'user', content: 'Write a haiku about databases.' }],
+  stream: true
+});
+
+for await (const chunk of stream) {
+  const token = chunk.choices[0]?.delta?.content;
+  if (token) process.stdout.write(token);
+}</pre>
+
+<h3>Vision: Analyzing Images</h3>
+<pre style="background:#1e1e2e;color:#cdd6f4;padding:1rem;border-radius:6px;overflow-x:auto;font-size:0.85rem;">const response = await client.chat.completions.create({
+  model: 'gpt-4o',
+  messages: [{
+    role: 'user',
+    content: [
+      { type: 'text', text: 'Describe what is in this image.' },
+      {
+        type: 'image_url',
+        image_url: { url: 'https://example.com/image.jpg' }
+        // Or use base64: { url: \`data:image/jpeg;base64,\${base64Image}\` }
+      }
+    ]
+  }]
+});</pre>
+
+<h3>Error Handling and Retries</h3>
+<p>Production applications need robust error handling:</p>
+<pre style="background:#1e1e2e;color:#cdd6f4;padding:1rem;border-radius:6px;overflow-x:auto;font-size:0.85rem;">import { APIError, RateLimitError } from 'openai';
+
+async function callWithRetry(messages, retries = 3) {
+  for (let i = 0; i < retries; i++) {
+    try {
+      return await client.chat.completions.create({
+        model: 'gpt-4o', messages
+      });
+    } catch (err) {
+      if (err instanceof RateLimitError) {
+        // Exponential backoff: 1s, 2s, 4s
+        await new Promise(r => setTimeout(r, 1000 * Math.pow(2, i)));
+        continue;
+      }
+      throw err; // Don't retry non-rate-limit errors
+    }
+  }
+  throw new Error('Max retries reached');
+}</pre>`,
+      },
+      {
+        title: "Anthropic API: Claude with Tool Use & Caching",
+        slug: "anthropic-api-claude",
+        sortOrder: 3,
+        estimatedMinutes: 15,
+        contentHtml: `<h2>Building with the Anthropic API</h2>
+<p>Claude's API (from Anthropic) offers several features that set it apart from OpenAI in certain use cases: a longer default context window, extended thinking for complex reasoning, prompt caching for cost efficiency on repeated large contexts, and strong performance on long-document analysis and nuanced writing.</p>
+
+<h3>Basic Chat Request</h3>
+<pre style="background:#1e1e2e;color:#cdd6f4;padding:1rem;border-radius:6px;overflow-x:auto;font-size:0.85rem;">import Anthropic from '@anthropic-ai/sdk';
+const client = new Anthropic(); // reads ANTHROPIC_API_KEY from env
+
+const response = await client.messages.create({
+  model: 'claude-sonnet-4-5',  // or claude-opus-4-5, claude-haiku-4-5
+  max_tokens: 1024,
+  system: 'You are an expert code reviewer. Be specific and constructive.',
+  messages: [
+    { role: 'user', content: 'Review this function: ...' }
+  ]
+});
+
+console.log(response.content[0].text);</pre>
+
+<h3>Key Differences from OpenAI API</h3>
+<ul>
+<li><strong>system</strong> is a top-level field (not inside the messages array)</li>
+<li><strong>max_tokens</strong> is required (not optional)</li>
+<li>Response is at <code>response.content[0].text</code> (not <code>response.choices[0].message.content</code>)</li>
+<li>Tool use follows a similar pattern but with slightly different syntax</li>
+</ul>
+
+<h3>Tool Use (Function Calling)</h3>
+<pre style="background:#1e1e2e;color:#cdd6f4;padding:1rem;border-radius:6px;overflow-x:auto;font-size:0.85rem;">const tools = [
+  {
+    name: 'search_database',
+    description: 'Search for customer records by name or email',
+    input_schema: {
+      type: 'object',
+      properties: {
+        query: { type: 'string', description: 'Search term' },
+        field: { type: 'string', enum: ['name', 'email', 'id'] }
+      },
+      required: ['query', 'field']
+    }
+  }
+];
+
+const response = await client.messages.create({
+  model: 'claude-sonnet-4-5',
+  max_tokens: 1024,
+  tools,
+  messages: [{ role: 'user', content: 'Find the customer named John Smith' }]
+});
+
+// Handle tool use
+if (response.stop_reason === 'tool_use') {
+  const toolUse = response.content.find(b => b.type === 'tool_use');
+  const result = await searchDatabase(toolUse.input);
+  
+  // Continue conversation with tool result
+  const finalResponse = await client.messages.create({
+    model: 'claude-sonnet-4-5',
+    max_tokens: 1024,
+    tools,
+    messages: [
+      { role: 'user', content: 'Find the customer named John Smith' },
+      { role: 'assistant', content: response.content },
+      {
+        role: 'user',
+        content: [{
+          type: 'tool_result',
+          tool_use_id: toolUse.id,
+          content: JSON.stringify(result)
+        }]
+      }
+    ]
+  });
+}</pre>
+
+<h3>Prompt Caching: Dramatically Reduce Costs</h3>
+<p>Prompt caching is one of Claude's most powerful cost-saving features. When you have a large, repetitive context (like a long system prompt, a document, or a codebase), you can cache it and pay only for the smaller per-request tokens:</p>
+<pre style="background:#1e1e2e;color:#cdd6f4;padding:1rem;border-radius:6px;overflow-x:auto;font-size:0.85rem;">const response = await client.messages.create({
+  model: 'claude-sonnet-4-5',
+  max_tokens: 1024,
+  system: [
+    {
+      type: 'text',
+      text: yourLargeSystemPrompt,  // e.g., 50,000 tokens of context
+      cache_control: { type: 'ephemeral' }  // Cache this for 5 minutes
+    }
+  ],
+  messages: [{ role: 'user', content: userQuestion }]
+});
+
+// Cost: Full price for first call that populates the cache
+// Subsequent calls within 5 minutes: ~90% cheaper on the cached tokens</pre>
+<p><strong>When caching is powerful:</strong> Customer support chatbots with large knowledge bases, document Q&A systems, code review systems with large codebases in context, legal document analysis.</p>
+
+<h3>Extended Thinking for Hard Problems</h3>
+<p>Claude's extended thinking mode activates deeper chain-of-thought reasoning before generating the final response. Use for complex analysis, math, or multi-step reasoning:</p>
+<pre style="background:#1e1e2e;color:#cdd6f4;padding:1rem;border-radius:6px;overflow-x:auto;font-size:0.85rem;">const response = await client.messages.create({
+  model: 'claude-opus-4-5',  // Extended thinking is best with Opus
+  max_tokens: 16000,
+  thinking: {
+    type: 'enabled',
+    budget_tokens: 10000  // Maximum tokens for internal reasoning
+  },
+  messages: [{
+    role: 'user',
+    content: 'Analyze the strategic implications of this financial model...'
+  }]
+});
+
+// Response includes thinking blocks (internal reasoning) and text blocks (final answer)
+for (const block of response.content) {
+  if (block.type === 'thinking') {
+    console.log('Reasoning:', block.thinking);  // Internal chain of thought
+  } else if (block.type === 'text') {
+    console.log('Answer:', block.text);  // Final response
+  }
+}</pre>
+
+<h3>Long Document Analysis</h3>
+<p>Claude's 200K token context window makes it ideal for analyzing entire documents:</p>
+<pre style="background:#1e1e2e;color:#cdd6f4;padding:1rem;border-radius:6px;overflow-x:auto;font-size:0.85rem;">import fs from 'fs';
+
+const documentText = fs.readFileSync('annual_report.txt', 'utf8');
+
+const response = await client.messages.create({
+  model: 'claude-sonnet-4-5',
+  max_tokens: 4096,
+  messages: [{
+    role: 'user',
+    content: \`Here is a financial report:
+
+\${documentText}
+
+Extract: 1) Revenue figures by quarter, 2) Key risks mentioned, 
+3) Management's top 3 strategic priorities, 4) Any forward guidance provided.\`
+  }]
+});</pre>`,
+      },
+      {
+        title: "Retrieval-Augmented Generation (RAG)",
+        slug: "retrieval-augmented-generation",
+        sortOrder: 4,
+        estimatedMinutes: 20,
+        contentHtml: `<h2>Building AI That Knows Your Data</h2>
+<p>The biggest limitation of raw AI APIs is the knowledge cutoff — models only know what they were trained on. Retrieval-Augmented Generation (RAG) solves this by dynamically fetching relevant documents from your data source and injecting them into the prompt context before generating a response. The result: an AI that knows your product documentation, company policies, knowledge base, or any private data.</p>
+
+<h3>How RAG Works: The Core Pipeline</h3>
+<ol>
+<li><strong>Ingest:</strong> Split your documents into chunks (typically 500-1500 tokens each)</li>
+<li><strong>Embed:</strong> Convert each chunk into a vector (a numerical representation) using an embedding model</li>
+<li><strong>Store:</strong> Save vectors in a vector database alongside the original text</li>
+<li><strong>Query time:</strong> When a user asks a question, embed the question into the same vector space</li>
+<li><strong>Retrieve:</strong> Find the most semantically similar chunks using nearest-neighbor search</li>
+<li><strong>Generate:</strong> Pass the retrieved chunks as context to the LLM, which generates an answer grounded in your actual data</li>
+</ol>
+
+<h3>Embeddings: The Foundation</h3>
+<p>Embeddings convert text into high-dimensional vectors where similar meanings cluster together. OpenAI's embedding API:</p>
+<pre style="background:#1e1e2e;color:#cdd6f4;padding:1rem;border-radius:6px;overflow-x:auto;font-size:0.85rem;">import OpenAI from 'openai';
+const client = new OpenAI();
+
+async function createEmbedding(text) {
+  const response = await client.embeddings.create({
+    model: 'text-embedding-3-small',  // 1536 dimensions, very cost-effective
+    input: text
+  });
+  return response.data[0].embedding;  // Array of 1536 floats
+}
+
+// Embed a chunk of your document
+const vector = await createEmbedding('Our refund policy allows returns within 30 days...');
+// vector = [0.023, -0.147, 0.089, ...]  (1536 numbers)</pre>
+
+<h3>Vector Databases</h3>
+<p>Popular options in 2026:</p>
+<table style="width:100%;border-collapse:collapse;margin:1rem 0;">
+<thead><tr style="background:#f1f5f9;"><th style="padding:8px;text-align:left;border:1px solid #e2e8f0;">Database</th><th style="padding:8px;text-align:left;border:1px solid #e2e8f0;">Best For</th><th style="padding:8px;text-align:left;border:1px solid #e2e8f0;">Pricing</th></tr></thead>
+<tbody>
+<tr><td style="padding:8px;border:1px solid #e2e8f0;"><strong>Pinecone</strong></td><td style="padding:8px;border:1px solid #e2e8f0;">Production, fully managed</td><td style="padding:8px;border:1px solid #e2e8f0;">Freemium → $70+/mo</td></tr>
+<tr><td style="padding:8px;border:1px solid #e2e8f0;"><strong>Weaviate</strong></td><td style="padding:8px;border:1px solid #e2e8f0;">Self-hosted or cloud, rich filtering</td><td style="padding:8px;border:1px solid #e2e8f0;">Free (self-hosted)</td></tr>
+<tr><td style="padding:8px;border:1px solid #e2e8f0;"><strong>Qdrant</strong></td><td style="padding:8px;border:1px solid #e2e8f0;">High performance, open-source</td><td style="padding:8px;border:1px solid #e2e8f0;">Free (self-hosted)</td></tr>
+<tr><td style="padding:8px;border:1px solid #e2e8f0;"><strong>pgvector</strong></td><td style="padding:8px;border:1px solid #e2e8f0;">Teams already using PostgreSQL</td><td style="padding:8px;border:1px solid #e2e8f0;">Free extension</td></tr>
+<tr><td style="padding:8px;border:1px solid #e2e8f0;"><strong>Chroma</strong></td><td style="padding:8px;border:1px solid #e2e8f0;">Prototyping, local development</td><td style="padding:8px;border:1px solid #e2e8f0;">Free, open-source</td></tr>
+</tbody></table>
+
+<h3>Building a Complete RAG Pipeline</h3>
+<pre style="background:#1e1e2e;color:#cdd6f4;padding:1rem;border-radius:6px;overflow-x:auto;font-size:0.85rem;">import OpenAI from 'openai';
+import { ChromaClient } from 'chromadb';
+
+const openai = new OpenAI();
+const chroma = new ChromaClient();
+
+// --- INGESTION (run once) ---
+async function ingestDocuments(documents) {
+  const collection = await chroma.getOrCreateCollection({ name: 'knowledge_base' });
+  
+  for (const doc of documents) {
+    // Split into chunks (simplified — use a proper text splitter in production)
+    const chunks = splitIntoChunks(doc.text, 500);
+    
+    for (let i = 0; i < chunks.length; i++) {
+      const embedding = await createEmbedding(chunks[i]);
+      
+      await collection.add({
+        ids: [\`\${doc.id}_chunk_\${i}\`],
+        embeddings: [embedding],
+        documents: [chunks[i]],
+        metadatas: [{ source: doc.filename, chunkIndex: i }]
+      });
+    }
+  }
+}
+
+// --- QUERY (run per user request) ---
+async function ragQuery(userQuestion) {
+  const collection = await chroma.getCollection({ name: 'knowledge_base' });
+  
+  // Embed the question
+  const questionEmbedding = await createEmbedding(userQuestion);
+  
+  // Find the 5 most relevant chunks
+  const results = await collection.query({
+    queryEmbeddings: [questionEmbedding],
+    nResults: 5
+  });
+  
+  const context = results.documents[0].join('\\n\\n---\\n\\n');
+  
+  // Generate answer grounded in retrieved context
+  const response = await openai.chat.completions.create({
+    model: 'gpt-4o',
+    messages: [
+      {
+        role: 'system',
+        content: \`Answer questions based ONLY on the provided context. 
+If the answer is not in the context, say "I don't have information about that."
+Always cite which document your answer comes from.\`
+      },
+      {
+        role: 'user',
+        content: \`Context:\\n\${context}\\n\\nQuestion: \${userQuestion}\`
+      }
+    ]
+  });
+  
+  return {
+    answer: response.choices[0].message.content,
+    sources: results.metadatas[0].map(m => m.source)
+  };
+}</pre>
+
+<h3>Chunking Strategies</h3>
+<p>How you split documents significantly impacts RAG quality:</p>
+<ul>
+<li><strong>Fixed-size chunking:</strong> Split every N tokens. Simple but can cut in the middle of ideas.</li>
+<li><strong>Sentence/paragraph chunking:</strong> Split on natural boundaries. Better semantic coherence.</li>
+<li><strong>Semantic chunking:</strong> Group sentences with similar embeddings. Best quality, computationally expensive.</li>
+<li><strong>Overlap:</strong> Include 10-20% overlap between consecutive chunks to avoid losing context at boundaries.</li>
+</ul>
+<p><strong>Practical recommendation:</strong> Use LangChain's <code>RecursiveCharacterTextSplitter</code> with chunk size 1000, overlap 200 — it handles most cases well.</p>
+
+<h3>RAG Quality Improvements</h3>
+<ul>
+<li><strong>Hybrid search:</strong> Combine vector search (semantic) with BM25 (keyword) and re-rank results</li>
+<li><strong>HyDE (Hypothetical Document Embeddings):</strong> Generate a hypothetical answer first, embed that, and search for similar real documents</li>
+<li><strong>Metadata filtering:</strong> Filter by date, category, or source before semantic search to improve relevance</li>
+<li><strong>Multi-query retrieval:</strong> Generate 3-5 different phrasings of the user question and retrieve for each to improve recall</li>
+</ul>`,
+      },
+      {
+        title: "Building a Production AI Feature",
+        slug: "production-ai-feature",
+        sortOrder: 5,
+        estimatedMinutes: 16,
+        contentHtml: `<h2>From Prototype to Production</h2>
+<p>Building a quick AI prototype is easy. Building a reliable, cost-effective, maintainable production feature is harder. This lesson covers the patterns and pitfalls that separate production-grade AI features from demos that fall apart under real usage.</p>
+
+<h3>Architecture Pattern: The AI Feature Stack</h3>
+<pre style="background:#1e1e2e;color:#cdd6f4;padding:1rem;border-radius:6px;overflow-x:auto;font-size:0.85rem;">User Request
+     ↓
+Input Validation & Sanitization
+     ↓
+Rate Limiting & Quota Check
+     ↓
+Prompt Construction (system + context + user input)
+     ↓
+LLM API Call (with retry logic)
+     ↓
+Output Parsing & Validation
+     ↓
+Response to User + Logging</pre>
+
+<h3>Input Validation</h3>
+<p>Never pass raw user input directly to an LLM in production. Validate and sanitize first:</p>
+<pre style="background:#1e1e2e;color:#cdd6f4;padding:1rem;border-radius:6px;overflow-x:auto;font-size:0.85rem;">function validateInput(userInput) {
+  if (typeof userInput !== 'string') throw new Error('Input must be a string');
+  if (userInput.length > 10000) throw new Error('Input too long (max 10,000 chars)');
+  if (userInput.trim().length === 0) throw new Error('Input cannot be empty');
+  
+  // Detect obvious prompt injection attempts
+  const injectionPatterns = [
+    /ignore previous instructions/i,
+    /system prompt/i,
+    /you are now/i
+  ];
+  if (injectionPatterns.some(p => p.test(userInput))) {
+    throw new Error('Invalid input detected');
+  }
+  
+  return userInput.trim();
+}</pre>
+
+<h3>Output Validation</h3>
+<p>LLM outputs are probabilistic — validate before using them:</p>
+<pre style="background:#1e1e2e;color:#cdd6f4;padding:1rem;border-radius:6px;overflow-x:auto;font-size:0.85rem;">// For JSON outputs, always validate schema
+import { z } from 'zod';
+
+const SentimentSchema = z.object({
+  sentiment: z.enum(['positive', 'negative', 'neutral']),
+  confidence: z.number().min(0).max(1),
+  reasoning: z.string()
+});
+
+async function analyzeSentiment(text) {
+  const response = await openai.chat.completions.create({
+    model: 'gpt-4o',
+    messages: [...],
+    response_format: { type: 'json_object' }
+  });
+  
+  const raw = JSON.parse(response.choices[0].message.content);
+  
+  // Validate against schema — throws if invalid
+  const validated = SentimentSchema.parse(raw);
+  return validated;
+}</pre>
+
+<h3>Prompt Management</h3>
+<p>Hardcoding prompts in source code is an antipattern in production. You want to be able to update prompts, A/B test them, and version them:</p>
+<pre style="background:#1e1e2e;color:#cdd6f4;padding:1rem;border-radius:6px;overflow-x:auto;font-size:0.85rem;">// prompts.ts — centralized prompt management
+export const PROMPTS = {
+  SENTIMENT_ANALYZER: {
+    v1: {
+      system: \`You are a sentiment analysis expert. Analyze the provided text 
+and return a JSON object with: sentiment (positive/negative/neutral), 
+confidence (0-1), and reasoning (brief explanation).\`,
+      version: '1.0',
+      lastUpdated: '2026-01-15'
+    }
+  },
+  DOCUMENT_SUMMARIZER: {
+    v2: {
+      system: \`Summarize the provided document concisely...\`,
+      version: '2.0',
+      lastUpdated: '2026-02-01'
+    }
+  }
+};</pre>
+<p>Better yet, store prompts in your database or a dedicated prompt management service (PromptLayer, Langfuse, LangSmith) so non-technical teammates can update them without code deploys.</p>
+
+<h3>Caching for Cost and Performance</h3>
+<pre style="background:#1e1e2e;color:#cdd6f4;padding:1rem;border-radius:6px;overflow-x:auto;font-size:0.85rem;">import { createHash } from 'crypto';
+
+// Cache LLM responses for identical inputs
+const cache = new Map(); // Use Redis in production
+
+async function cachedLLMCall(messages, ttlSeconds = 3600) {
+  const cacheKey = createHash('sha256')
+    .update(JSON.stringify(messages))
+    .digest('hex');
+  
+  if (cache.has(cacheKey)) {
+    return cache.get(cacheKey); // Return cached result instantly
+  }
+  
+  const result = await openai.chat.completions.create({
+    model: 'gpt-4o', messages
+  });
+  
+  cache.set(cacheKey, result);
+  setTimeout(() => cache.delete(cacheKey), ttlSeconds * 1000);
+  
+  return result;
+}</pre>
+<p>Caching identical API calls reduces costs dramatically for applications where many users ask similar questions.</p>
+
+<h3>Model Tiering: Smart Cost Management</h3>
+<pre style="background:#1e1e2e;color:#cdd6f4;padding:1rem;border-radius:6px;overflow-x:auto;font-size:0.85rem;">// Route requests to the appropriate model tier
+function selectModel(task, inputTokens) {
+  // Use mini models for simple, high-volume tasks
+  if (task === 'classify' || task === 'extract_keywords') {
+    return 'gpt-4o-mini'; // 10-20x cheaper than gpt-4o
+  }
+  
+  // Use standard model for most tasks
+  if (inputTokens < 10000) {
+    return 'gpt-4o';
+  }
+  
+  // Use reasoning model only for complex analysis
+  if (task === 'complex_analysis' || task === 'strategic_planning') {
+    return 'o3'; // Most expensive — use sparingly
+  }
+  
+  return 'gpt-4o'; // Default
+}</pre>
+
+<h3>Logging and Observability</h3>
+<p>Every production AI call should be logged with enough detail to debug issues and track costs:</p>
+<pre style="background:#1e1e2e;color:#cdd6f4;padding:1rem;border-radius:6px;overflow-x:auto;font-size:0.85rem;">async function trackedLLMCall(messages, metadata = {}) {
+  const startTime = Date.now();
+  
+  try {
+    const response = await openai.chat.completions.create({
+      model: 'gpt-4o', messages
+    });
+    
+    // Log successful call
+    await logAICall({
+      ...metadata,
+      model: 'gpt-4o',
+      inputTokens: response.usage.prompt_tokens,
+      outputTokens: response.usage.completion_tokens,
+      costUSD: calculateCost(response.usage),
+      latencyMs: Date.now() - startTime,
+      success: true
+    });
+    
+    return response;
+  } catch (error) {
+    await logAICall({
+      ...metadata,
+      error: error.message,
+      latencyMs: Date.now() - startTime,
+      success: false
+    });
+    throw error;
+  }
+}</pre>
+
+<h3>Handling Hallucinations in Production</h3>
+<ul>
+<li><strong>Grounding:</strong> Use RAG to anchor responses in real data rather than the model's parametric knowledge</li>
+<li><strong>Self-consistency:</strong> For high-stakes queries, run the same prompt 3 times and check if responses agree</li>
+<li><strong>Confidence signaling:</strong> Ask the model to rate its confidence and flag low-confidence outputs for human review</li>
+<li><strong>Domain constraints:</strong> Instruct the model to say "I don't know" rather than guess: "If you are not certain, say 'I don't have reliable information about this' rather than speculating."</li>
+</ul>`,
+      },
+      {
+        title: "Cost Management, Safety & Monitoring",
+        slug: "ai-cost-safety-monitoring",
+        sortOrder: 6,
+        estimatedMinutes: 13,
+        contentHtml: `<h2>Running AI in Production: Economics and Safety</h2>
+<p>AI API costs can surprise developers who don't plan carefully. A feature that costs $0.001 per call seems trivial until it's called 1 million times per month. This lesson covers cost management, safety practices, and monitoring strategies for sustainable production AI applications.</p>
+
+<h3>Understanding API Pricing (2026)</h3>
+<table style="width:100%;border-collapse:collapse;margin:1rem 0;">
+<thead><tr style="background:#f1f5f9;"><th style="padding:8px;text-align:left;border:1px solid #e2e8f0;">Model</th><th style="padding:8px;text-align:left;border:1px solid #e2e8f0;">Input (per 1M tokens)</th><th style="padding:8px;text-align:left;border:1px solid #e2e8f0;">Output (per 1M tokens)</th></tr></thead>
+<tbody>
+<tr><td style="padding:8px;border:1px solid #e2e8f0;">GPT-4o</td><td style="padding:8px;border:1px solid #e2e8f0;">$2.50</td><td style="padding:8px;border:1px solid #e2e8f0;">$10.00</td></tr>
+<tr><td style="padding:8px;border:1px solid #e2e8f0;">GPT-4o-mini</td><td style="padding:8px;border:1px solid #e2e8f0;">$0.15</td><td style="padding:8px;border:1px solid #e2e8f0;">$0.60</td></tr>
+<tr><td style="padding:8px;border:1px solid #e2e8f0;">Claude 4 Sonnet</td><td style="padding:8px;border:1px solid #e2e8f0;">$3.00</td><td style="padding:8px;border:1px solid #e2e8f0;">$15.00</td></tr>
+<tr><td style="padding:8px;border:1px solid #e2e8f0;">Claude 4 Haiku</td><td style="padding:8px;border:1px solid #e2e8f0;">$0.80</td><td style="padding:8px;border:1px solid #e2e8f0;">$4.00</td></tr>
+<tr><td style="padding:8px;border:1px solid #e2e8f0;">o3 (reasoning)</td><td style="padding:8px;border:1px solid #e2e8f0;">$10.00</td><td style="padding:8px;border:1px solid #e2e8f0;">$40.00</td></tr>
+<tr><td style="padding:8px;border:1px solid #e2e8f0;">text-embedding-3-small</td><td style="padding:8px;border:1px solid #e2e8f0;">$0.02</td><td style="padding:8px;border:1px solid #e2e8f0;">N/A</td></tr>
+</tbody></table>
+<p><em>Note: Prices change frequently. Always check the provider's pricing page for current rates.</em></p>
+
+<h3>Cost Estimation Formula</h3>
+<pre style="background:#1e1e2e;color:#cdd6f4;padding:1rem;border-radius:6px;overflow-x:auto;font-size:0.85rem;">// Estimate monthly cost before building
+function estimateMonthlyCost({
+  callsPerDay,
+  avgInputTokens,
+  avgOutputTokens,
+  model = 'gpt-4o'
+}) {
+  const pricing = {
+    'gpt-4o':      { input: 2.50/1e6, output: 10.00/1e6 },
+    'gpt-4o-mini': { input: 0.15/1e6, output: 0.60/1e6 },
+  };
+  
+  const p = pricing[model];
+  const costPerCall = (avgInputTokens * p.input) + (avgOutputTokens * p.output);
+  const monthlyCallVolume = callsPerDay * 30;
+  return (costPerCall * monthlyCallVolume).toFixed(2);
+}
+
+// Example: A summarization feature
+console.log(estimateMonthlyCost({
+  callsPerDay: 1000,      // 1000 users/day
+  avgInputTokens: 2000,   // ~1500-word document
+  avgOutputTokens: 300,   // Summary
+  model: 'gpt-4o'
+}));
+// → ~$15/month — affordable
+// Switch to gpt-4o-mini: ~$0.90/month
+// Check if quality difference matters for your use case!</pre>
+
+<h3>Cost Optimization Strategies</h3>
+<ol>
+<li><strong>Use smaller models where quality is sufficient.</strong> For classification, extraction, and simple Q&A, GPT-4o-mini or Claude Haiku are often 90%+ as good as flagship models at 15-20x lower cost.</li>
+<li><strong>Cache aggressively.</strong> Identical or near-identical queries (FAQ, common questions) should be cached at the application level.</li>
+<li><strong>Compress prompts.</strong> Every word in your system prompt costs money, multiplied by every API call. Audit your prompts for redundancy.</li>
+<li><strong>Set max_tokens limits.</strong> Don't allow unlimited output — set a reasonable cap for your use case.</li>
+<li><strong>Use batch API for non-real-time tasks.</strong> OpenAI Batch API is 50% cheaper for asynchronous processing (reporting, document analysis, data enrichment).</li>
+<li><strong>Implement user-level rate limits.</strong> Prevent single users from consuming disproportionate quota.</li>
+</ol>
+
+<h3>Safety and Content Moderation</h3>
+<p>All major providers have built-in content policies, but you need additional safety layers in production:</p>
+<pre style="background:#1e1e2e;color:#cdd6f4;padding:1rem;border-radius:6px;overflow-x:auto;font-size:0.85rem;">// Use OpenAI's Moderation API to screen inputs before processing
+async function checkContentSafety(text) {
+  const moderation = await openai.moderations.create({ input: text });
+  const result = moderation.results[0];
+  
+  if (result.flagged) {
+    const categories = Object.entries(result.categories)
+      .filter(([, flagged]) => flagged)
+      .map(([cat]) => cat);
+    
+    throw new Error(\`Content flagged: \${categories.join(', ')}\`);
+  }
+  
+  return true; // Safe to proceed
+}</pre>
+
+<h3>Observability with LangFuse</h3>
+<p>LangFuse is an open-source observability platform for LLM applications. It tracks every call, cost, latency, and output quality score:</p>
+<pre style="background:#1e1e2e;color:#cdd6f4;padding:1rem;border-radius:6px;overflow-x:auto;font-size:0.85rem;">import Langfuse from 'langfuse';
+const langfuse = new Langfuse({ publicKey: process.env.LANGFUSE_PUBLIC_KEY,
+                                secretKey: process.env.LANGFUSE_SECRET_KEY });
+
+async function trackedCall(userId, userInput) {
+  const trace = langfuse.trace({ userId, name: 'document-summarizer' });
+  const generation = trace.generation({
+    name: 'summarize',
+    model: 'gpt-4o',
+    input: userInput
+  });
+  
+  const response = await openai.chat.completions.create({...});
+  
+  generation.end({
+    output: response.choices[0].message.content,
+    usage: { promptTokens: response.usage.prompt_tokens,
+             completionTokens: response.usage.completion_tokens }
+  });
+  
+  return response;
+}</pre>
+
+<h3>Setting Up Spend Limits and Alerts</h3>
+<ul>
+<li><strong>OpenAI:</strong> Platform → Usage → Set monthly budget limit and email alert thresholds</li>
+<li><strong>Anthropic:</strong> Console → Billing → Configure usage alerts</li>
+<li><strong>Application level:</strong> Track daily/monthly spend in your database. Alert your team at 50%, 80%, and 100% of budget.</li>
+</ul>
+
+<h3>Key Takeaways for Production AI</h3>
+<ul>
+<li>Always prototype with a cheap model, switch up only when quality requires it</li>
+<li>Treat AI calls like database queries: validate inputs, cache results, limit output size</li>
+<li>Log everything — you'll need it for debugging and cost attribution</li>
+<li>Test your system prompts with adversarial inputs before launch</li>
+<li>Build in human review for high-stakes outputs (medical, legal, financial advice)</li>
+<li>Stay current: model capabilities and prices change quarterly — what was the best choice 6 months ago may not be today</li>
+</ul>`,
+      },
+    ],
+    quizzes: [
+      {
+        lessonSlug: "ai-api-fundamentals",
+        title: "Quiz: AI API Fundamentals",
+        passingScore: 70,
+        questions: [
+          {
+            question: "Approximately how many tokens is a 1,000-word English document?",
+            options: [
+              "250 tokens",
+              "500 tokens",
+              "750 tokens",
+              "1,500 tokens"
+            ],
+            correctIndex: 2,
+          },
+          {
+            question: "What temperature setting is most appropriate for a task like data extraction or classification that requires consistent, deterministic output?",
+            options: [
+              "Temperature 1.5–2.0 for maximum creativity",
+              "Temperature 0–0.3 for reliable, predictable output",
+              "Temperature 0.7–1.0 for a balance of creativity and accuracy",
+              "Temperature is not relevant for extraction tasks"
+            ],
+            correctIndex: 1,
+          },
+          {
+            question: "In the messages array format used by AI APIs, what is the 'system' role used for?",
+            options: [
+              "Sending automated responses generated by your application",
+              "Logging API calls for billing purposes",
+              "Setting instructions that frame how the model should behave throughout the conversation",
+              "Injecting live data from your database into the conversation"
+            ],
+            correctIndex: 2,
+          },
+          {
+            question: "Why should API keys always be stored as environment variables rather than hardcoded in source code?",
+            options: [
+              "Environment variables make API calls faster",
+              "Hardcoded keys in source code risk being exposed in version control, logs, or compiled code",
+              "API providers require environment variables in their terms of service",
+              "Hardcoded keys have lower rate limits than environment-configured ones"
+            ],
+            correctIndex: 1,
+          },
+          {
+            question: "When should you use a reasoning model like o3 versus a standard model like GPT-4o?",
+            options: [
+              "Always use reasoning models for the best quality on all tasks",
+              "Use reasoning models for complex, multi-step analysis problems; use standard models for most everyday tasks",
+              "Reasoning models are only for image analysis tasks",
+              "Reasoning models are cheaper and should replace standard models entirely"
+            ],
+            correctIndex: 1,
+          },
+        ],
+      },
+      {
+        lessonSlug: "openai-api-deep-dive",
+        title: "Quiz: OpenAI API",
+        passingScore: 70,
+        questions: [
+          {
+            question: "What does response_format: { type: 'json_object' } do when passed to the OpenAI API?",
+            options: [
+              "It converts your input messages to JSON format automatically",
+              "It instructs the model to return valid JSON, enabling reliable structured data extraction",
+              "It formats the response as a JSON API response with status codes",
+              "It enables streaming output in JSON chunks"
+            ],
+            correctIndex: 1,
+          },
+          {
+            question: "In function calling, what triggers GPT to call one of the defined functions?",
+            options: [
+              "You must explicitly tell GPT which function to call in every request",
+              "GPT automatically calls all defined functions before generating a response",
+              "GPT determines when a function call is needed based on the user's message and function descriptions",
+              "Functions are only called when tool_choice is set to 'required'"
+            ],
+            correctIndex: 2,
+          },
+          {
+            question: "What is the primary benefit of streaming responses in a web application?",
+            options: [
+              "Streaming responses are cheaper than waiting for the full response",
+              "Users see tokens appearing in real time rather than waiting for the complete response, improving perceived performance",
+              "Streaming allows multiple users to share the same API response",
+              "Streaming prevents rate limiting by spreading the response over time"
+            ],
+            correctIndex: 1,
+          },
+          {
+            question: "In the retry pattern with exponential backoff, why do you wait longer between each retry attempt?",
+            options: [
+              "To avoid being charged extra for rapid retry calls",
+              "Exponential backoff gives the rate-limited API time to recover and prevents making the rate limiting worse",
+              "Regulations require a minimum wait time between API retries",
+              "Longer waits improve the quality of the response on retry"
+            ],
+            correctIndex: 1,
+          },
+        ],
+      },
+      {
+        lessonSlug: "anthropic-api-claude",
+        title: "Quiz: Anthropic API & Claude",
+        passingScore: 70,
+        questions: [
+          {
+            question: "What is the key benefit of Claude's prompt caching feature?",
+            options: [
+              "It remembers previous conversations automatically without any configuration",
+              "Large repeated contexts (like long system prompts or documents) are cached so subsequent calls within the TTL pay ~90% less for those tokens",
+              "It prevents duplicate API calls from being billed",
+              "Prompt caching eliminates the need for a context window"
+            ],
+            correctIndex: 1,
+          },
+          {
+            question: "In the Anthropic API, where is the 'system' prompt placed, compared to the OpenAI API?",
+            options: [
+              "Inside the messages array with role: 'system', identical to OpenAI",
+              "As a separate top-level field in the request body, not inside the messages array",
+              "In the HTTP headers as 'X-System-Prompt'",
+              "Inside the first user message as a prefix"
+            ],
+            correctIndex: 1,
+          },
+          {
+            question: "What does Claude's extended thinking mode do?",
+            options: [
+              "It extends the response to fill the entire max_tokens budget",
+              "It activates deeper chain-of-thought reasoning before generating the final answer, improving performance on complex problems",
+              "It allows Claude to browse the web before answering",
+              "It enables multi-turn memory that persists between API sessions"
+            ],
+            correctIndex: 1,
+          },
+          {
+            question: "When is Claude's large context window (200K tokens) most useful for application developers?",
+            options: [
+              "For generating longer responses than other models can produce",
+              "For analyzing entire documents, codebases, or long conversation histories in a single API call without chunking",
+              "For processing more users simultaneously on a single API key",
+              "For generating images from very detailed text descriptions"
+            ],
+            correctIndex: 1,
+          },
+        ],
+      },
+      {
+        lessonSlug: "retrieval-augmented-generation",
+        title: "Quiz: Retrieval-Augmented Generation (RAG)",
+        passingScore: 70,
+        questions: [
+          {
+            question: "What fundamental problem does RAG solve that plain LLM API calls cannot?",
+            options: [
+              "RAG makes AI responses faster by caching common answers",
+              "RAG allows AI to access and answer questions based on your private, proprietary, or current data beyond the model's training cutoff",
+              "RAG reduces API costs by compressing prompts",
+              "RAG enables AI to generate images alongside text responses"
+            ],
+            correctIndex: 1,
+          },
+          {
+            question: "What is an 'embedding' in the context of RAG?",
+            options: [
+              "A compressed version of a document for storage efficiency",
+              "A technique for hiding API keys inside document files",
+              "A high-dimensional numerical vector that represents text, where similar meanings cluster together",
+              "An HTML tag for embedding AI widgets in web pages"
+            ],
+            correctIndex: 2,
+          },
+          {
+            question: "Why is chunk overlap (including 10-20% overlap between consecutive text chunks) recommended in RAG systems?",
+            options: [
+              "Overlap increases the total token count, improving model performance",
+              "It prevents context from being lost at chunk boundaries where important sentences might otherwise be split",
+              "Overlap is required by vector database regulations",
+              "It allows the same content to appear in search results multiple times for higher confidence scores"
+            ],
+            correctIndex: 1,
+          },
+          {
+            question: "What does the 'system' message instruct when building a RAG chatbot to prevent hallucination?",
+            options: [
+              "To always provide a confident answer even when uncertain",
+              "To only answer based on the provided context and say 'I don't have information about that' when the answer isn't in the context",
+              "To search the internet when context doesn't contain an answer",
+              "To generate multiple answer candidates and pick the most common one"
+            ],
+            correctIndex: 1,
+          },
+          {
+            question: "What is 'hybrid search' in RAG systems?",
+            options: [
+              "Using two different AI models to cross-check retrieval results",
+              "Combining vector search (semantic similarity) with keyword search (BM25) and re-ranking results for better retrieval accuracy",
+              "Searching across multiple vector databases simultaneously",
+              "A hybrid cloud deployment where some vector storage is local and some is cloud-based"
+            ],
+            correctIndex: 1,
+          },
+        ],
+      },
+      {
+        lessonSlug: "production-ai-feature",
+        title: "Quiz: Building Production AI Features",
+        passingScore: 70,
+        questions: [
+          {
+            question: "Why should you validate and parse JSON output from an LLM using a schema (like Zod) before using it in your application?",
+            options: [
+              "JSON output from LLMs requires decryption before use",
+              "LLM outputs are probabilistic — schema validation ensures the structure and types are exactly what your code expects before processing",
+              "JSON schema validation is required by API providers' terms of service",
+              "Zod validation improves the quality of the LLM's output on retry"
+            ],
+            correctIndex: 1,
+          },
+          {
+            question: "What is the problem with hardcoding prompts directly in source code in a production application?",
+            options: [
+              "Hardcoded prompts are slower than database-stored prompts",
+              "Hardcoded prompts require a code deployment to update, making iteration slow and blocking non-technical teammates from improvements",
+              "AI providers charge more for hardcoded prompts",
+              "Hardcoded prompts cannot be longer than 1,000 tokens"
+            ],
+            correctIndex: 1,
+          },
+          {
+            question: "What is the purpose of model tiering in AI application architecture?",
+            options: [
+              "Using multiple models simultaneously to cross-check each other's outputs",
+              "Organizing models by their release date for version management",
+              "Routing simple tasks to cheaper, faster models and reserving expensive models for tasks that genuinely require them",
+              "Testing new model versions in parallel with production models"
+            ],
+            correctIndex: 2,
+          },
+          {
+            question: "What does caching LLM responses for identical inputs primarily achieve?",
+            options: [
+              "It improves the quality of the AI's response on repeated queries",
+              "It dramatically reduces costs and latency for high-traffic features where many users ask similar questions",
+              "It satisfies GDPR requirements for data minimization",
+              "It prevents the AI model from being updated while your application is running"
+            ],
+            correctIndex: 1,
+          },
+        ],
+      },
+      {
+        lessonSlug: "ai-cost-safety-monitoring",
+        title: "Quiz: Cost Management & Safety",
+        passingScore: 70,
+        questions: [
+          {
+            question: "Approximately how much cheaper is GPT-4o-mini compared to GPT-4o for input tokens?",
+            options: [
+              "About 2x cheaper",
+              "About 5x cheaper",
+              "About 15-17x cheaper",
+              "About 100x cheaper"
+            ],
+            correctIndex: 2,
+          },
+          {
+            question: "What is the OpenAI Batch API and when should you use it?",
+            options: [
+              "A premium API tier for high-volume enterprise customers",
+              "A 50% cheaper API option for asynchronous, non-real-time processing tasks like document analysis and data enrichment",
+              "An API for generating multiple images in a single request",
+              "A batch export tool for downloading all your conversation history"
+            ],
+            correctIndex: 1,
+          },
+          {
+            question: "What does the OpenAI Moderation API do and why is it useful in production?",
+            options: [
+              "It reviews your AI-generated content for copyright violations",
+              "It screens user inputs for harmful or policy-violating content before processing, preventing misuse of your application",
+              "It moderates your API usage to prevent you from exceeding rate limits",
+              "It provides human moderation of outputs that the AI flags as uncertain"
+            ],
+            correctIndex: 1,
+          },
+          {
+            question: "What is the recommended approach to handle AI hallucinations in production systems that require high accuracy?",
+            options: [
+              "Use the most expensive model available, which never hallucinates",
+              "Combine RAG for data grounding, domain constraints in the system prompt, and human review for high-stakes outputs",
+              "Run the same query 100 times and use the most frequent answer",
+              "Disable AI confidence thresholds to get more decisive responses"
+            ],
+            correctIndex: 1,
+          },
+          {
+            question: "According to the lesson, what is the most important rule about model selection when building a new AI feature?",
+            options: [
+              "Always start with the most capable model to ensure the best user experience",
+              "Prototype with a cheap model first, then upgrade only if the quality is insufficient for your use case",
+              "Use different model providers for different features to avoid vendor lock-in",
+              "Always use open-source models to avoid ongoing API costs"
+            ],
+            correctIndex: 1,
+          },
+        ],
+      },
+    ],
+  },
 ];

@@ -91,7 +91,7 @@ const articles: Article[] = [
 <h2>What Makes DailySignal.app Different from Other Free AI Courses</h2>
 <p>There are many places to learn about AI online. Here is why serious learners choose DailySignal.app:</p>
 <ul>
-<li><strong>Truly free, forever</strong> — No freemium bait-and-switch. All 25 lessons, all quizzes, all certificates. Free.</li>
+<li><strong>Truly free, forever</strong> — No freemium bait-and-switch. All 43 lessons, all quizzes, all certificates. Free.</li>
 <li><strong>Automatically updated content</strong> — AI-powered weekly refresh keeps every lesson current with the latest models and tools</li>
 <li><strong>Practical, not theoretical</strong> — Every lesson includes real prompts, real workflows, and real examples you can use immediately</li>
 <li><strong>Complete learning ecosystem</strong> — Courses are just the beginning. You also get access to 50+ ready-to-use prompt templates, a directory of 1,482 curated AI tools, personalized daily tips, and breaking AI news from 5+ sources</li>
@@ -131,9 +131,9 @@ const articles: Article[] = [
 </ol>
 
 <h2>Frequently Asked Questions</h2>
-<p><strong>Are these courses really free?</strong><br/>Yes, completely free. All 4 courses, 25 lessons, quizzes, and certificates are available at no cost. We believe AI education should be accessible to everyone.</p>
-<p><strong>Do I need any technical background?</strong><br/>No. The beginner course starts from absolute zero. If you can use email and a web browser, you can learn AI with our courses.</p>
-<p><strong>How long does it take to complete all four courses?</strong><br/>About 10-11 hours total if you complete them back to back. Most learners spread this over 1-2 weeks, practicing between sessions.</p>
+<p><strong>Are these courses really free?</strong><br/>Yes, completely free. All 7 courses, 43 lessons, quizzes, and certificates are available at no cost. We believe AI education should be accessible to everyone.</p>
+<p><strong>Do I need any technical background?</strong><br/>No. The beginner courses start from absolute zero. If you can use email and a web browser, you can learn AI with our courses. For the advanced API course, basic programming knowledge is helpful.</p>
+<p><strong>How long does it take to complete all seven courses?</strong><br/>About 9-10 hours of lesson time across all courses. Most learners spread this over 2-4 weeks, practicing between sessions.</p>
 <p><strong>Will I get a certificate?</strong><br/>Yes. Each course has a quiz. Pass it and you receive a certificate of completion with a unique serial number that you can share.</p>
 <p><strong>How often is the content updated?</strong><br/>Our AI-powered refresh system reviews every lesson weekly and updates outdated references automatically. Major rewrites happen quarterly.</p>
 <p><strong>What AI tools will I learn about?</strong><br/>ChatGPT (GPT-4o), Claude 4, Google Gemini 2.5, Perplexity, DeepSeek R1, Midjourney, DALL-E 3, Cursor, Replit Agent, and many more. Our tool directory tracks 1,482 tools.</p>`,
