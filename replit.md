@@ -17,7 +17,7 @@ The platform is built with a React + Vite + TypeScript frontend, utilizing Tailw
 - **AI Tool Directory:** A public directory with search, filters, sorting, and category browsing, including SEO-optimized detail and category pages.
 - **Multi-source AI News:** Aggregates news from top AI publications with color-coded source badges.
 - **User Profiles:** Manages user preferences, notification settings, and bookmarked tools.
-- **Learning & Prompts:** Offers structured courses and a public prompt library.
+- **Learning & Prompts:** Offers 4 structured courses (25 lessons total) and a public prompt library. Courses: AI Fundamentals, Prompt Engineering Mastery, AI-Powered Business Automation, Mastering AI Agents (Claude/ChatGPT/Gemini).
 - **Admin Panel:** Provides user management and platform statistics for administrators.
 - **YC Sync System:** Automatically syncs over 2000 AI-related tools from Y Combinator, scanning companies with AI-related keywords. Sync status is tracked and exposed.
 - **Course Content Auto-Update System:** AI-powered content refresh for courses using OpenAI (gpt-4o-mini) to ensure up-to-date information, preserving curated quality while updating outdated references.

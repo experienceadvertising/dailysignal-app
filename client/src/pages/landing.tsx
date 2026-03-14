@@ -181,7 +181,7 @@ function HeroSection() {
 
           <div className="hidden lg:grid grid-cols-2 gap-4">
             {[
-              { icon: GraduationCap, label: "AI Courses", sublabel: "3 courses + certificates", color: "from-purple-500/20 to-purple-600/10", iconColor: "text-purple-300" },
+              { icon: GraduationCap, label: "AI Courses", sublabel: "4 courses + certificates", color: "from-purple-500/20 to-purple-600/10", iconColor: "text-purple-300" },
               { icon: Copy, label: "Prompt Library", sublabel: "50+ ready-to-use", color: "from-emerald-500/20 to-emerald-600/10", iconColor: "text-emerald-300" },
               { icon: Database, label: "Tool Directory", sublabel: `${displayCount}+ curated tools`, color: "from-cyan-500/20 to-cyan-600/10", iconColor: "text-cyan-300" },
               { icon: Newspaper, label: "AI News", sublabel: "10+ live sources", color: "from-amber-500/20 to-amber-600/10", iconColor: "text-amber-300" },

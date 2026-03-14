@@ -340,9 +340,12 @@ async function seedCoursesAndPrompts() {
   const { promptData } = await import("./prompt-content");
 
   const existingCourses = await storage.getCourses();
-  if (existingCourses.length === 0) {
-    console.log("Seeding courses...");
-    for (const data of courseData) {
+  const existingSlugs = new Set(existingCourses.map((c) => c.slug));
+  const newCourses = courseData.filter((d) => !existingSlugs.has(d.course.slug));
+
+  if (newCourses.length > 0) {
+    console.log(`Seeding ${newCourses.length} new course(s)...`);
+    for (const data of newCourses) {
       const course = await storage.createCourse({
         ...data.course,
         totalLessons: data.lessons.length,
@@ -364,7 +367,7 @@ async function seedCoursesAndPrompts() {
         }
       }
     }
-    console.log(`Seeded ${courseData.length} courses with lessons and quizzes`);
+    console.log(`Seeded ${newCourses.length} new course(s) successfully`);
   } else {
     console.log(`Database already has ${existingCourses.length} courses, skipping course seed`);
   }
