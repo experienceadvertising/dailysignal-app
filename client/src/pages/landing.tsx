@@ -996,7 +996,7 @@ export default function LandingPage() {
               <Link href="/articles">
                 <Button variant="ghost" size="sm" data-testid="link-browse-articles">Articles</Button>
               </Link>
-              <Link href="/auth?mode=register">
+              <Link href="/courses">
                 <Button variant="ghost" size="sm" data-testid="link-browse-courses">Courses</Button>
               </Link>
             </div>
