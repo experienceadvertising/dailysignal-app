@@ -125,7 +125,7 @@ function generateFAQs(tool: Tool): Array<{ question: string; answer: string }> {
 
   faqs.push({
     question: `What are the best alternatives to ${tool.name}?`,
-    answer: `DailySignal.app tracks over 1,400 AI tools across every category. Sign up free to discover personalized alternatives to ${tool.name} matched to your specific industry, skill level, and goals.`,
+    answer: `DailySignal.app tracks over 1,482 AI tools across every category. Sign up free to discover personalized alternatives to ${tool.name} matched to your specific industry, skill level, and goals.`,
   });
 
   return faqs;

@@ -263,7 +263,7 @@ export default function ToolsDirectoryPage() {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     name: "AI Tool Directory - Compare the Best AI Tools",
-    description: "Browse and compare 1,400+ curated AI tools across productivity, design, development, marketing, analytics, and content creation. Filter by pricing, difficulty, and Y Combinator batch.",
+    description: "Browse and compare 1,482+ curated AI tools across productivity, design, development, marketing, analytics, and content creation. Filter by pricing, difficulty, and Y Combinator batch.",
     url: typeof window !== "undefined" ? `${window.location.origin}/tools` : "https://dailysignal.app/tools",
     mainEntity: {
       "@type": "ItemList",
@@ -280,8 +280,8 @@ export default function ToolsDirectoryPage() {
   return (
     <div className="space-y-6">
       <SEOHead
-        title="AI Tool Directory 2025 - 1,400+ Tools, Tips & Strategies for Productivity"
-        description="Browse 1,400+ curated AI tools with tips and strategies to make you more productive and efficient. Filter by category, pricing, and difficulty. Find the perfect AI tool for your workflow — updated daily."
+        title="AI Tool Directory 2025 - 1,482+ Tools, Tips & Strategies for Productivity"
+        description="Browse 1,482+ curated AI tools with tips and strategies to make you more productive and efficient. Filter by category, pricing, and difficulty. Find the perfect AI tool for your workflow — updated daily."
         keywords="AI tool directory, AI tools list, best AI tools 2025, compare AI tools, AI software directory, Y Combinator AI startups, AI productivity tools, AI design tools, AI development tools, AI marketing tools, free AI tools, AI tool comparison, ChatGPT alternatives, AI for business"
         ogImage="/images/og-tools.png"
         canonicalPath="/tools"

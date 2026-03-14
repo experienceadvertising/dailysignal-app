@@ -6,8 +6,8 @@ function AboutPage() {
   const features = [
     {
       icon: Database,
-      title: "1,400+ AI Tools Directory",
-      description: "Browse a comprehensive, curated directory of AI tools filtered by category, pricing, and use case. Updated daily to keep you current.",
+      title: "1,482 AI Tools Directory",
+      description: "Browse a comprehensive, curated directory of 1,482 AI tools filtered by category, pricing, and use case. Updated daily to keep you current.",
     },
     {
       icon: Copy,

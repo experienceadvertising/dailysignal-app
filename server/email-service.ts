@@ -396,7 +396,7 @@ function buildEmailHtml(profile: UserProfile, tools: Tool[], tips: string[], new
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background: #f8fafc; border-radius: 10px; border: 1px solid #e2e8f0;">
                 <tr>
                   <td width="50%" align="center" style="padding: 16px 8px; border-right: 1px solid #e2e8f0;">
-                    <p style="margin: 0 0 2px; font-size: 20px; font-weight: 800; color: #4f46e5;">1,400+</p>
+                    <p style="margin: 0 0 2px; font-size: 20px; font-weight: 800; color: #4f46e5;">1,482+</p>
                     <p style="margin: 0; font-size: 12px; color: #94a3b8;">AI Tools Tracked</p>
                   </td>
                   <td width="50%" align="center" style="padding: 16px 8px;">
@@ -567,7 +567,7 @@ function buildWelcomeEmailHtml(firstName: string): string {
     {
       num: "2",
       title: "Browse AI Tools",
-      desc: "Explore our directory of 1,400+ AI tools — filtered by category, pricing, and use case.",
+      desc: "Explore our directory of 1,482+ AI tools — filtered by category, pricing, and use case.",
       cta: "Explore Tools",
       url: `${baseUrl}/tools`,
     },
@@ -603,7 +603,7 @@ function buildWelcomeEmailHtml(firstName: string): string {
     .join("");
 
   const highlights = [
-    { label: "1,400+ AI Tools", sub: "Curated & YC-backed" },
+    { label: "1,482+ AI Tools", sub: "Curated & YC-backed" },
     { label: "Personalized Feed", sub: "Tips tailored to you" },
     { label: "Email Updates", sub: "Daily or weekly digest" },
   ];
@@ -783,7 +783,7 @@ export async function sendInviteEmail(
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background: #f8fafc; border-radius: 12px; border: 1px solid #e2e8f0;">
                 <tr>
                   <td width="33%" align="center" style="padding: 20px 8px; border-right: 1px solid #e2e8f0;">
-                    <p style="margin: 0 0 2px; font-size: 18px; font-weight: 700; color: #4f46e5;">1,400+</p>
+                    <p style="margin: 0 0 2px; font-size: 18px; font-weight: 700; color: #4f46e5;">1,482+</p>
                     <p style="margin: 0; font-size: 12px; color: #94a3b8;">AI Tools</p>
                   </td>
                   <td width="33%" align="center" style="padding: 20px 8px; border-right: 1px solid #e2e8f0;">

@@ -94,7 +94,7 @@ const articles: Article[] = [
 <li><strong>Truly free, forever</strong> — No freemium bait-and-switch. All 19 lessons, all quizzes, all certificates. Free.</li>
 <li><strong>Automatically updated content</strong> — AI-powered weekly refresh keeps every lesson current with the latest models and tools</li>
 <li><strong>Practical, not theoretical</strong> — Every lesson includes real prompts, real workflows, and real examples you can use immediately</li>
-<li><strong>Complete learning ecosystem</strong> — Courses are just the beginning. You also get access to 50+ ready-to-use prompt templates, a directory of 1,400+ curated AI tools, personalized daily tips, and breaking AI news from 5+ sources</li>
+<li><strong>Complete learning ecosystem</strong> — Courses are just the beginning. You also get access to 50+ ready-to-use prompt templates, a directory of 1,482 curated AI tools, personalized daily tips, and breaking AI news from 5+ sources</li>
 <li><strong>Personalized experience</strong> — After onboarding, everything from your dashboard feed to tool recommendations is tailored to your industry, skill level, and goals</li>
 <li><strong>Certificates of completion</strong> — Earn verifiable certificates after passing course quizzes. Share them on LinkedIn or include in your resume</li>
 </ul>
@@ -102,7 +102,7 @@ const articles: Article[] = [
 <h2>Beyond Courses: The Full DailySignal.app Platform</h2>
 <p>Completing our courses is just the first step. DailySignal.app is designed to be your daily AI companion:</p>
 <ul>
-<li><strong>AI Tool Directory</strong> — Browse 1,400+ AI tools including Y Combinator-backed startups, searchable by category, pricing, and use case. Updated daily.</li>
+<li><strong>AI Tool Directory</strong> — Browse 1,482 AI tools including Y Combinator-backed startups, searchable by category, pricing, and use case. Updated daily.</li>
 <li><strong>Prompt Library</strong> — 50+ expert-crafted prompt templates organized by category and difficulty. Copy any prompt with one click and adapt it to your needs.</li>
 <li><strong>Personalized Feed</strong> — A scrollable feed of tips, strategies, workflows, and insights scored for relevance to your profile. New content every day.</li>
 <li><strong>AI News Aggregation</strong> — Breaking news from Hacker News, TechCrunch, The Verge, WIRED, Ars Technica, and industry-specific sources, all in one place.</li>
@@ -136,7 +136,7 @@ const articles: Article[] = [
 <p><strong>How long does it take to complete all three courses?</strong><br/>About 8-9 hours total if you complete them back to back. Most learners spread this over 1-2 weeks, practicing between sessions.</p>
 <p><strong>Will I get a certificate?</strong><br/>Yes. Each course has a quiz. Pass it and you receive a certificate of completion with a unique serial number that you can share.</p>
 <p><strong>How often is the content updated?</strong><br/>Our AI-powered refresh system reviews every lesson weekly and updates outdated references automatically. Major rewrites happen quarterly.</p>
-<p><strong>What AI tools will I learn about?</strong><br/>ChatGPT (GPT-4o), Claude 4, Google Gemini 2.5, Perplexity, DeepSeek R1, Midjourney, DALL-E 3, Cursor, Replit Agent, and many more. Our tool directory tracks 1,400+ tools.</p>`,
+<p><strong>What AI tools will I learn about?</strong><br/>ChatGPT (GPT-4o), Claude 4, Google Gemini 2.5, Perplexity, DeepSeek R1, Midjourney, DALL-E 3, Cursor, Replit Agent, and many more. Our tool directory tracks 1,482 tools.</p>`,
   },
   {
     slug: "getting-started-with-ai-complete-beginners-guide",
@@ -165,7 +165,7 @@ const articles: Article[] = [
 <p><strong>Step 1: Start with a conversational AI tool.</strong> ChatGPT or Claude are the best starting points. They are free to try and work through simple text conversations. Ask them to help you draft an email, summarize a document, or brainstorm ideas for a project.</p>
 <p><strong>Step 2: Identify your biggest time sinks.</strong> Think about the tasks that consume most of your workday. Writing reports? Formatting data? Responding to emails? These repetitive, structured tasks are exactly where AI shines.</p>
 <p><strong>Step 3: Experiment with one specific use case.</strong> Rather than trying to use AI for everything at once, pick one task and get good at it. For example, use AI to draft your weekly status reports for a month. You will develop a sense for how to prompt effectively and where AI adds the most value.</p>
-<p><strong>Step 4: Explore specialized tools.</strong> Once you are comfortable with conversational AI, explore tools designed for your specific work. DailySignal.app has 1,400+ tools categorized by industry and difficulty level, making it easy to find the right fit.</p>
+<p><strong>Step 4: Explore specialized tools.</strong> Once you are comfortable with conversational AI, explore tools designed for your specific work. DailySignal.app has 1,482 tools categorized by industry and difficulty level, making it easy to find the right fit.</p>
 
 <h2>Common Beginner Mistakes to Avoid</h2>
 <p><strong>Being too vague.</strong> "Write me something good" will get mediocre results. Instead, specify the audience, tone, length, and purpose: "Write a 200-word email to my team announcing our Q1 results. Tone should be professional but encouraging."</p>
@@ -289,7 +289,7 @@ const articles: Article[] = [
 </ul>
 
 <h2>Finding the Right Tools</h2>
-<p>DailySignal.app catalogs 1,400+ AI tools across every category, with industry tags, difficulty ratings, and pricing information to help you build the right portfolio for your organization. Use the smart recommendation engine to filter by your industry and use case, and bookmark tools for your team to evaluate.</p>`,
+<p>DailySignal.app catalogs 1,482 AI tools across every category, with industry tags, difficulty ratings, and pricing information to help you build the right portfolio for your organization. Use the smart recommendation engine to filter by your industry and use case, and bookmark tools for your team to evaluate.</p>`,
   },
   {
     slug: "ai-for-marketing-professionals-complete-guide",
@@ -634,7 +634,7 @@ function ArticleDetailPage({ slug }: { slug: string }) {
         <Card className="p-8 bg-muted/50">
           <h3 className="text-xl font-semibold mb-2">Ready to put this into practice?</h3>
           <p className="text-muted-foreground mb-4">
-            Sign up for DailySignal.app to access courses with certificates, 50+ ready-to-use prompts, 1,400+ curated AI tools, and personalized recommendations.
+            Sign up for DailySignal.app to access courses with certificates, 50+ ready-to-use prompts, 1,482 curated AI tools, and personalized recommendations.
           </p>
           <div className="flex items-center gap-3 flex-wrap">
             <Link href="/auth?mode=register">

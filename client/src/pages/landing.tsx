@@ -1012,7 +1012,7 @@ export default function LandingPage() {
       <main id="main-content" className="pt-16">
         <SEOHead
           title="AI Tips, Tools & Strategies | DailySignal.app"
-          description="Free AI courses, 50+ prompts, 1,400+ tools, and daily news. Personalized tips matched to your skill level."
+          description="Free AI courses, 50+ prompts, 1,482 AI tools, and daily news. Personalized tips matched to your skill level."
           keywords="AI courses, AI prompts, AI tools, AI news, learn AI, AI productivity, prompt engineering, AI for beginners, AI for business, AI tool directory, AI recommendations, ChatGPT prompts, AI workflow, AI certificates, Y Combinator AI startups, AI learning platform"
           ogImage="/images/og-home.png"
           canonicalPath="/"

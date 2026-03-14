@@ -63,7 +63,7 @@ const articleMeta: Record<string, PageMeta> = {
 const pageMeta: Record<string, PageMeta> = {
   "/": {
     title: "AI Tips, Tools & Strategies | DailySignal.app",
-    description: "Free AI courses, 50+ prompts, 1,400+ tools, and daily news. Personalized tips matched to your skill level.",
+    description: "Free AI courses, 50+ prompts, 1,482+ tools, and daily news. Personalized tips matched to your skill level.",
     image: "/images/og-home.png",
     canonical: "/",
   },
@@ -92,14 +92,14 @@ const pageMeta: Record<string, PageMeta> = {
     canonical: "/articles",
   },
   "/tools": {
-    title: "1,400+ AI Tools Directory — Find the Perfect AI Tool | DailySignal.app",
-    description: "Browse and search 1,400+ curated AI tools synced daily from Y Combinator. Filter by category, sort by relevance, and find the perfect tool for your needs.",
+    title: "1,482+ AI Tools Directory — Find the Perfect AI Tool | DailySignal.app",
+    description: "Browse and search 1,482+ curated AI tools synced daily from Y Combinator. Filter by category, sort by relevance, and find the perfect tool for your needs.",
     image: "/images/og-tools.png",
     canonical: "/tools",
   },
   "/auth": {
     title: "Sign Up or Log In — DailySignal.app",
-    description: "Create your free account to access AI courses with certificates, 50+ prompt templates, 1,400+ curated AI tools, personalized recommendations, and daily AI tips.",
+    description: "Create your free account to access AI courses with certificates, 50+ prompt templates, 1,482+ curated AI tools, personalized recommendations, and daily AI tips.",
     image: "/images/og-auth.png",
     canonical: "/auth",
   },
@@ -141,7 +141,7 @@ const pageMeta: Record<string, PageMeta> = {
   },
   "/about": {
     title: "About — DailySignal.app",
-    description: "Learn about DailySignal.app, your all-in-one AI learning platform with 1,400+ tools, courses, prompts, and daily news.",
+    description: "Learn about DailySignal.app, your all-in-one AI learning platform with 1,482+ tools, courses, prompts, and daily news.",
     image: "/images/og-home.png",
     canonical: "/about",
   },
