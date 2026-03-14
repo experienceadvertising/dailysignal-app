@@ -19,7 +19,7 @@ function CoursesPage() {
   const [location] = useLocation();
   const baseUrl = "https://dailysignal.app";
   const canonicalUrl = `${baseUrl}/courses`;
-  const ogImage = `${baseUrl}/og-courses.png`;
+  const ogImage = `${baseUrl}/images/og-free-ai-courses.png`;
 
   const totalLessons = courses?.reduce((sum, c) => sum + c.totalLessons, 0) ?? 0;
   const totalHours = Math.round((totalLessons * 10) / 60);
