@@ -22,7 +22,19 @@ interface Article {
   content: string;
   keywords: string;
   ogImage?: string;
+  publishedDate?: string;
+  updatedDate?: string;
 }
+
+const articleDates: Record<string, { published: string; updated: string }> = {
+  "free-ai-courses-learn-artificial-intelligence-2026": { published: "2026-01-15", updated: "2026-03-01" },
+  "getting-started-with-ai-complete-beginners-guide": { published: "2025-09-01", updated: "2026-01-10" },
+  "prompt-engineering-guide-better-ai-results": { published: "2025-10-01", updated: "2026-02-01" },
+  "ai-tools-for-business-growth-strategy": { published: "2025-11-01", updated: "2026-01-15" },
+  "ai-for-marketing-professionals-complete-guide": { published: "2025-12-01", updated: "2026-02-15" },
+  "ai-for-software-developers-productivity-guide": { published: "2026-01-15", updated: "2026-03-01" },
+  "building-ai-workflows-step-by-step": { published: "2026-02-01", updated: "2026-03-10" },
+};
 
 const articles: Article[] = [
   {
@@ -571,22 +583,31 @@ function ArticleDetailPage({ slug }: { slug: string }) {
     );
   }
 
+  const dates = articleDates[article.slug];
   const articleJsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: article.title,
     description: article.description,
+    ...(dates ? { datePublished: dates.published, dateModified: dates.updated } : {}),
+    image: article.ogImage ? `https://dailysignal.app${article.ogImage}` : "https://dailysignal.app/images/og-articles.png",
     author: {
       "@type": "Organization",
       name: "DailySignal.app",
+      url: "https://dailysignal.app",
     },
     publisher: {
       "@type": "Organization",
       name: "DailySignal.app",
+      url: "https://dailysignal.app",
+      logo: {
+        "@type": "ImageObject",
+        url: "https://dailysignal.app/favicon.png",
+      },
     },
     mainEntityOfPage: {
       "@type": "WebPage",
-      "@id": `${typeof window !== "undefined" ? window.location.origin : ""}/articles/${article.slug}`,
+      "@id": `https://dailysignal.app/articles/${article.slug}`,
     },
   };
 

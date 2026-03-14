@@ -235,9 +235,12 @@ function escapeHtml(str: string): string {
   return str.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
-export function injectOgMeta(html: string, url: string): string {
+export function injectOgMeta(html: string, url: string, extraMeta?: { title?: string; description?: string }): string {
   const meta = getMetaForUrl(url);
   if (!meta) return html;
+
+  if (extraMeta?.title) meta.title = extraMeta.title;
+  if (extraMeta?.description) meta.description = extraMeta.description;
 
   const fullTitle = escapeHtml(meta.title);
   const fullDesc = escapeHtml(meta.description);

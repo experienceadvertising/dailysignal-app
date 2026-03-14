@@ -124,7 +124,7 @@ app.use((req, res, next) => {
     const fs = await import("fs");
     const path = await import("path");
 
-    app.use((req, res, next) => {
+    app.use(async (req, res, next) => {
       const ua = (req.headers["user-agent"] || "").toLowerCase();
       const isCrawler = /facebookexternalhit|twitterbot|linkedinbot|slackbot|telegrambot|whatsapp|discordbot|googlebot|bingbot|applebot|iframely|embedly/i.test(ua);
       if (!isCrawler) return next();
@@ -138,7 +138,22 @@ app.use((req, res, next) => {
       );
       try {
         const html = fs.readFileSync(clientTemplate, "utf-8");
-        const injected = injectOgMeta(html, req.originalUrl);
+        let extraMeta: { title?: string; description?: string } | undefined;
+        const toolSlugMatch = req.path.match(/^\/tools\/([^/]+)$/);
+        if (toolSlugMatch && !req.path.startsWith("/tools/category/")) {
+          try {
+            const { storage } = await import("./storage");
+            const tool = await storage.getToolBySlug(toolSlugMatch[1]);
+            if (tool) {
+              const desc = tool.descriptionShort ?? "";
+              extraMeta = {
+                title: `${tool.name} — AI Tool Review & Details | DailySignal.app`,
+                description: desc.length > 155 ? desc.slice(0, 152) + "..." : desc,
+              };
+            }
+          } catch {}
+        }
+        const injected = injectOgMeta(html, req.originalUrl, extraMeta);
         res.status(200).set({ "Content-Type": "text/html" }).end(injected);
       } catch {
         next();
