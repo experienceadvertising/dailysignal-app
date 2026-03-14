@@ -157,6 +157,12 @@ const pageMeta: Record<string, PageMeta> = {
     image: "/images/og-home.png",
     canonical: "/privacy",
   },
+  "/courses": {
+    title: "Free AI Courses with Certificates — Beginner to Advanced | DailySignal.app",
+    description: "Master AI with 7 free courses covering fundamentals, prompt engineering, writing, image generation, APIs, and business automation. Earn certificates after completing each course.",
+    image: "/images/og-free-ai-courses.png",
+    canonical: "/courses",
+  },
 };
 
 function formatSlugAsTitle(slug: string): string {
