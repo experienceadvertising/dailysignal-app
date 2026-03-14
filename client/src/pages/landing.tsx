@@ -909,7 +909,7 @@ function Footer() {
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li><Link href="/prompts" className="transition-colors hover:text-foreground" data-testid="link-footer-prompts">Prompt Library</Link></li>
               <li><Link href="/articles" className="transition-colors hover:text-foreground" data-testid="link-footer-articles">AI Articles</Link></li>
-              <li><Link href="/auth?mode=register" className="transition-colors hover:text-foreground" data-testid="link-footer-courses">Courses & Certificates</Link></li>
+              <li><Link href="/courses" className="transition-colors hover:text-foreground" data-testid="link-footer-courses">Courses & Certificates</Link></li>
             </ul>
           </div>
           <div>
