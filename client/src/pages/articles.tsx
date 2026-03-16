@@ -10,6 +10,7 @@ import {
 import { Link, useRoute } from "wouter";
 import { SEOHead } from "@/components/seo-head";
 import { Helmet } from "react-helmet-async";
+import DOMPurify from "isomorphic-dompurify";
 
 interface Article {
   slug: string;
@@ -647,7 +648,7 @@ function ArticleDetailPage({ slug }: { slug: string }) {
 
       <div
         className="prose prose-neutral dark:prose-invert max-w-none [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:mt-8 [&_h2]:mb-3 [&_p]:leading-relaxed [&_p]:text-muted-foreground [&_ul]:text-muted-foreground [&_ol]:text-muted-foreground [&_li]:leading-relaxed [&_strong]:text-foreground"
-        dangerouslySetInnerHTML={{ __html: article.content }}
+        dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(article.content) }}
         data-testid="article-content"
       />
 

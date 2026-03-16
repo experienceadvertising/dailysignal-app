@@ -2,7 +2,9 @@ self.addEventListener("push", (event) => {
   let data = { title: "DailySignal", body: "You have a new update!", url: "/" };
   try {
     data = event.data.json();
-  } catch (e) {}
+  } catch (e) {
+    console.error("Failed to parse push data:", e);
+  }
 
   const options = {
     body: data.body,
@@ -22,7 +24,7 @@ self.addEventListener("notificationclick", (event) => {
   event.waitUntil(
     clients.matchAll({ type: "window", includeUncontrolled: true }).then((clientList) => {
       for (const client of clientList) {
-        if (client.url.includes(self.location.origin) && "focus" in client) {
+        if (new URL(client.url).origin === self.location.origin && "focus" in client) {
           client.navigate(url);
           return client.focus();
         }

@@ -4,3 +4,11 @@ dist
 server/public
 vite.config.ts.*
 *.tar.gz
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.log
+.vscode/settings.json
+.idea/
