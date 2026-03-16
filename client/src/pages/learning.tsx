@@ -13,6 +13,7 @@ import {
   ChevronRight, ArrowLeft, Trophy, Lock, PlayCircle,
 } from "lucide-react";
 import { apiRequest, queryClient as qc } from "@/lib/queryClient";
+import DOMPurify from "isomorphic-dompurify";
 import type { Course, Lesson, Quiz, CourseEnrollment, Certificate } from "@shared/schema";
 
 interface CourseDetail extends Course {
@@ -707,7 +708,7 @@ function CourseDetailView() {
                     </h1>
                     <div
                       className="prose prose-sm dark:prose-invert max-w-none"
-                      dangerouslySetInnerHTML={{ __html: lessonDetail.contentHtml }}
+                      dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(lessonDetail.contentHtml) }}
                       data-testid="lesson-body"
                     />
 

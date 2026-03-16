@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect, useRef } from "react";
+import { useState, useCallback, useEffect, useRef, memo, useMemo } from "react";
 import { useAuth } from "@/hooks/use-auth";
 import { SEOHead } from "@/components/seo-head";
 import { useQuery, useMutation, useQueryClient, useInfiniteQuery } from "@tanstack/react-query";
@@ -243,7 +243,7 @@ function getRelevanceLabel(score: number): { label: string; color: string } | nu
   return null;
 }
 
-function FeedCard({ item, onDismiss, isSaved, onToggleSave, isDailyPick }: {
+const FeedCard = memo(function FeedCard({ item, onDismiss, isSaved, onToggleSave, isDailyPick }: {
   item: FeedItemData;
   onDismiss: (id: string) => void;
   isSaved: boolean;
@@ -344,7 +344,7 @@ function FeedCard({ item, onDismiss, isSaved, onToggleSave, isDailyPick }: {
       </div>
     </Card>
   );
-}
+});
 
 function HNFeedSection() {
   const { data: hnItems, isLoading } = useQuery<HNItem[]>({
@@ -484,6 +484,7 @@ function NewThisWeekSection() {
                 src={tool.logoUrl || `https://ui-avatars.com/api/?name=${encodeURIComponent(tool.name)}&size=64&background=6366f1&color=fff&bold=true`}
                 alt={tool.name}
                 className="w-8 h-8 rounded-md object-cover flex-shrink-0"
+                loading="lazy"
               />
               <div className="min-w-0 flex-1">
                 <p className="text-sm font-medium truncate">{tool.name}</p>
@@ -546,6 +547,7 @@ function RecommendedToolsSection() {
                 src={tool.logoUrl || `https://ui-avatars.com/api/?name=${encodeURIComponent(tool.name)}&size=64&background=6366f1&color=fff&bold=true`}
                 alt={tool.name}
                 className="w-8 h-8 rounded-md object-cover flex-shrink-0"
+                loading="lazy"
               />
               <div className="min-w-0 flex-1">
                 <p className="text-sm font-medium truncate">{tool.name}</p>

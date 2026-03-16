@@ -1,5 +1,5 @@
 import { sql, relations } from "drizzle-orm";
-import { pgTable, text, varchar, date, integer, jsonb, timestamp, uniqueIndex, boolean } from "drizzle-orm/pg-core";
+import { pgTable, text, varchar, date, integer, jsonb, timestamp, uniqueIndex, boolean, index } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
@@ -24,7 +24,9 @@ export const userProfiles = pgTable("user_profiles", {
   onboardingCompleted: text("onboarding_completed").default("false"),
   lastEmailSentAt: timestamp("last_email_sent_at"),
   updatedAt: timestamp("updated_at").defaultNow(),
-});
+}, (table) => [
+  uniqueIndex("user_profiles_user_id_idx").on(table.userId),
+]);
 
 export const tools = pgTable("tools", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
@@ -82,7 +84,10 @@ export const pushNotificationLog = pgTable("push_notification_log", {
   userId: varchar("user_id").notNull(),
   title: text("title").notNull(),
   sentAt: timestamp("sent_at").defaultNow(),
-});
+}, (table) => [
+  index("push_log_user_id_idx").on(table.userId),
+  index("push_log_sent_at_idx").on(table.sentAt),
+]);
 
 export const feedDismissals = pgTable("feed_dismissals", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
@@ -180,7 +185,10 @@ export const lessons = pgTable("lessons", {
   contentHtml: text("content_html").notNull(),
   estimatedMinutes: integer("estimated_minutes").default(5),
   contentUpdatedAt: timestamp("content_updated_at").defaultNow(),
-});
+}, (table) => [
+  index("lessons_course_id_idx").on(table.courseId),
+  index("lessons_course_slug_idx").on(table.courseId, table.slug),
+]);
 
 export const quizzes = pgTable("quizzes", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
@@ -189,7 +197,10 @@ export const quizzes = pgTable("quizzes", {
   title: text("title").notNull(),
   questions: jsonb("questions").notNull(),
   passingScore: integer("passing_score").default(70),
-});
+}, (table) => [
+  index("quizzes_lesson_id_idx").on(table.lessonId),
+  index("quizzes_course_id_idx").on(table.courseId),
+]);
 
 export const courseEnrollments = pgTable("course_enrollments", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),

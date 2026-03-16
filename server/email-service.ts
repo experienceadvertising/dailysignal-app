@@ -440,6 +440,29 @@ function buildEmailHtml(profile: UserProfile, tools: Tool[], tips: string[], new
 </html>`;
 }
 
+export async function sendContactEmail(name: string, email: string, message: string, adminEmail: string): Promise<boolean> {
+  const client = getPostmarkClient();
+  const senderEmail = process.env.POSTMARK_SENDER_EMAIL || "info@dailysignal.app";
+  if (!client) {
+    console.log(`[Contact Form] From: ${name} <${email}>\nMessage: ${message}`);
+    return false;
+  }
+  await client.sendEmail({
+    From: senderEmail,
+    To: adminEmail,
+    Subject: `[DailySignal Contact] Message from ${name}`,
+    HtmlBody: `<h2>Contact Form Submission</h2>
+<p><strong>Name:</strong> ${name}</p>
+<p><strong>Email:</strong> ${email}</p>
+<p><strong>Message:</strong></p>
+<p>${message.replace(/\n/g, "<br>")}</p>`,
+    TextBody: `Contact Form Submission\n\nName: ${name}\nEmail: ${email}\nMessage:\n${message}`,
+    ReplyTo: email,
+    MessageStream: "outbound",
+  });
+  return true;
+}
+
 function getPostmarkClient(): ServerClient | null {
   const token = process.env.POSTMARK_API_KEY;
   if (!token) {
@@ -948,7 +971,7 @@ export function stopEmailScheduler() {
 export async function sendNewUserNotification(newUserEmail: string, firstName: string, authMethod: string): Promise<boolean> {
   const client = getPostmarkClient();
   const senderEmail = process.env.POSTMARK_SENDER_EMAIL || "info@dailysignal.app";
-  const adminEmail = "evan@experienceadvertising.com";
+  const adminEmail = process.env.ADMIN_EMAIL || "info@dailysignal.app";
   const now = new Date();
   const dateStr = now.toLocaleDateString("en-US", { weekday: "long", year: "numeric", month: "long", day: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" });
 

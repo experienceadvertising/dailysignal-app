@@ -1,5 +1,6 @@
 import type { Express, RequestHandler } from "express";
 import type { Server } from "http";
+import crypto from "crypto";
 import { storage } from "./storage";
 import { setupAuth, registerAuthRoutes, isAuthenticated as replitIsAuthenticated } from "./replit_integrations/auth";
 import { z } from "zod";
@@ -9,6 +10,7 @@ import { fetchHNFeed, getAINewsFeed } from "./hn-rss";
 import { refreshCourseContent, getCourseRefreshStatus } from "./course-refresh";
 import { sendPersonalizedEmails, sendTestEmail, sendWelcomeEmail, sendInviteEmail, verifyUnsubscribeToken, sendNewUserNotification } from "./email-service";
 import { feedItems } from "./feed-content";
+import { interestToCategory as sharedInterestToCategory, goalToCategories as sharedGoalToCategories } from "@shared/constants";
 import bcrypt from "bcryptjs";
 import { db } from "./db";
 import { users, quizzes as quizzesTable } from "@shared/schema";
@@ -16,20 +18,20 @@ import { eq } from "drizzle-orm";
 
 
 const profileSchema = z.object({
-  contactEmail: z.string().email().nullable().optional(),
-  primaryGoal: z.string().nullable().optional(),
-  employmentStatus: z.string().nullable().optional(),
-  industry: z.string().nullable().optional(),
-  jobTitle: z.string().nullable().optional(),
+  contactEmail: z.string().email().max(255).nullable().optional(),
+  primaryGoal: z.string().max(100).nullable().optional(),
+  employmentStatus: z.string().max(100).nullable().optional(),
+  industry: z.string().max(100).nullable().optional(),
+  jobTitle: z.string().max(200).nullable().optional(),
   aiExperienceLevel: z.enum(["beginner", "intermediate", "advanced"]).nullable().optional(),
-  interests: z.array(z.string()).nullable().optional(),
-  teamSize: z.string().nullable().optional(),
-  currentTools: z.array(z.string()).nullable().optional(),
-  biggestPainPoint: z.string().nullable().optional(),
+  interests: z.array(z.string().max(50)).max(20).nullable().optional(),
+  teamSize: z.string().max(50).nullable().optional(),
+  currentTools: z.array(z.string().max(100)).max(50).nullable().optional(),
+  biggestPainPoint: z.string().max(500).nullable().optional(),
   emailFrequency: z.enum(["daily", "weekly", "important_only"]).optional().default("daily"),
-  emailNotifications: z.string().optional(),
-  pushNotifications: z.string().optional(),
-  onboardingCompleted: z.string().optional(),
+  emailNotifications: z.enum(["enabled", "disabled"]).optional(),
+  pushNotifications: z.enum(["enabled", "disabled"]).optional(),
+  onboardingCompleted: z.enum(["true", "false"]).optional(),
 });
 
 const bookmarkSchema = z.object({
@@ -119,8 +121,8 @@ export async function registerRoutes(
     }
 
     try {
-      const tools = await storage.getTools();
-      for (const tool of tools.slice(0, 500)) {
+      const result = await storage.getTools({ limit: 500 });
+      for (const tool of result.tools) {
         if (tool.slug) {
           urls += `\n  <url>\n    <loc>${SITE_URL}/tools/${tool.slug}</loc>\n    <changefreq>weekly</changefreq>\n    <priority>0.6</priority>\n  </url>`;
         }
@@ -301,8 +303,8 @@ export async function registerRoutes(
         batch,
       } = req.query;
 
-      const parsedLimit = limit ? parseInt(limit as string) : 12;
-      const parsedPage = page ? parseInt(page as string) : 1;
+      const parsedLimit = Math.min(Math.max(limit ? parseInt(limit as string) || 12 : 12, 1), 100);
+      const parsedPage = Math.max(page ? parseInt(page as string) || 1 : 1, 1);
       const offset = (parsedPage - 1) * parsedLimit;
 
       const result = await storage.getTools({
@@ -360,7 +362,7 @@ export async function registerRoutes(
   app.get("/api/tools/category/:category", async (req, res) => {
     try {
       const category = req.params.category;
-      const limit = req.query.limit ? parseInt(req.query.limit as string) : 6;
+      const limit = Math.min(Math.max(req.query.limit ? parseInt(req.query.limit as string) || 6 : 6, 1), 100);
       const sampleTools = await storage.getToolsByCategory(category, limit);
       const stats = await storage.getCategoryStats();
       const categoryInfo = stats.find((s) => s.category.toLowerCase() === category.toLowerCase());
@@ -386,7 +388,7 @@ export async function registerRoutes(
 
   app.get("/api/tools/newest-yc", async (req, res) => {
     try {
-      const limit = req.query.limit ? parseInt(req.query.limit as string) : 6;
+      const limit = Math.min(Math.max(req.query.limit ? parseInt(req.query.limit as string) || 6 : 6, 1), 100);
       const tools = await storage.getNewestYCTools(limit);
       res.json(tools);
     } catch (error) {
@@ -476,7 +478,7 @@ export async function registerRoutes(
     }
   });
 
-  app.post("/api/sync/yc", async (_req, res) => {
+  app.post("/api/sync/yc", isAuthenticated, isAdmin, async (_req, res) => {
     const status = getSyncStatus();
     if (status.isSyncing) {
       return res.status(409).json({ message: "Sync already in progress" });
@@ -542,7 +544,7 @@ export async function registerRoutes(
     res.json(getCourseRefreshStatus());
   });
 
-  app.post("/api/sync/hn-newsletter", async (_req, res) => {
+  app.post("/api/sync/hn-newsletter", isAuthenticated, isAdmin, async (_req, res) => {
     try {
       const result = await fetchHNFeed();
       res.json(result);
@@ -559,35 +561,15 @@ export async function registerRoutes(
       const dismissed = await storage.getDismissedFeedItemIds(userId);
       const savedIds = await storage.getSavedFeedItemIds(userId);
 
-      const interestToCategory: Record<string, string[]> = {
-        writing: ["Content", "Prompting"],
-        coding: ["Development"],
-        design: ["Design"],
-        data: ["Analytics", "Finance"],
-        marketing: ["Marketing", "Sales"],
-        productivity: ["Productivity", "Strategy"],
-        customer_support: ["Business", "Sales"],
-        research: ["Learning", "Strategy"],
-        video_audio: ["Content", "Design"],
-        business_ops: ["Business", "HR", "Finance"],
-      };
-
-      const goalToCategories: Record<string, string[]> = {
-        job_effectiveness: ["Productivity", "Prompting", "Strategy"],
-        business_growth: ["Business", "Marketing", "Sales"],
-        learn_ai: ["Learning", "Prompting", "Strategy"],
-        explore_career: ["Career", "Development", "Learning"],
-      };
-
       const targetCategories = new Set<string>();
       if (profile?.interests) {
         for (const interest of profile.interests) {
-          const cats = interestToCategory[interest];
+          const cats = sharedInterestToCategory[interest];
           if (cats) cats.forEach((c) => targetCategories.add(c));
         }
       }
       if (profile?.primaryGoal) {
-        const cats = goalToCategories[profile.primaryGoal];
+        const cats = sharedGoalToCategories[profile.primaryGoal];
         if (cats) cats.forEach((c) => targetCategories.add(c));
       }
 
@@ -668,8 +650,8 @@ export async function registerRoutes(
         return hashA - hashB;
       });
 
-      const page = parseInt(req.query.page as string) || 1;
-      const limit = parseInt(req.query.limit as string) || 10;
+      const page = Math.max(parseInt(req.query.page as string) || 1, 1);
+      const limit = Math.min(Math.max(parseInt(req.query.limit as string) || 10, 1), 100);
       const offset = (page - 1) * limit;
       const paginated = scored.slice(offset, offset + limit);
 
@@ -783,6 +765,33 @@ export async function registerRoutes(
     }
   });
 
+  const contactSchema = z.object({
+    name: z.string().min(1).max(200),
+    email: z.string().email().max(255),
+    message: z.string().min(1).max(5000),
+  });
+
+  app.post("/api/contact", async (req, res) => {
+    try {
+      const parsed = contactSchema.safeParse(req.body);
+      if (!parsed.success) {
+        return res.status(400).json({ message: "Invalid data", errors: parsed.error.flatten().fieldErrors });
+      }
+      const { name, email, message } = parsed.data;
+      const adminEmail = process.env.ADMIN_EMAIL || "info@dailysignal.app";
+      try {
+        const { sendContactEmail } = await import("./email-service");
+        await sendContactEmail(name, email, message, adminEmail);
+      } catch (emailErr) {
+        console.log(`Contact form submission from ${name} <${email}>: ${message}`);
+      }
+      res.json({ success: true, message: "Message sent successfully" });
+    } catch (error) {
+      console.error("Contact form error:", error);
+      res.status(500).json({ message: "Failed to send message" });
+    }
+  });
+
   app.get("/api/unsubscribe", async (req, res) => {
     try {
       const uid = req.query.uid as string;
@@ -801,7 +810,7 @@ export async function registerRoutes(
       if (!profile) {
         return res.status(404).json({ message: "User not found." });
       }
-      await storage.updateProfile(uid, { emailNotifications: "disabled" });
+      await storage.upsertProfile(uid, { emailNotifications: "disabled" });
       res.json({ message: "You have been unsubscribed from all DailySignal emails." });
     } catch (error) {
       console.error("Unsubscribe error:", error);
@@ -959,8 +968,8 @@ export async function registerRoutes(
   app.get("/api/admin/users", isAuthenticated, isAdmin, async (req: any, res) => {
     try {
       const search = req.query.search as string | undefined;
-      const page = parseInt(req.query.page as string) || 1;
-      const limit = parseInt(req.query.limit as string) || 25;
+      const page = Math.max(parseInt(req.query.page as string) || 1, 1);
+      const limit = Math.min(Math.max(parseInt(req.query.limit as string) || 25, 1), 100);
       const offset = (page - 1) * limit;
       const result = await storage.getAdminUsers({ search, limit, offset });
       res.json({ ...result, page, hasMore: offset + limit < result.total });
@@ -1100,7 +1109,7 @@ export async function registerRoutes(
       if (!course) return res.status(404).json({ message: "Course not found" });
       const existing = await storage.getCertificate(userId, course.id);
       if (existing) return res.json(existing);
-      const serialNumber = `DS-${Date.now().toString(36).toUpperCase()}-${Math.random().toString(36).substring(2, 6).toUpperCase()}`;
+      const serialNumber = `DS-${crypto.randomUUID().split("-").slice(0, 2).join("").toUpperCase()}`;
       const certificate = await storage.completeCourse(userId, course.id, serialNumber);
       res.json(certificate);
     } catch (error) {

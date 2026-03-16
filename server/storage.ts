@@ -378,18 +378,21 @@ export class DatabaseStorage implements IStorage {
   }
 
   async toggleBookmark(userId: string, toolId: string): Promise<boolean> {
-    const [existing] = await db
-      .select()
-      .from(userBookmarks)
-      .where(and(eq(userBookmarks.userId, userId), eq(userBookmarks.toolId, toolId)));
+    // Use a transaction to prevent race conditions
+    return await db.transaction(async (tx) => {
+      const [existing] = await tx
+        .select()
+        .from(userBookmarks)
+        .where(and(eq(userBookmarks.userId, userId), eq(userBookmarks.toolId, toolId)));
 
-    if (existing) {
-      await db.delete(userBookmarks).where(eq(userBookmarks.id, existing.id));
-      return false;
-    }
+      if (existing) {
+        await tx.delete(userBookmarks).where(eq(userBookmarks.id, existing.id));
+        return false;
+      }
 
-    await db.insert(userBookmarks).values({ userId, toolId });
-    return true;
+      await tx.insert(userBookmarks).values({ userId, toolId }).onConflictDoNothing();
+      return true;
+    });
   }
 
   async getBookmarkedTools(userId: string): Promise<Tool[]> {
@@ -681,15 +684,27 @@ export class DatabaseStorage implements IStorage {
   async getEligiblePushUserIds(maxPerWeek: number): Promise<string[]> {
     const weekAgo = new Date();
     weekAgo.setDate(weekAgo.getDate() - 7);
-    const allSubs = await db.select({ userId: pushSubscriptions.userId }).from(pushSubscriptions);
-    const uniqueUserIds = [...new Set(allSubs.map((s) => s.userId))];
 
-    const eligible: string[] = [];
-    for (const userId of uniqueUserIds) {
-      const ct = await this.getPushCountThisWeek(userId);
-      if (ct < maxPerWeek) eligible.push(userId);
-    }
-    return eligible;
+    // Get all users with push subscriptions and their notification count this week in a single query
+    const allSubUsers = await db
+      .select({ userId: pushSubscriptions.userId })
+      .from(pushSubscriptions)
+      .groupBy(pushSubscriptions.userId);
+
+    const uniqueUserIds = allSubUsers.map((s) => s.userId);
+    if (uniqueUserIds.length === 0) return [];
+
+    const pushCounts = await db
+      .select({ userId: pushNotificationLog.userId, count: count() })
+      .from(pushNotificationLog)
+      .where(and(
+        inArray(pushNotificationLog.userId, uniqueUserIds),
+        gte(pushNotificationLog.sentAt, weekAgo)
+      ))
+      .groupBy(pushNotificationLog.userId);
+
+    const countMap = new Map(pushCounts.map((r) => [r.userId, r.count]));
+    return uniqueUserIds.filter((uid) => (countMap.get(uid) || 0) < maxPerWeek);
   }
 
   async getCourses(): Promise<Course[]> {

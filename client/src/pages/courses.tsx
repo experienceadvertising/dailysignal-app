@@ -289,7 +289,7 @@ function CoursesPage() {
                             Start Free
                           </Button>
                         </Link>
-                        <Link href="/articles" className="flex-1">
+                        <Link href={`/learning/${course.slug}`} className="flex-1">
                           <Button
                             variant="outline"
                             size="sm"

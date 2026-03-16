@@ -6,23 +6,44 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { useState } from "react";
-import { Mail, Send } from "lucide-react";
+import { Mail, Send, Loader2 } from "lucide-react";
 
 function ContactPage() {
   const { toast } = useToast();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
+  const [sending, setSending] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    toast({
-      title: "Message sent!",
-      description: "Thank you for reaching out. We'll get back to you as soon as possible.",
-    });
-    setName("");
-    setEmail("");
-    setMessage("");
+    setSending(true);
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, message }),
+      });
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        throw new Error(data.message || "Failed to send message");
+      }
+      toast({
+        title: "Message sent!",
+        description: "Thank you for reaching out. We'll get back to you as soon as possible.",
+      });
+      setName("");
+      setEmail("");
+      setMessage("");
+    } catch (error: any) {
+      toast({
+        title: "Failed to send",
+        description: error.message || "Something went wrong. Please try emailing us directly.",
+        variant: "destructive",
+      });
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -81,9 +102,9 @@ function ContactPage() {
                       data-testid="input-message"
                     />
                   </div>
-                  <Button type="submit" data-testid="button-submit-contact">
-                    <Send className="w-4 h-4 mr-2" />
-                    Send Message
+                  <Button type="submit" disabled={sending} data-testid="button-submit-contact">
+                    {sending ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <Send className="w-4 h-4 mr-2" />}
+                    {sending ? "Sending..." : "Send Message"}
                   </Button>
                 </form>
               </Card>

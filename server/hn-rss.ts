@@ -5,6 +5,15 @@ import { eq } from "drizzle-orm";
 
 const parser = new Parser();
 
+function escapeHtml(str: string): string {
+  return str
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
+
 export interface NewsItem {
   title: string;
   link: string;
@@ -253,7 +262,7 @@ export async function fetchHNFeed(): Promise<{ items: NewsItem[]; synced: number
     const contentHtml = `<h2>Today's Top AI Stories</h2>
 <p>Curated AI headlines from top tech sources.</p>
 <ul>${items.slice(0, 10).map(item =>
-      `<li><strong><a href="${item.link}">${item.title}</a></strong> <em>(${item.source})</em>${item.comments ? ` - <a href="${item.comments}">Discussion</a>` : ""}</li>`
+      `<li><strong><a href="${escapeHtml(item.link)}">${escapeHtml(item.title)}</a></strong> <em>(${escapeHtml(item.source)})</em>${item.comments ? ` - <a href="${escapeHtml(item.comments)}">Discussion</a>` : ""}</li>`
     ).join("")}</ul>
 <p><em>Sources: Hacker News, TechCrunch, The Verge, Ars Technica, WIRED</em></p>`;
 

@@ -181,6 +181,7 @@ export function InstallPrompt() {
             size="icon"
             variant="ghost"
             onClick={handleDismiss}
+            aria-label="Dismiss install prompt"
             data-testid="button-dismiss-install"
           >
             <X className="w-4 h-4" />
