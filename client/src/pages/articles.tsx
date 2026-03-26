@@ -621,10 +621,19 @@ function ArticleDetailPage({ slug }: { slug: string }) {
         canonicalPath={`/articles/${article.slug}`}
         ogImage={article.ogImage}
         ogType="article"
+        datePublished={dates?.published}
+        dateModified={dates?.updated}
+        author="DailySignal.app"
+        jsonLd={[articleJsonLd, {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: "https://dailysignal.app/" },
+            { "@type": "ListItem", position: 2, name: "Articles", item: "https://dailysignal.app/articles" },
+            { "@type": "ListItem", position: 3, name: article.title, item: `https://dailysignal.app/articles/${article.slug}` },
+          ],
+        }]}
       />
-      <Helmet>
-        <script type="application/ld+json">{JSON.stringify(articleJsonLd)}</script>
-      </Helmet>
 
       <Link href="/articles">
         <Button variant="ghost" size="sm" className="mb-6" data-testid="button-back-articles">

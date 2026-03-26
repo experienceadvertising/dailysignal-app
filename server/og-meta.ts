@@ -307,6 +307,20 @@ export function injectOgMeta(html: string, url: string, extraMeta?: { title?: st
     `<link rel="canonical" href="${fullCanonical}" />`
   );
 
+  // Inject additional meta tags for richer SEO signals
+  const extraTags = [
+    `<meta property="og:locale" content="en_US" />`,
+    `<meta property="og:image:width" content="1200" />`,
+    `<meta property="og:image:height" content="630" />`,
+  ];
+  if (ogType === "article") {
+    extraTags.push(`<meta property="article:publisher" content="${SITE_URL}" />`);
+  }
+  result = result.replace(
+    /<link rel="canonical"/,
+    `${extraTags.join("\n    ")}\n    <link rel="canonical"`
+  );
+
   result = result.replace(
     '<div id="root"></div>',
     `<h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap">${h1Text}</h1><nav aria-label="Legal" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap"><a href="${SITE_URL}/privacy">Privacy Policy</a><a href="${SITE_URL}/contact">Contact</a></nav><div id="root"></div>`

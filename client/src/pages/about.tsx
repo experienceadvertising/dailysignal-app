@@ -32,6 +32,21 @@ function AboutPage() {
         title="About | DailySignal.app"
         description="DailySignal.app is your all-in-one AI learning platform featuring 1400+ AI tools, 50+ prompt templates, free courses with certificates, and daily AI news. Our mission is making AI accessible to everyone."
         canonicalPath="/about"
+        jsonLd={{
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          name: "DailySignal.app",
+          url: "https://dailysignal.app",
+          logo: "https://dailysignal.app/favicon.png",
+          description: "DailySignal.app is an all-in-one AI learning platform with 1,400+ curated AI tools, free courses with certificates, 50+ prompt templates, and daily AI news.",
+          foundingDate: "2025",
+          sameAs: [],
+          contactPoint: {
+            "@type": "ContactPoint",
+            contactType: "customer support",
+            url: "https://dailysignal.app/contact",
+          },
+        }}
       />
       <div className="max-w-4xl mx-auto py-4 md:py-8">
         <div className="space-y-12">

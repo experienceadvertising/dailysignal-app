@@ -79,7 +79,177 @@ export async function registerRoutes(
 
   app.get("/robots.txt", (_req, res) => {
     res.type("text/plain").send(
-      `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`
+      [
+        "User-agent: *",
+        "Allow: /",
+        "",
+        "# AI Crawlers",
+        "User-agent: GPTBot",
+        "Allow: /",
+        "",
+        "User-agent: ChatGPT-User",
+        "Allow: /",
+        "",
+        "User-agent: Google-Extended",
+        "Allow: /",
+        "",
+        "User-agent: Claude-Web",
+        "Allow: /",
+        "",
+        "User-agent: PerplexityBot",
+        "Allow: /",
+        "",
+        "User-agent: Applebot-Extended",
+        "Allow: /",
+        "",
+        `Sitemap: ${SITE_URL}/sitemap.xml`,
+        "",
+      ].join("\n")
+    );
+  });
+
+  app.get("/llms.txt", (_req, res) => {
+    res.type("text/plain").send(
+      [
+        "# DailySignal.app",
+        "",
+        "> DailySignal.app is a free AI learning platform with 1,400+ curated AI tools, 7 free courses with certificates, 50+ prompt templates, and daily AI news — personalized to your industry and skill level.",
+        "",
+        "## Core Offerings",
+        "",
+        "- AI Tools Directory: 1,400+ curated tools synced daily from Y Combinator, filterable by category, pricing, and difficulty",
+        "- Free AI Courses: 7 structured courses from beginner to advanced with quizzes and certificates",
+        "- Prompt Templates: 50+ expert-crafted prompts for ChatGPT, Claude, and Gemini",
+        "- AI News: Real-time aggregated news from top tech sources",
+        "- Articles & Guides: In-depth tutorials on prompt engineering, AI strategy, and workflows",
+        "- Personalized Dashboard: Daily tips and recommendations matched to your profile",
+        "",
+        "## Key Pages",
+        "",
+        `- Homepage: ${SITE_URL}/`,
+        `- AI Tools Directory: ${SITE_URL}/tools`,
+        `- Prompt Templates: ${SITE_URL}/prompts`,
+        `- Free AI Courses: ${SITE_URL}/courses`,
+        `- Learning Center: ${SITE_URL}/learning`,
+        `- AI News: ${SITE_URL}/news`,
+        `- Articles & Guides: ${SITE_URL}/articles`,
+        `- About: ${SITE_URL}/about`,
+        `- Contact: ${SITE_URL}/contact`,
+        "",
+        "## Articles",
+        "",
+        `- Free AI Courses 2026: ${SITE_URL}/articles/free-ai-courses-learn-artificial-intelligence-2026`,
+        `- Getting Started with AI: ${SITE_URL}/articles/getting-started-with-ai-complete-beginners-guide`,
+        `- Prompt Engineering Guide: ${SITE_URL}/articles/prompt-engineering-guide-better-ai-results`,
+        `- AI Tools for Business Growth: ${SITE_URL}/articles/ai-tools-for-business-growth-strategy`,
+        `- AI for Marketing Professionals: ${SITE_URL}/articles/ai-for-marketing-professionals-complete-guide`,
+        `- AI for Software Developers: ${SITE_URL}/articles/ai-for-software-developers-productivity-guide`,
+        `- Building AI Workflows: ${SITE_URL}/articles/building-ai-workflows-step-by-step`,
+        "",
+        "## Optional",
+        "",
+        `- Full details: ${SITE_URL}/llms-full.txt`,
+        "",
+      ].join("\n")
+    );
+  });
+
+  app.get("/llms-full.txt", async (_req, res) => {
+    let toolSection = "";
+    try {
+      const result = await storage.getTools({ limit: 100 });
+      const toolLines = result.tools.map((t) => {
+        const desc = t.descriptionShort ?? t.description ?? "";
+        const shortDesc = desc.length > 120 ? desc.slice(0, 117) + "..." : desc;
+        return `- ${t.name}: ${shortDesc} (${SITE_URL}/tools/${t.slug})`;
+      });
+      toolSection = toolLines.join("\n");
+    } catch {
+      toolSection = "Tool data temporarily unavailable.";
+    }
+
+    res.type("text/plain").send(
+      [
+        "# DailySignal.app — Full Reference",
+        "",
+        "> DailySignal.app is a free, all-in-one AI learning platform. It curates 1,400+ AI tools (synced daily from Y Combinator), offers 7 free courses with certificates, provides 50+ prompt templates, aggregates AI news from top tech sources, and delivers personalized daily tips matched to your industry, skill level, and goals.",
+        "",
+        "## Platform Overview",
+        "",
+        "DailySignal.app helps beginners, professionals, and business leaders adopt AI effectively. The platform is completely free — no credit card required. Users create a profile with their industry, experience level, and goals, then receive personalized AI tool recommendations, daily tips, and curated learning paths.",
+        "",
+        "## AI Tools Directory",
+        "",
+        "The tools directory contains 1,400+ AI tools sourced from Y Combinator's Launch YC database and updated daily. Each tool listing includes:",
+        "- Name, description, and category",
+        "- Pricing model (free, freemium, paid)",
+        "- Difficulty level (beginner, intermediate, advanced)",
+        "- Direct link to the tool",
+        "- Related alternatives and similar tools",
+        "",
+        "### Featured Tools (Sample)",
+        "",
+        toolSection,
+        "",
+        "## Free AI Courses",
+        "",
+        "Seven structured courses with progressive lessons, quizzes, and certificates of completion:",
+        "",
+        "1. AI Fundamentals — Core concepts of artificial intelligence and machine learning",
+        "2. Prompt Engineering Mastery — Techniques for getting better results from AI models",
+        "3. AI-Powered Writing — Using AI for content creation, editing, and copywriting",
+        "4. AI Image Generation — Creating images with DALL-E, Midjourney, and Stable Diffusion",
+        "5. AI APIs & Integration — Building applications with AI APIs and SDKs",
+        "6. AI for Business — Strategic frameworks for AI adoption and ROI measurement",
+        "7. Advanced AI Automation — Building end-to-end AI workflows and pipelines",
+        "",
+        "## Prompt Templates",
+        "",
+        "50+ expert-crafted prompt templates organized by category:",
+        "- Writing & Content Creation",
+        "- Marketing & SEO",
+        "- Software Development & Code",
+        "- Business Strategy & Analysis",
+        "- Data Analysis & Research",
+        "- Creative & Design",
+        "- Education & Learning",
+        "",
+        "Each template includes the full prompt text, recommended AI models, use-case descriptions, and one-click copy functionality.",
+        "",
+        "## Articles & Guides",
+        "",
+        "In-depth educational content covering:",
+        "",
+        "- Getting Started with AI: A Complete Beginner's Guide — What AI is, how it works, and practical first steps",
+        "- Prompt Engineering: How to Get Dramatically Better Results from AI — Role prompting, few-shot examples, chain of thought",
+        "- AI Tools for Business Growth: A Strategic Framework — ROI frameworks and adoption strategies",
+        "- AI for Marketing Professionals — Content creation, SEO, ad optimization, email campaigns",
+        "- AI for Software Developers — Coding assistants, automated testing, intelligent debugging",
+        "- Building AI Workflows — Chaining AI tools for end-to-end automation",
+        "- Free AI Courses 2026 — Overview of the best free AI learning resources",
+        "",
+        "## AI News",
+        "",
+        "Real-time AI news aggregated from Hacker News, TechCrunch, The Verge, WIRED, and Ars Technica. Updated continuously with the latest breakthroughs, product launches, and industry trends.",
+        "",
+        "## Personalization",
+        "",
+        "Users can set their profile with:",
+        "- Industry (tech, healthcare, finance, marketing, education, etc.)",
+        "- AI experience level (beginner, intermediate, advanced)",
+        "- Primary goals (learn AI basics, improve productivity, grow business, etc.)",
+        "- Current tools they use",
+        "- Biggest pain points",
+        "",
+        "The platform uses this data to personalize tool recommendations, daily tips, course suggestions, and newsletter content.",
+        "",
+        "## Technical Details",
+        "",
+        `- Website: ${SITE_URL}`,
+        `- Sitemap: ${SITE_URL}/sitemap.xml`,
+        `- LLMs.txt: ${SITE_URL}/llms.txt`,
+        "",
+      ].join("\n")
     );
   });
 
@@ -98,6 +268,13 @@ export async function registerRoutes(
       { loc: "/privacy", priority: "0.3", changefreq: "yearly" },
     ];
 
+    const toolCategories = [
+      "ai-assistants", "writing", "marketing", "coding", "image-generation",
+      "video", "audio", "productivity", "data-analysis", "education",
+      "design", "business", "research", "healthcare", "finance",
+      "customer-support", "hr", "legal", "sales", "social-media",
+    ];
+
     const today = new Date().toISOString().split("T")[0];
 
     let urls = staticPages
@@ -106,6 +283,10 @@ export async function registerRoutes(
           `  <url>\n    <loc>${SITE_URL}${p.loc}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>${p.changefreq}</changefreq>\n    <priority>${p.priority}</priority>\n  </url>`
       )
       .join("\n");
+
+    for (const cat of toolCategories) {
+      urls += `\n  <url>\n    <loc>${SITE_URL}/tools/category/${cat}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.7</priority>\n  </url>`;
+    }
 
     const articleSlugs = [
       "free-ai-courses-learn-artificial-intelligence-2026",
@@ -117,11 +298,11 @@ export async function registerRoutes(
       "building-ai-workflows-step-by-step",
     ];
     for (const slug of articleSlugs) {
-      urls += `\n  <url>\n    <loc>${SITE_URL}/articles/${slug}</loc>\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n  </url>`;
+      urls += `\n  <url>\n    <loc>${SITE_URL}/articles/${slug}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n  </url>`;
     }
 
     try {
-      const result = await storage.getTools({ limit: 500 });
+      const result = await storage.getTools({ limit: 2000 });
       for (const tool of result.tools) {
         if (tool.slug) {
           urls += `\n  <url>\n    <loc>${SITE_URL}/tools/${tool.slug}</loc>\n    <changefreq>weekly</changefreq>\n    <priority>0.6</priority>\n  </url>`;
