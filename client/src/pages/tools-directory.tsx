@@ -14,7 +14,7 @@ import { Link } from "wouter";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { SEOHead } from "@/components/seo-head";
-import { Helmet } from "react-helmet-async";
+
 
 const categories = ["Content", "Design", "Productivity", "Analytics", "Development", "Marketing"];
 const pricingOptions = ["free", "freemium", "paid"];
@@ -280,15 +280,25 @@ export default function ToolsDirectoryPage() {
   return (
     <div className="space-y-6">
       <SEOHead
-        title="AI Tool Directory 2025 - 1,482+ Tools, Tips & Strategies for Productivity"
+        title="AI Tool Directory 2026 - 1,482+ Tools, Tips & Strategies for Productivity"
         description="Browse 1,482+ curated AI tools with tips and strategies to make you more productive and efficient. Filter by category, pricing, and difficulty. Find the perfect AI tool for your workflow — updated daily."
-        keywords="AI tool directory, AI tools list, best AI tools 2025, compare AI tools, AI software directory, Y Combinator AI startups, AI productivity tools, AI design tools, AI development tools, AI marketing tools, free AI tools, AI tool comparison, ChatGPT alternatives, AI for business"
+        keywords="AI tool directory, AI tools list, best AI tools 2026, compare AI tools, AI software directory, Y Combinator AI startups, AI productivity tools, AI design tools, AI development tools, AI marketing tools, free AI tools, AI tool comparison, ChatGPT alternatives, AI for business"
         ogImage="/images/og-tools.png"
         canonicalPath="/tools"
+        jsonLd={[itemListJsonLd, {
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          url: "https://dailysignal.app/tools",
+          potentialAction: {
+            "@type": "SearchAction",
+            target: {
+              "@type": "EntryPoint",
+              urlTemplate: "https://dailysignal.app/tools?search={search_term_string}",
+            },
+            "query-input": "required name=search_term_string",
+          },
+        }]}
       />
-      <Helmet>
-        <script type="application/ld+json">{JSON.stringify(itemListJsonLd)}</script>
-      </Helmet>
       <div className="flex items-start justify-between gap-4 flex-wrap">
         <div>
           <h1 className="text-3xl font-bold" data-testid="text-page-title">AI Tool Directory</h1>
